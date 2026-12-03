@@ -2727,438 +2727,431 @@ const karistir12 = a => { const b = a.slice(); for (let i = b.length - 1; i > 0;
 
 const hedefMetni12 = h => { const t = HEDEF12.find(x => x.id === h.id); return t ? (h.id === 'serbest' ? h.metin : t.ad.replace('…', h.deger)) : ''; };
 
-/* ===================== v12 ÖĞRENCİ: Bu hafta, görevler, atölyeler (yazma, rehberli okuma, akıcı okuma, dinleme, kelime kutusu, cümle, ek-kök), okuma günlüğü, haftalık hedef ===================== */
-const V12 = { g: null, gyuk: false, d: null, msj: '', anahtar: null };
-const kayitlar12 = (tur, an) => ((V9.c && V9.c.kayit) || []).filter(r => r[1] === tur && (an == null || r[2] === an));
-const kayit12 = (tur, an) => kayitlar12(tur, an).sort((a, b) => b[0] - a[0])[0];
-async function kaydet12(tur, an, veri) {
+/* ===================== v13 ORTAK: yazma koçu çözümleyicisi, seviye/puan, seri ===================== */
+/* Sık yapılan yazım yanlışları (küçük harfle) → doğrusu */
+const YANLIS13 = { herkez: 'herkes', yalnış: 'yanlış', yanlız: 'yalnız', birşey: 'bir şey', herşey: 'her şey', hiçbirşey: 'hiçbir şey', şuan: 'şu an', malesef: 'maalesef', yada: 'ya da', orjinal: 'orijinal', makina: 'makine', eşortman: 'eşofman',
+  'hiç bir': 'hiçbir', birkez: 'bir kez', birgün: 'bir gün', herzaman: 'her zaman', hergün: 'her gün', yanlızca: 'yalnızca', yalnızca: null, kirpi: null, sürpriz: null, süpriz: 'sürpriz', sanane: 'sana ne', bişey: 'bir şey', bi: 'bir', napıyorsun: 'ne yapıyorsun',
+  diyorki: 'diyor ki', dediki: 'dedi ki', öyleki: 'öyle ki', şöyleki: 'şöyle ki', biliyorki: 'biliyor ki', sanırımki: 'sanırım ki', umarımki: 'umarım ki', yinede: 'yine de', bende: null, sende: null, ordan: 'oradan', burdan: 'buradan', şurdan: 'şuradan', ordaki: 'oradaki', burdaki: 'buradaki',
+  gelicek: 'gelecek', yapcak: 'yapacak', gidicek: 'gidecek', yapıcam: 'yapacağım', gelcem: 'geleceğim', gidiyom: 'gidiyorum', yapıyom: 'yapıyorum', istiyom: 'istiyorum', annemgil: 'annemgil', tabiki: 'tabii ki', tabi: 'tabii', yanlışlıkla: null, kardeşimle: null,
+  pantolon: null, pantalon: 'pantolon', kılavuz: null, klavuz: 'kılavuz', egzersiz: null, egsersiz: 'egzersiz', sarımsak: null, sarmısak: 'sarımsak', şöför: 'şoför', mütevazi: 'mütevazı', antreman: 'antrenman', laboratuar: 'laboratuvar', kirbit: 'kibrit', meyva: 'meyve', yiyicek: 'yiyecek', içicek: 'içecek', ingiltere: null };
+const ES13 = { güzel: ['hoş', 'şirin', 'harika', 'büyüleyici'], çok: ['pek', 'oldukça', 'epey', 'son derece'], sonra: ['ardından', 'daha sonra', 'bunun üzerine'], dedi: ['söyledi', 'sordu', 'anlattı', 'açıkladı'], büyük: ['kocaman', 'iri', 'geniş'], küçük: ['ufak', 'minik', 'mini mini'],
+  mutlu: ['sevinçli', 'neşeli', 'keyifli'], üzgün: ['kederli', 'hüzünlü', 'mahzun'], baktı: ['gözlemledi', 'süzdü', 'inceledi'], gitti: ['yöneldi', 'ilerledi', 'koştu'], iyi: ['hoş', 'yararlı', 'başarılı'], kötü: ['berbat', 'zararlı', 'can sıkıcı'], hızlı: ['çabuk', 'süratli', 'seri'],
+  güzeldi: ['harikaydı', 'çok hoştu'], korktu: ['ürktü', 'endişelendi', 'çekindi'], şey: ['durum', 'nesne', 'olay'], oldu: ['gerçekleşti', 'yaşandı', 'meydana geldi'], yaptı: ['hazırladı', 'gerçekleştirdi', 'oluşturdu'], geldi: ['vardı', 'ulaştı', 'çıkageldi'] };
+const BAGLAC13 = ['ve', 'ama', 'fakat', 'ancak', 'çünkü', 'bu yüzden', 'bu nedenle', 'sonra', 'ardından', 'önce', 'öncelikle', 'ayrıca', 'üstelik', 'örneğin', 'mesela', 'sonuç olarak', 'kısacası', 'böylece', 'oysa', 'yine de', 'bununla birlikte', 'bu sırada', 'o sırada', 'aniden', 'birden'];
+const DUR13 = new Set('bir ve ile de da ki bu şu o ben sen biz siz onlar ama için gibi kadar daha en çok her hiç ne mi mı mu mü ya veya ise diye olarak olan oldu sonra şey bana sana onu bunu beni seni benim senin onun bizim'.split(' '));
+const kucuk13 = s => String(s || '').toLocaleLowerCase('tr-TR');
+const ustBas13 = s => /^[A-ZÇĞİÖŞÜ]/.test(s);
+const kok13 = (w, n) => kucuk13(w).slice(0, Math.max(3, Math.min(n || 99, w.length - 2)));
+/* Kelimenin (ya da kökünün) metinde kullanılıp kullanılmadığı */
+const kullandi13 = (metin, kelime) => { const k = kucuk13(kelime).split(' ')[0], kk = k.length > 4 ? k.slice(0, k.length - 1) : k; return (kucuk13(metin).match(/[\p{L}]+/gu) || []).some(t => t.startsWith(kk)); };
+
+/* Metni çözümler: işaretlenecek kelimeler, sorun listesi, dört ölçüt puanı ve dönüt */
+function yazmaAnaliz13(metin, o = {}) {
+  const s = String(metin || ''), hedef = o.hedef || ({ '5': 100, '6': 120, '7': 150 }[o.sinif] || 120);
+  const tok = []; const re = /[\p{L}\p{N}’']+|[.!?…]+|\n+|[^\s\p{L}\p{N}]/gu; let m;
+  while ((m = re.exec(s))) tok.push({ t: m[0], i: m.index, kel: /[\p{L}]/u.test(m[0]) });
+  const kel = tok.filter(t => t.kel), n = kel.length, sorun = [];
+  const isaret = (tk, tip, mesaj) => { tk.sorun = tk.sorun || []; tk.sorun.push({ tip, mesaj }); sorun.push({ tip, mesaj, kelime: tk.t }); };
+  /* cümleler */
+  let bas = true, cumle = [], cumleler = [], paragraf = [[]];
+  tok.forEach(t => {
+    if (/^\n+$/.test(t.t)) { if (cumle.length) { cumleler.push({ k: cumle, son: false }); cumle = []; } if (/\n/.test(t.t) && paragraf.at(-1).length) paragraf.push([]); bas = true; return; }
+    if (/^[.!?…]+$/.test(t.t)) { if (cumle.length) cumleler.push({ k: cumle, son: true, nok: t }); cumle = []; bas = true; if (/^[!?]{3,}$|^!{2,}$/.test(t.t)) isaret(t, 'noktalama', 'Bir tane ünlem ya da soru işareti yeterli.'); return; }
+    if (t.kel) { if (bas && /^[a-zçğıöşü]/.test(t.t)) isaret(t, 'buyuk', 'Cümle büyük harfle başlar.'); bas = false; cumle.push(t); paragraf.at(-1).push(t); }
+  });
+  if (cumle.length) cumleler.push({ k: cumle, son: false });
+  cumleler.forEach((c, i) => {
+    const ilk = c.k[0];
+    if (!c.son && c.k.length > 2 && !(i === 0 && c.k.length <= 7 && cumleler.length > 1)) isaret(c.k.at(-1), 'noktalama', 'Cümlenin sonuna nokta, soru ya da ünlem işareti koy.');
+    if (c.k.length > 32) isaret(ilk, 'uzun', 'Bu cümle çok uzun (' + c.k.length + ' kelime). İkiye bölmeyi dene.');
+  });
+  /* yazım sözlüğü ve ki/mi */
+  kel.forEach((t, j) => {
+    const k = kucuk13(t.t), iki = j < n - 1 ? k + ' ' + kucuk13(kel[j + 1].t) : '';
+    if (YANLIS13[iki]) isaret(t, 'yazim', '“' + t.t + ' ' + kel[j + 1].t + '” değil, “' + YANLIS13[iki] + '” yazılır.');
+    else if (YANLIS13[k]) isaret(t, 'yazim', '“' + t.t + '” değil, “' + YANLIS13[k] + '” yazılır.');
+    else if (k.length >= 7 && /(mısın|misin|musun|müsün|mıyım|miyim|muyum|müyüm|mıydı|miydi|muydu|müydü|mıyız|miyiz|muyuz|müyüz)$/.test(k)) isaret(t, 'yazim', 'Soru eki “mi” ayrı yazılır: ' + k.replace(/(m[ıiuü](?:sın|sin|sun|sün|yım|yim|yum|yüm|ydı|ydi|ydu|ydü|yız|yiz|yuz|yüz))$/, ' $1') + '.');
+    if (ustBas13(t.t) && !t.sorun && j > 0 && t.t.length >= 6 && !/[’']/.test(t.t) && /(ya|ye|yı|yi|da|de|ta|te|dan|den|tan|ten|nın|nin|nun|nün|yla|yle)$/.test(k)) {
+      const once = tok[tok.indexOf(t) - 1]; if (once && !/^[.!?…\n]/.test(once.t)) isaret(t, 'kesme', 'Özel isimse ekini kesme işaretiyle ayır (ör. Ankara’ya).'); }
+  });
+  /* tekrar */
+  const say = {}; kel.forEach(t => { const k = kucuk13(t.t); if (k.length >= 4 && !DUR13.has(k)) (say[k] = say[k] || []).push(t); });
+  const tekrar = Object.entries(say).filter(([, l]) => l.length >= 3).sort((a, b) => b[1].length - a[1].length);
+  tekrar.slice(0, 4).forEach(([k, l]) => l.slice(1).forEach(t => isaret(t, 'tekrar', '“' + k + '” kelimesini ' + l.length + ' kez kullandın.' + (ES13[k] ? ' Bunları deneyebilirsin: ' + ES13[k].join(', ') + '.' : ' Yerine eş anlamlı bir kelime bulmayı dene.'))));
+  const cok = kel.filter(t => kucuk13(t.t) === 'çok'); if (cok.length >= 3) cok.slice(2).forEach(t => isaret(t, 'tekrar', '“Çok” kelimesini sık kullandın. “Oldukça, pek, son derece” gibi kelimeleri dene.'));
+  /* ölçütler */
+  const icerikK = kel.filter(t => !DUR13.has(kucuk13(t.t))), farkli = new Set(icerikK.map(t => kucuk13(t.t))).size, ttr = icerikK.length ? farkli / icerikK.length : 0;
+  const pg = paragraf.filter(p => p.length).length, ortCumle = cumleler.length ? n / cumleler.length : 0;
+  const bag = BAGLAC13.filter(b => (' ' + kucuk13(s).replace(/[^\p{L} ]/gu, ' ') + ' ').includes(' ' + b + ' ')), hk = (o.hedefKelime || []).filter(w => kullandi13(s, w));
+  const hataSay = sorun.filter(x => ['yazim', 'buyuk', 'noktalama', 'kesme'].includes(x.tip)).length, hata100 = n ? hataSay / n * 100 : 0;
+  const kademe = (v, e) => 1 + e.filter(x => v >= x).length;
+  const puan = [
+    Math.min(4, kademe(n / hedef, [0.4, 0.7, 1]) + (hk.length >= 2 && n / hedef >= 0.7 ? 1 : 0)),
+    Math.max(1, Math.min(4, (pg >= 3 ? 3 : pg === 2 ? 2 : 1) + (ortCumle >= 6 && ortCumle <= 22 ? 1 : 0) - (cumleler.some(c => c.k.length > 32) ? 1 : 0))),
+    Math.max(1, Math.min(n < 50 ? 2 : n < 90 ? 3 : 4, kademe(ttr, [0.55, 0.7, 0.82]) + (bag.length >= 4 ? 1 : 0) - (tekrar.length >= 3 ? 1 : 0))),
+    n < 15 ? 1 : 5 - kademe(hata100, [1, 3, 6]) <= 0 ? 1 : Math.min(4, 5 - kademe(hata100, [1, 3, 6]))
+  ];
+  const top = Math.round(puan.reduce((a, b) => a + b, 0) / 16 * 100);
+  const OL = ['İçerik ve uzunluk', 'Düzen (paragraf ve cümle)', 'Söz varlığı', 'Yazım ve noktalama'];
+  const GUC = ['Konunu yeterince geliştirmişsin.', 'Yazını paragraflara güzel bölmüşsün.', 'Kelimelerini zengin ve çeşitli seçmişsin.', 'Yazım ve noktalamaya çok dikkat etmişsin.'];
+  const ADIM = [n < hedef * 0.7 ? 'Yazını biraz daha geliştir: olaya bir ayrıntı ya da bir örnek ekle (hedef ' + hedef + ' kelime).' : 'Hedef kelimelerden ' + (o.hedefKelime || []).length + ' tanesini kullanmayı dene.',
+    pg < 3 ? 'Yazını giriş, gelişme ve sonuç olmak üzere en az üç paragrafa böl (paragraflar arasında boş satır bırak).' : 'Cümle uzunluklarını dengele: çok uzun cümleleri böl, çok kısaları birleştir.',
+    tekrar.length ? '“' + tekrar[0][0] + '” kelimesini sık kullandın; yerine eş anlamlısını kullan.' : 'Cümlelerini “çünkü, bu yüzden, ardından, sonuç olarak” gibi bağlayıcılarla birbirine bağla.',
+    'İşaretlenen yazım ve noktalama hatalarını düzelt; özellikle cümle başlarına ve sonlarına bak.'];
+  const enIyi = Math.max(...puan), iyi = puan.indexOf(enIyi), zayif = puan.indexOf(Math.min(...puan));
+  if (pg < 3) GUC[1] = 'Cümlelerinin uzunluğunu dengeli tutmuşsun.';
+  return { tok, kel: n, paragraf: pg, cumle: cumleler.length, sorun, hataSay, hata100: Math.round(hata100 * 10) / 10, ttr: Math.round(ttr * 100), baglac: bag, hedefKullanilan: hk, tekrar: tekrar.map(([k, l]) => [k, l.length]), puan, top, olcut: OL,
+    guclu: enIyi >= 3 ? GUC[iyi] : 'Yazmaya başladın, bu en önemli adım! Koçunun önerileriyle düzelttikçe puanın yükselecek.', adim: ADIM[zayif], hedef };
+}
+/* Çözümlenen metni işaretli HTML olarak gösterir */
+function yazmaIsaretli13(a) {
+  let h = '', son = 0; const s = a._metin || '';
+  return a.tok.map(t => t.sorun ? `<mark class="yz13 ${t.sorun[0].tip}" title="${esc(t.sorun.map(x => x.mesaj).join(' '))}">${esc(t.t)}</mark>` : /^\n+$/.test(t.t) ? '<br>'.repeat(Math.min(2, t.t.length)) : esc(t.t)).reduce((acc, x, i) => {
+    const t = a.tok[i], once = a.tok[i - 1]; const bosluk = once && !/^\n/.test(t.t) && !/^\n/.test(once.t) && (t.kel || /^[(“"]/.test(t.t)) ? ' ' : ''; return acc + bosluk + x; }, '');
+}
+const SORUNAD13 = { buyuk: ['🔠', 'Büyük harf'], noktalama: ['⏺️', 'Noktalama'], yazim: ['✏️', 'Yazım'], kesme: ['’', 'Kesme işareti (kontrol et)'], tekrar: ['🔁', 'Kelime tekrarı'], uzun: ['📏', 'Uzun cümle'] };
+
+/* Kısa cümle denetimi (kelimeden yazıya, rota) */
+function cumleDenetle13(cumle, kelime) {
+  const t = String(cumle || '').trim(), k = (t.match(/[\p{L}]+/gu) || []).length, sor = [];
+  if (k < 5) sor.push('Cümlen en az 5 kelime olsun.');
+  if (kelime && !kullandi13(t, kelime)) sor.push('“' + kelime + '” kelimesini cümlende kullan.');
+  if (t && !ustBas13(t)) sor.push('Cümleye büyük harfle başla.');
+  if (t && !/[.!?…]$/.test(t)) sor.push('Cümlenin sonuna noktalama işareti koy.');
+  const a = yazmaAnaliz13(t); a.sorun.filter(x => x.tip === 'yazim').forEach(x => sor.push(x.mesaj));
+  return { ok: !sor.length, sorunlar: sor };
+}
+
+/* Seviye ve puan */
+const SEVIYE13 = [[0, 'Kelime Kâşifi', '🧭'], [150, 'Cümle Çırağı', '✏️'], [400, 'Paragraf Kalfası', '📜'], [800, 'Metin Ustası', '📚'], [1500, 'Söz Sanatçısı', '🎨'], [2500, 'Dil Bilgesi', '🦉']];
+const seviye13 = xp => { let i = 0; SEVIYE13.forEach((s, j) => { if (xp >= s[0]) i = j; }); const s = SEVIYE13[i], n = SEVIYE13[i + 1]; return { ad: s[1], ik: s[2], no: i + 1, alt: s[0], ust: n ? n[0] : null, sonraki: n ? n[1] : null, yuzde: n ? Math.round((xp - s[0]) / (n[0] - s[0]) * 100) : 100 }; };
+/* Kayıtlardan puan ve etkinlik günleri: tüm kayıtlar [zaman, tür, anahtar, veri] biçiminde */
+function puanHesap13(k) {
+  let xp = 0; const gun = new Set();
+  const g = z => { const d = new Date(z); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  k.forEach(([z, tur, an, v]) => {
+    v = v || {};
+    if (tur === 'rota') { (v.log || []).forEach(x => { xp += (x.d || 0) * 10 + (x.t || 0) * 2; gun.add(x.g); }); }
+    else if (tur === 'yazma' && v.durum && v.durum !== 'taslak') { xp += 30 + Math.round((v.puan || 0) / 4) + (v.hedefKullanilan || []).length * 10; gun.add(g(v.gonderim || z)); }
+    else if (tur === 'kelime') { xp += Object.values(v.k || {}).reduce((a, q) => a + (q[0] || 0) * 3 + (q[2] ? 10 : 0), 0); (v.gunler || []).forEach(x => gun.add(x)); }
+    else if (tur === 'okuma') { xp += 20 + (v.anlama || 0) * 5; gun.add(g(z)); }
+    else if (tur === 'konusmaoz') { xp += 25; gun.add(g(z)); }
+  });
+  return { xp, gunler: [...gun].sort() };
+}
+/* Seri: hafta sonu seriyi bozmaz */
+function seri13(gunler) {
+  const s = new Set(gunler); let n = 0, d = bugun12(); if (!s.has(d)) d = gunEkle12(d, -1);
+  for (let i = 0; i < 400; i++) { const gd = new Date(d + 'T12:00:00').getDay(); if (s.has(d)) n++; else if (gd !== 0 && gd !== 6) break; d = gunEkle12(d, -1); }
+  return n;
+}
+const KONUSMA_OZ13 = ['Konumu anlattım, konudan sapmadım.', 'Giriş, gelişme ve sonuç bölümlerim vardı.', 'Akıcı konuştum; “ııı, şey” gibi sözleri az kullandım.', 'Sesim anlaşılırdı; ne çok hızlı ne çok yavaş konuştum.', 'Yeni öğrendiğim kelimelerden kullandım.'];
+const KONUSMA_KONU13 = ['Okuduğun son kitabı ya da metni tanıt; neden okunması gerektiğini anlat.', 'Unutamadığın bir gününü anlat.', 'Bir hayvanı tanıtan kısa bir sunum yap.', 'Okulunda değiştirmek istediğin bir şeyi ve nedenini anlat.', 'En sevdiğin oyunu kurallarıyla anlat.', 'Bu haftaki metinde en çok neyi beğendin? Nedenleriyle anlat.', 'Bir arkadaşını bir etkinliğe katılmaya ikna et.', 'Büyüyünce yapmak istediğin işi ve nedenini anlat.'];
+
+/* ===================== v13 ÖĞRENCİ: Günün görevi (kişisel rota), yazma koçu, kelimelerim (kelimeden yazıya), okuma, konuşma, seviye/seri/sınıf hedefi ===================== */
+const V13 = { d: null, msj: '', g: null, gyuk: false, oz: null, ozyuk: false };
+const kayitlar13 = (tur, an) => ((V9.c && V9.c.kayit) || []).filter(r => r[1] === tur && (an == null || r[2] === an));
+const kayit13 = (tur, an) => kayitlar13(tur, an).sort((a, b) => b[0] - a[0])[0];
+const veri13 = (tur, an, bos) => { const k = kayit13(tur, an); return JSON.parse(JSON.stringify((k && k[3]) || bos)); };
+async function kaydet13(tur, an, veri) {
   const r = await api('ogrenciForm', { kimlik: S.ogr.kimlik, tur, anahtar: an, veri }); if (r && r.hata) throw new Error(r.hata);
-  if (V9.c) { const l = V9.c.kayit = V9.c.kayit || [], i = l.findIndex(x => x[1] === tur && x[2] === an), eski = i >= 0 ? l[i][3] : null;
-    const v = Object.assign({}, veri); if (eski && eski.donut) v.donut = eski.donut; const satir = [Date.now(), tur, an, v]; if (i >= 0) l[i] = satir; else l.push(satir); }
+  if (V9.c) { const l = V9.c.kayit = V9.c.kayit || [], i = l.findIndex(x => x[1] === tur && x[2] === an), satir = [Date.now(), tur, an, veri]; if (i >= 0) l[i] = satir; else l.push(satir); }
+  V13.oz = null;
 }
-async function gorevYukle12() { if (V12.gyuk) return; V12.gyuk = true; try { V12.g = (await api('gorevlerim')) || []; } catch (e) { V12.g = []; } V12.gyuk = false; mfTazele(); }
-const git12 = (ekran, d) => { V12.d = d || null; V12.msj = ''; S.v12 = ekran; S.v9 = null; S.ekran = 'ana'; ciz(); window.scrollTo(0, 0); };
-const geri12 = (h = '') => `<div class="bar-row"><button class="btn alt sm" data-v12="${h}">← ${h ? 'Geri' : 'Ana sayfa'}</button></div>`;
-const msj12 = () => V12.msj ? `<p class="${/^✅/.test(V12.msj) ? 'ok8' : 'err'}">${esc(V12.msj)}</p>` : '';
-const sec12 = (soru, ops, ad, secili, kilit, dogru) => `<div class="sec12"><p><b>${esc(soru)}</b></p>${ops.map((o, i) => `<button class="sec12b ${secili === i ? (kilit ? (i === dogru ? 'dg' : 'yn') : 'on') : ''} ${kilit && i === dogru ? 'dg' : ''}" data-v12="${ad}:${i}" ${kilit ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
+const git13 = (e, d) => { V13.d = d || null; V13.msj = ''; S.v13 = e; S.v9 = null; S.ekran = 'ana'; ciz(); window.scrollTo(0, 0); };
+const geri13 = (h = '') => `<div class="bar-row"><button class="btn alt sm" data-v13="${h}">← ${h ? 'Geri' : 'Ana sayfa'}</button></div>`;
+const msj13 = () => V13.msj ? `<p class="${/^✅/.test(V13.msj) ? 'ok8' : 'err'}">${esc(V13.msj)}</p>` : '';
+const secB13 = (ops, ad, secili, kilit, dogru) => `<div class="sec12">${ops.map((o, i) => `<button class="sec12b ${kilit ? (i === dogru ? 'dg' : i === secili ? 'yn' : '') : secili === i ? 'on' : ''}" data-v13="${ad}:${i}" ${kilit ? 'disabled' : ''}>${o}</button>`).join('')}</div>`;
+const benimPuan13 = () => puanHesap13(((V9.c && V9.c.kayit) || []));
+async function ozYukle13() { if (V13.ozyuk) return; V13.ozyuk = true; try { V13.oz = await api('sinifOzet'); } catch (e) { V13.oz = {}; } V13.ozyuk = false; mfTazele(); }
+async function gorevYukle13() { if (V13.gyuk) return; V13.gyuk = true; try { V13.g = (await api('gorevlerim')) || []; } catch (e) { V13.g = []; } V13.gyuk = false; mfTazele(); }
 
-/* ---------- Görev durumu ---------- */
-function gorevDurum12(g) {
-  const [z, id, v] = g, kim = S.ogr.kimlik;
-  if (v.tur === 'metin') return (V9.c && (V9.c.den || []).some(d => d[1] === v.hedef && d[0] >= z)) ? 'bitti' : '';
-  if (v.tur === 'yazma') { const k = kayit12('yazma', id); if (!k) return ''; const d = k[3]; return d.durum === 'sonhal' ? 'bitti' : d.donut ? 'donut' : d.durum === 'gonderildi' ? 'gonderildi' : 'basladi'; }
-  if (v.tur === 'kelime') { const k = kayit12('kelime', 'kutu'), gn = ((k && k[3].gunler) || []).filter(x => new Date(x + 'T23:59:59').getTime() >= z).length; return gn >= (+v.hedef || 3) ? 'bitti' : gn ? 'basladi' : ''; }
-  if (v.tur === 'kitap') { const k = kayit12('gunluk', 'gunluk'), dk = ((k && k[3].kayitlar) || []).filter(x => new Date(x.g + 'T23:59:59').getTime() >= z).reduce((a, x) => a + (+x.dk || 0), 0); return dk >= (+v.hedef || 60) ? 'bitti' : dk ? 'basladi' : ''; }
-  return kayit12(v.tur, id) ? 'bitti' : '';
+/* ================= Ana sayfa ================= */
+function rotaBugun13() { const v = veri13('rota', 'durum', {}); return (v.log || []).find(x => x.g === bugun12()); }
+function gorevDurum13(g) {
+  const [z, id, v] = g;
+  if (v.tur === 'metin') return (V9.c && (V9.c.den || []).some(d => d[1] === v.hedef && d[0] >= z));
+  if (v.tur === 'kelime') { const k = veri13('kelime', 'kutu', {}); return ((k.gunler || []).filter(x => new Date(x + 'T23:59:59').getTime() >= z).length) >= (+v.hedef || 3); }
+  return !!kayit13({ yazma: 'yazma', okuma: 'okuma', konusma: 'konusmaoz' }[v.tur], id);
 }
-const DURUM12 = { bitti: ['✅', 'Tamamlandı'], donut: ['💬', 'Dönüt geldi, son hâlini yaz'], gonderildi: ['📨', 'Gönderildi, dönüt bekleniyor'], basladi: ['✏️', 'Devam ediyor'], '': ['⭕', 'Başlanmadı'] };
-const kalan12 = s => { if (!s) return ''; const g = Math.ceil((new Date(s + 'T23:59:59') - Date.now()) / 864e5); return g < 0 ? `<span class="gec12">Süresi geçti</span>` : g === 0 ? '<span class="gec12">Bugün son gün</span>' : `${g} gün kaldı`; };
-function gorevAc12(id) {
-  const g = (V12.g || []).find(x => x[1] === id); if (!g) return; const v = g[2];
-  if (v.tur === 'metin') { S.v12 = null; S.yol = v.hedef; return; }
-  if (v.tur === 'yazma') return git12('yaz:' + id, null);
-  if (v.tur === 'kelime') return git12('kelime');
-  if (v.tur === 'kitap') return git12('gunluk');
-  if (v.tur === 'cumle' || v.tur === 'ekkok') return git12(v.tur + ':' + id);
-  const kisa = { rehberli: 'reh', akicilik: 'ak', dinleme: 'din', tarama: 'tar' }[v.tur];
-  return git12(kisa + ':' + v.hedef + ':' + id);
-}
-
-/* ---------- Haftalık hedef ilerlemesi ---------- */
-function hedefIlerleme12(h) {
-  if (!h) return null; const bas = haftaBasi12(), bugunG = bugun12();
-  if (h.id === 'okuma_dk') { const k = kayit12('gunluk', 'gunluk'); const dk = ((k && k[3].kayitlar) || []).filter(x => new Date(x.g + 'T12:00:00').getTime() >= bas).reduce((a, x) => a + (+x.dk || 0), 0); return { v: dk, h: +h.deger, b: 'dk' }; }
-  if (h.id === 'kelime_gun') { const k = kayit12('kelime', 'kutu'); const n = ((k && k[3].gunler) || []).filter(x => new Date(x + 'T12:00:00').getTime() >= bas && x <= bugunG).length; return { v: n, h: +h.deger, b: 'gün' }; }
-  if (h.id === 'akicilik') { const n = Math.max(0, ...kayitlar12('akicilik').filter(r => r[0] >= bas).flatMap(r => (r[3].denemeler || []).map(d => d.wcpm))); return { v: n, h: +h.deger, b: 'kelime/dk' }; }
-  return null;
-}
-
-/* ---------- Ana sayfa eklemeleri ---------- */
-function anaEk12() {
-  if (!V12.g && !V12.gyuk) gorevYukle12();
-  const { h, metinler, onceki } = haftaninMetni12(SNF);
-  const gorev = (V12.g || []).slice().sort((a, b) => String(a[2].son || '9').localeCompare(String(b[2].son || '9')));
-  const acik = gorev.filter(g => gorevDurum12(g) !== 'bitti'), biten = gorev.length - acik.length;
-  const hk = kayit12('hedef', haftaAnahtar12()), hd = hk && hk[3], hi = hedefIlerleme12(hd);
-  const kk = kayit12('kelime', 'kutu'), sira = kelimeSira12(kk ? kk[3] : {}, true).length;
-  return `<div class="card buhafta12">
-    <div class="bh12bas"><div><small>📅 Bu hafta${h ? ' · ' + h.no + '. hafta · ' + esc(h.tarih) : ''}</small><h3>${h ? esc(h.tema.split(' → ').at(-1)) : 'Türkçe'}</h3></div></div>
-    ${metinler.length ? `<p class="note">${onceki ? 'Bu hafta temanın metinleriyle devam ediyoruz:' : 'Bu haftanın metni:'}</p><div class="bar-row">${metinler.map(m => acikMi(m.id) ? `<button class="btn blue sm" data-yol="${m.id}">🏝️ ${esc(m.ad)}</button>` : `<span class="etiket12">🔒 ${esc(m.ad)} (öğretmenin açınca)</span>`).join('')}</div>` : ''}
-    <h4>📌 Görevlerim ${gorev.length ? `<small class="note">${biten}/${gorev.length} tamamlandı</small>` : ''}</h4>
-    ${V12.g == null ? '<p class="note">Görevler yükleniyor…</p>' : !gorev.length ? '<p class="note">Öğretmenin henüz görev vermedi. Aşağıdaki atölyelerde kendin çalışabilirsin.</p>'
-      : `<div class="gorevler12">${gorev.map(g => { const [, id, v] = g, d = gorevDurum12(g), [ik, ad] = GTUR12[v.tur] || ['📌', v.tur];
-        return `<div class="gorev12 ${d === 'bitti' ? 'bitti' : ''}"><span class="gik12">${ik}</span><div><b>${esc(v.baslik || ad)}</b><small>${esc(ad)}${v.son ? ' · ' + kalan12(v.son) : ''} · ${DURUM12[d][0]} ${DURUM12[d][1]}</small>${v.aciklama ? `<small>${esc(v.aciklama)}</small>` : ''}</div>
-          ${d === 'bitti' ? '' : v.tur === 'metin' ? (acikMi(v.hedef) ? `<button class="btn blue sm" data-yol="${esc(v.hedef)}">Başla</button>` : '<small>🔒</small>') : `<button class="btn ${d ? 'alt' : 'blue'} sm" data-v12="gorev:${esc(id)}">${d ? 'Devam' : 'Başla'}</button>`}</div>`; }).join('')}</div>`}
-    <div class="bh12alt"><button class="hedef12" data-v12="hedef">🎯 ${hd ? `<span><b>Hedefim:</b> ${esc(hedefMetni12(hd))}</span>${hi ? `<span class="hbar12"><i style="width:${Math.min(100, Math.round(hi.v / (hi.h || 1) * 100))}%"></i></span><small>${hi.v} / ${hi.h} ${hi.b}</small>` : hd.sonuc ? `<small>${esc(hd.sonuc)}</small>` : ''}` : '<span>Bu haftanın hedefini seç</span>'}</button>
-      <button class="hedef12" data-v12="kelime">🔁 <span>${sira ? `<b>${sira} kelime</b> tekrarı seni bekliyor` : 'Kelime kutum'}</span></button></div>
+const GTUR13 = { metin: ['🏝️', 'Metin durakları'], yazma: ['✍️', 'Yazma koçu'], okuma: ['📖', 'Okuma'], kelime: ['🔤', 'Kelime tekrarı'], konusma: ['🎤', 'Konuşma'] };
+function anaEk13() {
+  if (!V13.g && !V13.gyuk) gorevYukle13(); if (!V13.oz && !V13.ozyuk) ozYukle13();
+  const P = benimPuan13(), sv = seviye13(P.xp), seri = seri13(P.gunler), bugun = rotaBugun13(), oz = V13.oz || {};
+  const { h, metinler, onceki } = haftaninMetni12(SNF), gl = (V13.g || []).filter(g => GTUR13[g[2].tur]), acik = gl.filter(g => !gorevDurum13(g));
+  return `<div class="card hero13">
+    <div class="sv13"><span class="svik13">${sv.ik}</span><div><b>${sv.ad}</b><small>${sv.no}. seviye · ⭐ ${P.xp} puan${sv.sonraki ? ' · ' + sv.sonraki + ' için ' + (sv.ust - P.xp) + ' puan' : ''}</small><span class="hbar12"><i style="width:${sv.yuzde}%"></i></span></div><div class="seri13"><b>🔥 ${seri}</b><small>gün seri</small></div></div>
+    <button class="rota13b ${bugun ? 'bitti' : ''}" data-v13="rota"><span>${bugun ? '✅' : '🚀'}</span><div><b>${bugun ? 'Bugünün görevi tamam!' : 'Günün görevi'}</b><small>${bugun ? bugun.d + '/' + bugun.t + ' doğru · İstersen bir tur daha çalış' : 'Sana özel 10 dakikalık çalışma: tekrarlar, zorlandığın konular, yeni kelimeler'}</small></div></button>
+    ${oz.hedef ? `<div class="sinif13"><small>🤝 ${esc(S.ogr.sinif)} sınıf hedefi · bu hafta</small><span class="hbar12"><i style="width:${Math.min(100, Math.round(oz.gun / oz.hedef * 100))}%"></i></span><small>${oz.gun} / ${oz.hedef} çalışma günü ${oz.gun >= oz.hedef ? '🎉 Sınıfça başardınız!' : '· Her çalışman sınıfına da katkı'}</small></div>` : ''}
   </div>
-  <div class="atolye12"><h4>🛠️ Atölyeler</h4><div class="atg12">
-    ${[['yazma', '✍️', 'Yazma atölyesi', 'Planla, yaz, dönüt al, düzelt'], ['oku', '🧭', 'Rehberli okuma', 'Durarak, düşünerek oku'], ['akici', '🗣️', 'Akıcı okuma', 'Sesli oku, hızını ve doğruluğunu gör'], ['dinle', '🎧', 'Dinleme', 'Dinle, anla, cevapla'],
-      ['kelime', '🔤', 'Kelime kutum', 'Aralıklı tekrar'], ['cumle', '🔗', 'Cümle birleştirme', 'İki cümleyi tek cümle yap'], ['ekkok', '🧩', 'Ek-kök atölyesi', 'Kelimeyi parçalarına ayır'], ['gunluk', '📚', 'Okuma günlüğüm', 'Okuduklarını kaydet, seri yap']]
-      .map(([k, i, a, x]) => `<button data-v12="${k}"><span>${i}</span><b>${a}</b><small>${x}</small></button>`).join('')}</div></div>`;
+  <div class="dort13">${[['yazma', '✍️', 'Yazma koçu', 'Yaz, koçun anında puanlasın'], ['kelime', '🔤', 'Kelimelerim', 'Öğren, tekrar et, yazında kullan'], ['okuma', '📖', 'Okuma', 'Hızını ve anlamanı ölç'], ['konusma', '🎤', 'Konuşma', 'Kaydet, dinle, değerlendir']]
+    .map(([k, i, a, x]) => `<button data-v13="${k}"><span>${i}</span><b>${a}</b><small>${x}</small></button>`).join('')}</div>
+  ${h ? `<div class="card hafta13"><small>📅 Bu hafta · ${h.no}. hafta · ${esc(h.tarih)} · ${esc(h.tema.split(' → ').at(-1))}</small>
+    ${metinler.length ? `<div class="bar-row">${metinler.map(m => acikMi(m.id) ? `<button class="btn ${onceki ? 'alt' : 'blue'} sm" data-yol="${m.id}">🏝️ ${esc(m.ad)}</button>` : '').join('')}</div>` : ''}
+    ${acik.length ? `<h4>📌 Öğretmeninin verdiği görevler</h4>${acik.map(g => { const [, id, v] = g, [ik, ad] = GTUR13[v.tur]; return `<div class="gorev12"><span class="gik12">${ik}</span><div><b>${esc(v.baslik || ad)}</b><small>${v.son ? kalanGun13(v.son) : ''}</small></div>${v.tur === 'metin' ? (acikMi(v.hedef) ? `<button class="btn blue sm" data-yol="${esc(v.hedef)}">Başla</button>` : '') : `<button class="btn blue sm" data-v13="gorev:${esc(id)}">Başla</button>`}</div>`; }).join('')}` : gl.length ? '<p class="note">✅ Öğretmeninin verdiği görevlerin hepsini yaptın.</p>' : ''}</div>` : ''}`;
 }
-const _ana12 = ana5;
+const norm13 = s => String(s || '').toLocaleLowerCase('tr-TR').replace(/[’']/g, '').replace(/[^a-zçğıöşü0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const kalanGun13 = s => { const g = Math.ceil((new Date(s + 'T23:59:59') - Date.now()) / 864e5); return g < 0 ? 'Süresi geçti' : g === 0 ? 'Bugün son gün' : g + ' gün kaldı'; };
+const _ana13 = ana5;
 ana5 = function () {
-  if (S.v12 && S.ogr) { try { return EKRAN12(S.v12); } catch (e) { console.error(e); return geri12() + `<p class="err">${esc(e.message)}</p>`; } }
-  const h = _ana12(); if (!S.ogr || S.v9) return h;
+  if (S.v13 && S.ogr) { try { return EKRAN13(S.v13); } catch (e) { console.error(e); return geri13() + `<p class="err">${esc(e.message)}</p>`; } }
+  const h = _ana13(); if (!S.ogr || S.v9) return h;
   const i = h.indexOf('<div class="arac7 ust">'); if (i < 0) return h;
   const j = h.indexOf('</div>', i) + 6;
-  return h.slice(0, j) + anaEk12() + h.slice(j);
+  const h2 = h.slice(0, i).replace(/<span>🔥 En uzun seri:[^<]*<\/span>/, '').replace('Öğretmeninin açtığı metinler birer ada. Her adada durakları geç, yıldız topla, rozet kazan.', 'Bugün Türkçende bir adım daha!');
+  return h2 + anaEk13() + `<h3 class="kitap13">📘 Ders kitabı metinleri</h3>` + h.slice(i, j).replace('arac7 ust', 'arac7 ust kucuk13') + h.slice(j);
 };
-
-/* ---------- Ekran yönlendirme ---------- */
-function EKRAN12(e) {
+function EKRAN13(e) {
   const [k, a, b] = e.split(':');
-  if (k === 'yazma') return yazmaListe12();
-  if (k === 'yaz') return yazmaEkran12(a);
-  if (k === 'oku' || k === 'akici' || k === 'dinle') return metinSec12(k);
-  if (k === 'reh') return rehberli12(a, b);
-  if (k === 'ak' || k === 'tar') return akici12(a, b, k === 'tar');
-  if (k === 'din') return dinleme12(a, b);
-  if (k === 'kelime') return kelimeKutu12();
-  if (k === 'cumle') return cumle12(a);
-  if (k === 'ekkok') return ekkok12(a);
-  if (k === 'gunluk') return gunluk12();
-  if (k === 'hedef') return hedef12();
-  return geri12();
-}
-function metinSec12(k) {
-  const bas = { oku: ['🧭 Rehberli okuma', 'Metni bölüm bölüm oku. Her bölümden sonra küçük bir soruyu cevapla ve bir okuma stratejisi kullan: tahmin et, soru sor, özetle, açıklığa kavuştur.'],
-    akici: ['🗣️ Akıcı okuma', 'Önce örnek okumayı dinle, sonra metni sesli oku. Sistem seni dinler; dakikada kaç kelimeyi doğru okuduğunu ve takıldığın kelimeleri gösterir. Aynı metni üç kez oku, gelişimini gör.'],
-    dinle: ['🎧 Dinleme', 'Metni gözünle görmeden dinle, sonra soruları cevapla. Not almak serbest.'] }[k];
-  const l = OKUMA12.filter(p => (k === 'dinle' ? p.dinleme : !p.dinleme) && p.kademe.includes(SNF)), son = { oku: 'rehberli', akici: 'akicilik', dinle: 'dinleme' }[k];
-  return geri12() + `<h2>${bas[0]}</h2><div class="card">${konus('dusun', bas[1])}</div>
-    <div class="metin12l">${l.map(p => { const r = kayitlar12(son).filter(x => (x[3].pid || x[2]) === p.id); return `<button class="card" data-v12="${{ oku: 'reh', akici: 'ak', dinle: 'din' }[k]}:${p.id}"><b>${esc(p.ad)}</b><small>${esc(p.tur)}${r.length ? ' · ✅ ' + r.length + ' kez çalıştın' : ''}</small></button>`; }).join('')}</div>
-    <p class="note">Bu metinler atölyeler için yazılmış örnek metinlerdir. Öğretmenin de görev olarak metin verebilir.</p>`;
+  if (k === 'rota') return rota13();
+  if (k === 'yazma') return yazmaListe13();
+  if (k === 'yz') return yazmaKoc13(a);
+  if (k === 'kelime') return kelimelerim13();
+  if (k === 'okuma') return okumaListe13();
+  if (k === 'ok') return okuma13(a, b);
+  if (k === 'konusma') return konusma13(a);
+  return geri13();
 }
 
-/* ================= YAZMA ATÖLYESİ ================= */
-function yazmaListe12() {
-  const l = kayitlar12('yazma').sort((a, b) => b[0] - a[0]);
-  return geri12() + `<h2>✍️ Yazma atölyesi</h2><div class="card">${konus('dusun', 'İyi yazarlar önce planlar, sonra taslak yazar, dönüt alır ve düzeltir. Sen de öyle yap! Yazını gönderince öğretmenin her ölçütte nerede olduğunu ve neyi geliştirebileceğini yazacak.')}</div>
-   <div class="card"><h3>Yeni yazı başlat</h3><div class="atg12">${Object.entries(YAZMA12).map(([k, t]) => `<button data-v12="yazyeni:${k}"><span>${t.ikon}</span><b>${t.ad}</b><small>${esc(YAZMA_KONU12[k][0])}…</small></button>`).join('')}</div></div>
-   ${l.length ? `<h3>Yazılarım</h3>${l.map(r => { const d = r[3]; return `<button class="card yazl12" data-v12="yaz:${esc(r[2])}"><b>${YAZMA12[d.tur] ? YAZMA12[d.tur].ikon : '✍️'} ${esc(d.konu || 'Yazı')}</b><small>${esc((YAZMA12[d.tur] || {}).ad || '')} · ${tarih9(r[0])} · ${d.durum === 'sonhal' ? '✅ Son hâli gönderildi' : d.donut ? '💬 Dönüt geldi' : d.durum === 'gonderildi' ? '📨 Gönderildi' : '✏️ Taslak'}</small></button>`; }).join('')}` : ''}`;
+/* ================= GÜNÜN GÖREVİ: kişisel öğrenme rotası ================= */
+function soruBankasi13() {
+  const l = []; TEMALAR.forEach(t => t.metinler.forEach(m => { if (!acikMi(m.id)) return; (m.sorular || []).forEach((q, i) => { if (['mc', 'tf', 'yaz'].includes(q.t)) l.push({ id: m.id + '#' + i, q, m }); }); }));
+  return l;
 }
-function yazmaDurum12(an) {
-  if (V12.d && V12.d.an === an) return V12.d;
-  const k = kayit12('yazma', an), g = (V12.g || []).find(x => x[1] === an);
-  const d = k ? JSON.parse(JSON.stringify(k[3])) : { tur: g ? g[2].yazTur || 'hikaye' : (V12.yeniTur || 'hikaye'), konu: g ? (g[2].konu || g[2].baslik) : '', plan: {}, taslak: '', kontrol: [], durum: 'taslak' };
-  d.an = an; d.gorev = !!g; d.adim = d.adim || (d.durum === 'taslak' ? 1 : 3); if (d.donut && !d.sonhal) d.sonhal = d.taslak; V12.d = d; return d;
+function rotaKur13() {
+  const v = veri13('rota', 'durum', { q: {}, log: [] }), b = bugun12(), banka = soruBankasi13(), Q = v.q || {};
+  const kon = {}; ((V9.c && V9.c.kon) || []).forEach(r => { const x = kon[r[1]] = kon[r[1]] || { d: 0, t: 0 }; x.d += +r[2]; x.t += +r[3]; });
+  const zayif = Object.entries(kon).filter(([, x]) => x.t >= 2).sort((a, c) => a[1].d / a[1].t - c[1].d / c[1].t).slice(0, 3).map(([k]) => k);
+  const hafta = haftaninMetni12(SNF).metinler.map(m => m.id), sec = new Set(), items = [];
+  const ekle = (l, n, kaynak) => { karistir12(l).filter(x => !sec.has(x.id)).slice(0, n).forEach(x => { sec.add(x.id); items.push({ tip: 'soru', kaynak, ...x }); }); };
+  ekle(banka.filter(x => Q[x.id] && Q[x.id][1] <= b && Q[x.id][0] < 5).sort((a, c) => Q[a.id][1].localeCompare(Q[c.id][1])), 3, 'tekrar');
+  ekle(banka.filter(x => zayif.includes(x.q.k) && !Q[x.id]), 3, 'zayif');
+  ekle(banka.filter(x => hafta.includes(x.m.id) && !Q[x.id]), 2, 'hafta');
+  ekle(banka.filter(x => !Q[x.id]), 8 - items.length, 'yeni');
+  if (items.length < 8) ekle(banka, 8 - items.length, 'karisik');
+  const kv = veri13('kelime', 'kutu', { k: {}, gunler: [], ekle: [] }), havuz = kelimeHavuz13(), kelSira = kelimeSira13(kv, havuz).slice(0, 2);
+  kelSira.forEach(w => items.push({ tip: 'kelime', w, an: havuz.get(w), ops: karistir12([w, ...karistir12([...havuz.keys()].filter(x => x !== w)).slice(0, 3)]) }));
+  const gunNo = new Date().getDate();
+  if (gunNo % 2) { const c = CUMLE12[gunNo % CUMLE12.length]; items.push({ tip: 'cumle', c }); }
+  else { const e = EKKOK12[gunNo % EKKOK12.length], kk = e.kok.replace('-', ''); items.push({ tip: 'ekkok', e, ops: karistir12([kk, ...[...new Set([e.k.slice(0, Math.max(2, kk.length - 1)), e.k.slice(0, kk.length + 2), e.k.slice(0, kk.length + 1)].filter(x => x !== kk && x.length < e.k.length))].slice(0, 3)]) }); }
+  const yw = [...havuz.keys()].find(w => kv.k[w] && !kv.k[w][2]) || [...havuz.keys()][gunNo % Math.max(1, havuz.size)];
+  if (yw) items.push({ tip: 'yaz', w: yw, an: havuz.get(yw) });
+  items.forEach(x => { if (x.tip === 'soru' && x.q.t === 'mc') x.ops = karistir12(x.q.o.map((o, i) => [o, i])); });
+  return { mod: 'rota', items, i: 0, dogru: 0, v, kv, zayif, cevap: null, durum: null, giris: '' };
 }
-function yazmaEkran12(an) {
-  const d = yazmaDurum12(an), T = YAZMA12[d.tur] || YAZMA12.hikaye, kilit = d.durum !== 'taslak', ks = kelimeler12(d.taslak).length, ps = String(d.taslak || '').split(/\n\s*\n|\n/).filter(x => x.trim()).length;
-  const adim = (n, ad) => `<button class="${d.adim === n ? 'on' : ''}" data-v12="yadim:${n}">${n}. ${ad}</button>`;
+const KAYNAK13 = { tekrar: ['🔁', 'Tekrar: bunu daha önce yanlış yapmıştın'], zayif: ['🌱', 'Zorlandığın bir konu'], hafta: ['📅', 'Bu haftanın metninden'], yeni: ['✨', 'Yeni soru'], karisik: ['🎲', 'Karışık'] };
+function rota13() {
+  let d = V13.d; if (!d || d.mod !== 'rota') d = V13.d = rotaKur13();
+  const n = d.items.length;
+  if (!n) return geri13() + `<div class="card">${konus('dusun', 'Öğretmenin metin açınca sana özel görevler burada belirecek.')}</div>`;
+  if (d.i >= n) return rotaSon13();
+  const x = d.items[d.i], cevapli = d.durum != null;
   let ic = '';
-  if (d.donut && d.durum !== 'taslak') {
-    const D = d.donut; ic = `<div class="card donut12"><h3>💬 Öğretmeninin dönütü</h3><table class="ytab"><tbody>${YOLCUT12.map((o, i) => `<tr><td>${esc(o)}</td><td><span class="duz12 d${D.puan[i] || 0}">${D.puan[i] ? YDUZEY12[D.puan[i] - 1] : '–'}</span></td></tr>`).join('')}</tbody></table>
-      ${D.guclu ? `<p>💪 <b>Güçlü yanın:</b> ${esc(D.guclu)}</p>` : ''}${D.gelistir ? `<p>🌱 <b>Bir sonraki adım:</b> ${esc(D.gelistir)}</p>` : ''}${D.yorum ? `<p>${esc(D.yorum)}</p>` : ''}</div>
-      <div class="card"><h3>✨ Son hâl</h3><p class="note">Dönütü dikkate alarak yazını düzelt ve son hâlini gönder.</p><textarea rows="12" data-y12="sonhal" ${d.durum === 'sonhal' ? 'readonly' : ''}>${esc(d.sonhal || '')}</textarea>
-      ${d.durum === 'sonhal' ? '<p class="ok8">✅ Son hâlini gönderdin. Tebrikler!</p>' : `${msj12()}<div class="bar-row"><button class="btn blue" data-v12="ygonder:son">Son hâlini gönder</button></div>`}</div>
-      <details class="ac11"><summary>İlk taslağım</summary><div class="ans">${esc(d.taslak)}</div></details>`;
-  } else if (d.adim === 1) {
-    ic = `<div class="card"><h3>🗺️ Planla</h3><p class="note">Yazmaya başlamadan önce fikirlerini kısa notlarla düzenle.</p>${T.plan.map(([k, l]) => `<label>${esc(l)}</label><textarea rows="2" data-y12="plan.${k}" ${kilit ? 'readonly' : ''}>${esc(d.plan[k] || '')}</textarea>`).join('')}
-      <div class="bar-row"><button class="btn blue" data-v12="yadim:2">Taslağa geç →</button></div></div>`;
-  } else if (d.adim === 2) {
-    ic = `<div class="card"><h3>📝 Taslak</h3><details class="ac11"><summary>Planım</summary>${T.plan.map(([k, l]) => `<p><small>${esc(l)}</small><br>${esc(d.plan[k] || '–')}</p>`).join('')}</details>
-      <textarea rows="14" data-y12="taslak" placeholder="Başlığını yaz, sonra paragraflarını yaz. Paragraflar arasında boş satır bırak." ${kilit ? 'readonly' : ''}>${esc(d.taslak || '')}</textarea>
-      <p class="note" id="y12say">${ks} kelime · ${ps} paragraf</p><div class="bar-row"><button class="btn alt" data-v12="yadim:1">← Plan</button><button class="btn alt" data-v12="ykaydet">💾 Taslağı kaydet</button><button class="btn blue" data-v12="yadim:3">Kendimi kontrol edeyim →</button></div>${msj12()}</div>`;
-  } else {
-    ic = `<div class="card"><h3>✅ Kendini kontrol et</h3><p class="note">Yazını oku ve yaptıklarını işaretle. Eksik olanı düzeltmek için taslağa dönebilirsin.</p>
-      ${T.kontrol.map((x, i) => `<label class="chk"><input type="checkbox" data-y12="kontrol.${i}" ${d.kontrol[i] ? 'checked' : ''} ${kilit ? 'disabled' : ''}> ${esc(x)}</label>`).join('')}
-      ${kilit ? `<p class="ok8">📨 Yazını öğretmenine gönderdin. Dönüt gelince burada göreceksin.</p>` : `${msj12()}<div class="bar-row"><button class="btn alt" data-v12="yadim:2">← Taslak</button><button class="btn blue" data-v12="ygonder:ilk">📨 Öğretmenime gönder</button></div>`}</div>`;
+  if (x.tip === 'soru') {
+    const q = x.q, [ik, ka] = KAYNAK13[x.kaynak];
+    ic = `<div class="kay13">${ik} ${ka} · ${esc(KAD(q.k) || '')} · <small>${esc(x.m.ad)}</small></div><p class="soru13">${q.q}</p>`;
+    if (q.t === 'mc') ic += secB13(x.ops.map(o => o[0]), 'rc', d.cevap, cevapli, x.ops.findIndex(o => o[1] === 0));
+    else if (q.t === 'tf') ic += secB13(['✔️ Doğru', '✖️ Yanlış'], 'rc', d.cevap, cevapli, q.a ? 0 : 1);
+    else ic += `<input class="giris13" data-y13="giris" value="${esc(d.giris)}" ${cevapli ? 'readonly' : ''} placeholder="Cevabını yaz">${cevapli ? '' : '<div class="bar-row"><button class="btn blue" data-v13="ryaz">Kontrol et</button></div>'}`;
+    if (cevapli) ic += `<div class="geri13 ${d.durum ? 'ok' : 'no'}"><b>${d.durum ? '✅ Doğru!' : '❌ Doğrusu:'}</b> ${!d.durum && q.t === 'yaz' ? esc(q.a[0]) + ' ' : ''}${q.x ? '<p>💡 ' + q.x + '</p>' : ''}</div>`;
+  } else if (x.tip === 'kelime') {
+    ic = `<div class="kay13">🔤 Kelime tekrarı</div><p class="anlam12">“${esc(x.an)}”</p><p class="note">Bu anlama gelen kelime hangisi?</p>` + secB13(x.ops.map(esc), 'rc', d.cevap, cevapli, x.ops.indexOf(x.w));
+  } else if (x.tip === 'cumle') {
+    ic = `<div class="kay13">🔗 Cümle birleştirme</div><p class="cum12">1️⃣ ${esc(x.c.a)}<br>2️⃣ ${esc(x.c.b)}</p><p>Bu iki cümleyi <b>${esc(x.c.bag)}</b> ile tek cümle yap.</p><textarea rows="2" data-y13="giris" ${cevapli ? 'readonly' : ''}>${esc(d.giris)}</textarea>`
+      + (cevapli ? `<div class="geri13 ${d.durum ? 'ok' : 'no'}"><b>${d.durum ? '✅ Harika!' : '💡 Örnek:'}</b> ${esc(x.c.kabul[0])}</div>` : `<div class="bar-row"><button class="btn blue" data-v13="rcumle">Kontrol et</button></div>`);
+  } else if (x.tip === 'ekkok') {
+    const e = x.e; ic = `<div class="kay13">🧩 Ek-kök</div><p class="anlam12">${esc(e.k)}</p><p class="note">Bu kelimenin kökü hangisi?</p>` + secB13(x.ops.map(esc), 'rc', d.cevap, cevapli, x.ops.indexOf(e.kok.replace('-', '')))
+      + (cevapli ? `<p class="parca12k"><span class="kok12">${esc(e.kok)}</span>${e.y.map(y => `<span class="yap12">${esc(y)}</span>`).join('')}${e.c.map(y => `<span class="cek12">${esc(y)}</span>`).join('')}</p><p class="note">🟦 kök · 🟩 yapım eki (yeni kelime yapar) · 🟧 çekim eki · ${esc(e.anl)}</p>` : '');
+  } else if (x.tip === 'yaz') {
+    ic = `<div class="kay13">✍️ Kelimeden yazıya</div><p><b>${esc(x.w)}</b>: ${esc(x.an)}</p><p>Bu kelimeyi kullanarak kendi cümleni yaz.</p><textarea rows="2" data-y13="giris" ${cevapli ? 'readonly' : ''}>${esc(d.giris)}</textarea>`
+      + (d.sorun && !cevapli ? `<ul class="sor13">${d.sorun.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '') + (cevapli ? `<div class="geri13 ok"><b>✅ Güzel cümle!</b> “${esc(x.w)}” artık senin kelime hazinende.</div>` : `<div class="bar-row"><button class="btn blue" data-v13="ryazkel">Kontrol et</button>${d.deneme >= 2 ? '<button class="btn alt" data-v13="rgec">Geç</button>' : ''}</div>`);
   }
-  return geri12('yazma') + `<h2>${T.ikon} ${esc(d.konu || T.ad)}</h2>${d.gorev ? '' : !kilit ? `<div class="card"><label>Konu</label><input data-y12="konu" value="${esc(d.konu || '')}" list="y12konu"><datalist id="y12konu">${YAZMA_KONU12[d.tur].map(k => `<option value="${esc(k)}">`).join('')}</datalist></div>` : ''}
-    ${d.donut && d.durum !== 'taslak' ? '' : `<div class="tabs yazma12">${adim(1, 'Planla')}${adim(2, 'Taslak')}${adim(3, 'Kontrol et')}</div>`}${ic}`;
+  return geri13() + `<div class="rotabas13"><b>🚀 Günün görevi</b><span>${d.i + 1} / ${n}</span></div><span class="hbar12 buyuk"><i style="width:${Math.round(d.i / n * 100)}%"></i></span>
+    <div class="card rota13">${ic}${cevapli ? `<div class="bar-row"><button class="btn blue big11" data-v13="rdevam">${d.i === n - 1 ? 'Bitir 🏁' : 'Devam →'}</button></div>` : ''}</div>`;
 }
-async function yazmaGonder12(tip) {
-  const d = V12.d, T = YAZMA12[d.tur];
-  if (tip === 'ilk') {
-    if (!String(d.konu || '').trim()) { V12.msj = 'Önce konunu yaz.'; return mfTazele(); }
-    if (kelimeler12(d.taslak).length < 40) { V12.msj = 'Taslağın çok kısa. En az 40 kelime yaz.'; d.adim = 2; return mfTazele(); }
-    if (T.kontrol.some((x, i) => !d.kontrol[i]) && !confirm('Kontrol listesinde işaretlemediğin maddeler var. Yine de gönderilsin mi?')) return;
-    d.durum = 'gonderildi'; d.gonderim = Date.now();
-  } else { if (kelimeler12(d.sonhal).length < 40) { V12.msj = 'Son hâlin çok kısa.'; return mfTazele(); } d.durum = 'sonhal'; d.sonGonderim = Date.now(); }
-  V12.msj = 'Gönderiliyor…'; mfTazele();
-  try { const v = Object.assign({}, d); delete v.an; delete v.adim; delete v.gorev; delete v.donut; await kaydet12('yazma', d.an, v); V12.msj = '✅ Gönderildi.'; V12.d = null; }
-  catch (e) { V12.msj = 'Gönderilemedi: ' + e.message; if (tip === 'ilk') d.durum = 'taslak'; else d.durum = 'gonderildi'; }
+function rotaCevap13(dogru) {
+  const d = V13.d, x = d.items[d.i], b = bugun12(); d.durum = dogru; if (dogru) d.dogru++;
+  if (x.tip === 'soru') { const Q = d.v.q = d.v.q || {}, s = Q[x.id]; if (dogru) { const kutu = s ? Math.min(5, s[0] + 1) : 2; Q[x.id] = [kutu, gunEkle12(b, ARALIK12[kutu])]; } else Q[x.id] = [1, gunEkle12(b, 1)]; }
+  if (x.tip === 'kelime' || x.tip === 'yaz') { const K = d.kv.k[x.w] || [0, b]; if (x.tip === 'kelime') { K[0] = dogru ? Math.min(5, K[0] + 1) : 1; K[1] = gunEkle12(b, dogru ? ARALIK12[K[0]] : 1); } else { K[2] = 1; if (!K[0]) { K[0] = 1; K[1] = gunEkle12(b, 1); } } d.kv.k[x.w] = K; }
   mfTazele();
 }
-
-/* ================= REHBERLİ OKUMA ================= */
-function rehberliDurum12(pid, gid) {
-  if (V12.d && V12.d.pid === pid && V12.d.mod === 'reh') return V12.d;
-  const p = okumaBul12(pid);
-  return V12.d = { mod: 'reh', pid, gid, adim: 0, tahmin: '', st: {}, kc: {}, ops: p.parca.map(x => karistir12(x.k[1].map((o, i) => [o, i]))), sops: p.son.map(x => karistir12(x[1].map((o, i) => [o, i]))), son: {}, acik: '', ilk: 0 };
+async function rotaKaydet13() {
+  const d = V13.d, b = bugun12(), log = d.v.log = d.v.log || [], i = log.findIndex(x => x.g === b);
+  if (i >= 0) { log[i].d += d.dogru; log[i].t += d.items.length; } else log.push({ g: b, d: d.dogru, t: d.items.length });
+  d.v.log = log.slice(-120); if (!d.kv.gunler.includes(b)) d.kv.gunler.push(b);
+  try { await kaydet13('rota', 'durum', d.v); await kaydet13('kelime', 'kutu', d.kv); d.kaydedildi = true; } catch (e) { V13.msj = 'Kaydedilemedi: ' + e.message; }
+  mfTazele(); if (typeof konfeti === 'function' && d.dogru / d.items.length >= .7) setTimeout(konfeti, 80);
 }
-function rehberli12(pid, gid) {
-  const p = okumaBul12(pid); if (!p) return geri12('oku');
-  const d = rehberliDurum12(pid, gid), n = p.parca.length;
-  let h = geri12('oku') + `<h2>🧭 ${esc(p.ad)}</h2><p class="note">${esc(p.tur)} · Rehberli okuma</p>`;
-  h += `<div class="card strat12"><b>🔮 Okumadan önce</b><p>${esc(p.onBilgi)}</p><textarea rows="2" data-y12="tahmin" ${d.adim > 0 ? 'readonly' : ''}>${esc(d.tahmin)}</textarea>${d.adim === 0 ? `<div class="bar-row"><button class="btn blue" data-v12="radim">Okumaya başla →</button></div>` : ''}</div>`;
-  for (let i = 0; i < Math.min(d.adim, n); i++) {
-    const x = p.parca[i], c = d.kc[i] || {}, kil = c.tamam, [sik, sad] = STRATEJI12[x.s[0]];
-    h += `<div class="card parca12"><div class="okumametin12">${x.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>
-      <div class="kontrol12"><small>🔎 Anladım mı?</small>${sec12(x.k[0], d.ops[i].map(o => o[0]), 'rk:' + i, c.sec, kil, d.ops[i].findIndex(o => o[1] === 0))}${kil ? `<p class="note">💡 ${esc(x.x)}</p>` : c.yanlis ? `<p class="err">Tekrar düşün. İpucu: ilgili cümleyi yeniden oku.</p>` : ''}</div>
-      <div class="strat12"><b>${sik} ${sad}</b><p>${esc(x.s[1])}</p><textarea rows="2" data-y12="st.${i}" ${i < d.adim - 1 ? 'readonly' : ''}>${esc(d.st[i] || '')}</textarea></div>
-      ${i === d.adim - 1 ? `${msj12()}<div class="bar-row"><button class="btn blue" data-v12="radim">${i === n - 1 ? 'Metni bitirdim →' : 'Sonraki bölüm →'}</button></div>` : ''}</div>`;
-  }
-  if (d.adim > n) {
-    h += `<div class="card"><h3>🏁 Okuduktan sonra</h3>${p.son.map((s, i) => { const c = d.son[i]; return sec12(s[0], d.sops[i].map(o => o[0]), 'rs:' + i, c, d.bitti, d.sops[i].findIndex(o => o[1] === 0)); }).join('')}
-      <label>${esc(p.acik)}</label><textarea rows="3" data-y12="acik" ${d.bitti ? 'readonly' : ''}>${esc(d.acik)}</textarea>
-      <label>🔮 Okumadan önceki tahminin doğru çıktı mı? Neden?</label><textarea rows="2" data-y12="tahminSonuc" ${d.bitti ? 'readonly' : ''}>${esc(d.tahminSonuc || '')}</textarea>
-      ${d.bitti ? `<p class="ok8">✅ Kaydedildi. Bölüm sorularında ilk denemede ${d.ilk}/${n}, son sorularda ${d.sonDogru}/${p.son.length} doğru.</p>` : `${msj12()}<div class="bar-row"><button class="btn blue" data-v12="rbitir">Bitir ve kaydet</button></div>`}</div>`;
+function rotaSon13() {
+  const d = V13.d, n = d.items.length, P = benimPuan13(), sv = seviye13(P.xp), yarin = Object.values(d.v.q || {}).filter(q => q[1] <= gunEkle12(bugun12(), 1) && q[0] < 5).length;
+  if (!d.kaydedildi && !d.kaydediliyor) { d.kaydediliyor = true; rotaKaydet13(); }
+  const oran = d.dogru / n, soz = oran >= .9 ? 'Muhteşemsin! 🌟' : oran >= .7 ? 'Çok iyi gidiyorsun! 💪' : oran >= .5 ? 'Güzel çalıştın, yanlışların yarın karşına çıkacak.' : 'Hatalar öğrenmenin parçası. Yarın bu soruları yeniden göreceksin ve daha iyi olacaksın!';
+  return geri13() + `<div class="card son13"><h2>🏁 Günün görevi bitti!</h2><p class="buyuk13">${d.dogru} / ${n} doğru</p><p>${soz}</p>
+    <div class="stats"><div class="stat"><b>+${d.dogru * 10 + n * 2}</b><span>puan kazandın</span></div><div class="stat"><b>🔥 ${seri13(P.gunler)}</b><span>gün seri</span></div><div class="stat"><b>${sv.ik}</b><span>${sv.ad}</span></div></div>
+    ${yarin ? `<p class="note">🔁 Yarın ${yarin} soruyu yeniden göreceksin. Aralıklarla tekrar etmek öğrendiklerini kalıcı yapar.</p>` : ''}${d.zayif.length ? `<p class="note">🌱 Üzerinde çalıştığın konular: ${d.zayif.map(k => esc(KAD(k))).join(', ')}</p>` : ''}
+    ${msj13()}<div class="bar-row"><button class="btn alt" data-v13="">Ana sayfa</button><button class="btn blue" data-v13="rotayeni">Bir tur daha</button></div></div>`;
+}
+
+/* ================= YAZMA KOÇU ================= */
+const taslakAnahtar13 = an => 'z13_taslak_' + (S.ogr ? S.ogr.kimlik : '') + '_' + an;
+function yazmaListe13() {
+  const l = kayitlar13('yazma').filter(r => r[3].durum && r[3].durum !== 'taslak').sort((a, b) => b[0] - a[0]);
+  const gy = (V13.g || []).filter(g => g[2].tur === 'yazma' && !kayit13('yazma', g[1]));
+  return geri13() + `<h2>✍️ Yazma koçu</h2><div class="card">${konus('dusun', 'Yaz, sonra <b>“Koçum kontrol etsin”</b> düğmesine bas. Koçun yazını hemen puanlar, hatalarını işaretler ve neyi geliştirebileceğini söyler. Düzelt, yeniden kontrol ettir, puanını yükselt!')}</div>
+   ${gy.length ? `<div class="card"><h3>📌 Öğretmeninin verdiği yazma görevleri</h3>${gy.map(g => `<button class="card yazl12" data-v13="yz:${esc(g[1])}"><b>${esc(g[2].konu || g[2].baslik)}</b><small>${esc((YAZMA12[g[2].yazTur] || {}).ad || '')}${g[2].son ? ' · ' + kalanGun13(g[2].son) : ''}</small></button>`).join('')}</div>` : ''}
+   <div class="card"><h3>Yeni yazı</h3><div class="atg12">${Object.entries(YAZMA12).map(([k, t]) => `<button data-v13="yzyeni:${k}"><span>${t.ikon}</span><b>${t.ad}</b><small>${esc(YAZMA_KONU12[k][0])}…</small></button>`).join('')}</div></div>
+   ${l.length ? `<h3>Yazılarım</h3>${l.map(r => { const v = r[3]; return `<div class="card yazl13"><b>${esc(v.konu || 'Yazı')}</b><small>${tarih9(r[0])} · ${v.kel || 0} kelime · koç puanı <b>${v.puan}</b>${(v.surumler || []).length > 1 ? ' (ilk: ' + v.surumler[0] + ')' : ''}${(v.hedefKullanilan || []).length ? ' · ✍️ ' + v.hedefKullanilan.length + ' hedef kelime' : ''}</small></div>`; }).join('')}` : ''}`;
+}
+function yazmaDurum13(an) {
+  if (V13.d && V13.d.mod === 'yz' && V13.d.an === an) return V13.d;
+  const g = (V13.g || []).find(x => x[1] === an), k = kayit13('yazma', an), kv = veri13('kelime', 'kutu', { k: {} }), havuz = kelimeHavuz13();
+  const ogrenilen = [...havuz.keys()].filter(w => kv.k[w] && kv.k[w][0] >= 1 && !kv.k[w][2]), hedefKelime = karistir12(ogrenilen.length >= 3 ? ogrenilen : [...havuz.keys()]).slice(0, 3);
+  let taslak = ''; try { taslak = localStorage.getItem(taslakAnahtar13(an)) || ''; } catch (e) {}
+  const v = k ? k[3] : null, tur = g ? g[2].yazTur || 'hikaye' : v ? v.tur : V13.yeniTur || 'hikaye';
+  return V13.d = { mod: 'yz', an, tur, konu: g ? g[2].konu || g[2].baslik : v ? v.konu : '', gorev: !!g, metin: v ? v.metin : taslak, hedefKelime: v ? v.hedefKelime || hedefKelime : hedefKelime, surumler: v ? v.surumler || [] : [], a: null, gonderildi: !!v };
+}
+function yazmaKoc13(an) {
+  const d = yazmaDurum13(an), T = YAZMA12[d.tur] || YAZMA12.hikaye, a = d.a, onceki = kayitlar13('yazma').filter(r => r[2] !== an && r[3].durum === 'gonderildi').sort((x, y) => y[0] - x[0])[0];
+  let h = geri13('yazma') + `<h2>${T.ikon} ${esc(T.ad)}</h2>
+    <div class="card">${d.gorev || d.gonderildi ? `<p class="konu13">📝 ${esc(d.konu)}</p>` : `<label>Konun</label><input data-y13="konu" value="${esc(d.konu)}" list="k13"><datalist id="k13">${YAZMA_KONU12[d.tur].map(k => `<option value="${esc(k)}">`).join('')}</datalist>`}
+    <p class="hk13">🎯 Hedef kelimeler (kullanırsan bonus puan): ${d.hedefKelime.map(w => `<span class="${d.metin && kullandi13(d.metin, w) ? 'on' : ''}">${esc(w)}</span>`).join('')}</p>
+    <details class="ac11"><summary>💡 Yazmadan önce planla</summary>${T.plan.map(([, l]) => `<p class="note">• ${esc(l)}</p>`).join('')}<p class="note">Paragraflar arasında boş satır bırak: giriş, gelişme, sonuç.</p></details>
+    <textarea rows="13" data-y13="metin" ${d.gonderildi ? 'readonly' : ''} placeholder="Başlığını yaz, sonra paragraflarını yaz…">${esc(d.metin || '')}</textarea>
+    <p class="note" id="yz13say">${kelimeler12(d.metin).length} kelime · hedef ${({ '5': 100, '6': 120, '7': 150 })[SNF] || 120}</p>
+    ${d.gonderildi ? (V13.msj ? msj13() : '<p class="ok8">📨 Bu yazını gönderdin.</p>') : `<div class="bar-row"><button class="btn blue big11" data-v13="yzkontrol">🔍 Koçum kontrol etsin</button></div>`}</div>`;
+  if (a) {
+    const tipler = {}; a.sorun.forEach(s => tipler[s.tip] = (tipler[s.tip] || 0) + 1);
+    h += `<div class="card koc13"><div class="kocbas13"><div class="puan13"><b>${a.top}</b><small>/100</small></div><div>${d.surumler.length > 1 ? `<p>📈 ${d.surumler.join(' → ')}${a.top > d.surumler[d.surumler.length - 2] ? ' · Puanın yükseldi!' : ''}</p>` : '<p>İlk kontrol</p>'}
+      ${onceki && onceki[3].hata100 != null ? `<p class="note">Önceki yazında 100 kelimede ${onceki[3].hata100} hata vardı, şimdi ${a.hata100}${a.hata100 < onceki[3].hata100 ? ' 🎉' : ''}.</p>` : ''}</div></div>
+      ${a.olcut.map((o, i) => `<div class="olc13"><span>${esc(o)}</span><span class="hbar12"><i style="width:${a.puan[i] * 25}%"></i></span><b>${YDUZEY12[a.puan[i] - 1]}</b></div>`).join('')}
+      <p>💪 <b>Güçlü yanın:</b> ${esc(a.guclu)}</p><p>🌱 <b>Şimdi şunu dene:</b> ${esc(a.adim)}</p>
+      ${a.hedefKullanilan.length ? `<p>🎯 Hedef kelimelerden kullandıkların: <b>${a.hedefKullanilan.map(esc).join(', ')}</b></p>` : ''}
+      ${a.sorun.length ? `<div class="tip13">${Object.entries(tipler).map(([t, n]) => `<span class="yz13 ${t}">${SORUNAD13[t][0]} ${SORUNAD13[t][1]}: ${n}</span>`).join('')}</div><p class="note">İşaretli kelimelere dokun ya da üzerine gel; ne yapman gerektiğini görürsün.</p>
+        <div class="isaretli13">${yazmaIsaretli13(a)}</div><ul class="sor13">${[...new Set(a.sorun.map(s => s.mesaj))].slice(0, 8).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '<p class="ok8">Koçun yazım ve noktalama hatası bulmadı. 👏</p>'}
+      <p class="note">Koç; uzunluğa, paragraflara, kelime çeşitliliğine, yazım ve noktalamaya bakar. Yazının ne kadar ilgi çekici olduğunu ölçemez: bunun için yazını bir arkadaşına ya da ailene okut.</p>
+      ${d.gonderildi ? '' : `${msj13()}<div class="bar-row"><button class="btn alt" data-v13="yzkontrol">🔁 Düzelttim, yeniden kontrol et</button><button class="btn blue" data-v13="yzgonder">📨 Yazımı gönder</button></div>`}</div>`;
   }
   return h;
 }
-async function rehberliBitir12() {
-  const d = V12.d, p = okumaBul12(d.pid);
-  if (p.son.some((s, i) => d.son[i] == null) || kelimeler12(d.acik).length < 5) { V12.msj = 'Bütün soruları cevapla ve açık uçlu soruya en az bir cümle yaz.'; return mfTazele(); }
-  d.sonDogru = p.son.filter((s, i) => d.sops[i][d.son[i]][1] === 0).length;
-  const veri = { pid: d.pid, ad: p.ad, ilk: d.ilk, bolum: p.parca.length, sonDogru: d.sonDogru, sonToplam: p.son.length, puan: Math.round((d.ilk + d.sonDogru) / (p.parca.length + p.son.length) * 100), tahmin: d.tahmin, strateji: d.st, acik: d.acik, tahminSonuc: d.tahminSonuc || '' };
-  try { await kaydet12('rehberli', d.gid || d.pid, veri); d.bitti = true; V12.msj = ''; } catch (e) { V12.msj = 'Kaydedilemedi: ' + e.message; }
-  mfTazele();
-}
 
-/* ================= AKICI OKUMA (tekrarlı okuma, doğruluk) ================= */
-function akici12(pid, gid, tarama) {
-  const p = okumaBul12(pid); if (!p) return geri12('akici');
-  let d = V12.d; if (!d || d.mod !== 'ak' || d.pid !== pid) d = V12.d = { mod: 'ak', pid, gid, tarama, durum: 'hazir', den: [], son: null, sops: p.son.map(x => karistir12(x[1].map((o, i) => [o, i]))), cev: {} };
-  const tur = d.den.length + 1, maks = tarama ? 1 : 3, metin = metinDuz12(p);
-  const kelimeHtml = () => { const s = d.son, A = metin.split(/\s+/); let wi = 0;
-    return p.parca.map(x => `<p>${x.p.join(' ').split(/\s+/).map(w => { const n = kelimeler12(w).length, ys = s && s.esles && n && wi < s.okunan && !s.esles[wi]; wi += n; return ys ? `<mark class="kac12">${esc(w)}</mark>` : esc(w); }).join(' ')}</p>`).join(''); };
-  let h = geri12(tarama ? '' : 'akici') + `<h2>${tarama ? '🩺 Okuma taraması' : '🗣️ Akıcı okuma'}: ${esc(p.ad)}</h2>`;
-  if (tarama && d.durum !== 'sorular' && d.durum !== 'bitti') h += `<div class="card">${konus('dusun', 'Başla’ya basınca metni sesli ve anlayarak oku. Bir dakika sonra sistem okumayı durduracak, ardından metinle ilgili soruları cevaplayacaksın. Acele etme, normal hızında oku.')}</div>`;
-  if (!tarama) h += `<div class="card"><div class="tur12">${[1, 2, 3].map(i => `<span class="${i < tur ? 'ok' : i === tur ? 'on' : ''}">${i}. okuma${d.den[i - 1] ? `<b>${d.den[i - 1].wcpm}</b>` : ''}</span>`).join('')}</div>
-    ${d.den.length ? `<p class="note">Dakikada doğru okuduğun kelime: ${d.den.map(x => x.wcpm).join(' → ')}${d.den.length > 1 ? (d.den.at(-1).wcpm >= d.den[0].wcpm ? ' 🎉 Gelişiyorsun!' : ' · Acele etme, doğru okumak daha önemli.') : ''}</p>` : `<p class="note">Önce örnek okumayı dinle: nerede durduğuna, nasıl vurgu yaptığına dikkat et. Sonra aynı metni üç kez oku.</p>`}</div>`;
-  if (d.durum === 'hazir' || d.durum === 'sonuc') {
-    if (d.durum === 'sonuc') { const s = d.son; h += `<div class="card sonuc12"><div class="stats"><div class="stat"><b>${s.wcpm}</b><span>dakikada doğru kelime</span></div><div class="stat"><b>%${s.dogruluk}</b><span>doğruluk</span></div><div class="stat"><b>${s.sure} sn</b><span>süre</span></div></div>
-      ${s.yanlis.length ? `<p>🔍 Takıldığın ya da atladığın kelimeler: ${s.yanlis.map(w => `<mark class="kac12">${esc(w)}</mark>`).join(' ')}</p><p class="note">Bu kelimeler metinde sarıyla işaretlendi. Sistem bazen doğru okunan kelimeyi de duyamayabilir.</p>` : '<p class="ok8">Harika! Kelimelerin hepsini doğru okudun.</p>'}</div>`; }
-    if (d.durum === 'hazir' || (!tarama && d.den.length < maks)) h += `<div class="bar-row">${TTS.var && !tarama ? `<button class="btn alt" data-v12="akdinle">🔊 Örnek okumayı dinle</button>` : ''}<button class="btn blue big11" data-v12="akbasla">🎤 ${d.den.length ? (tur) + '. okumaya başla' : 'Okumaya başla'}</button></div>`;
-    if (d.hata) h += `<p class="err">🎤 ${esc(d.hata)}</p>`;
-    if (!tarama && d.den.length) h += `<div class="bar-row">${d.son && d.son.yanlis.length ? '<button class="btn alt" data-v12="akekle">🔤 Takıldığım kelimeleri kelime kutuma ekle</button>' : ''}<button class="btn ${d.den.length >= maks ? 'blue' : 'alt'}" data-v12="akkaydet">💾 Kaydet ve bitir</button></div>${msj12()}`;
-  }
-  if (d.durum === 'okuyor') h += `<div class="card okuyor12"><div class="sayac11 kucuk"><span id="ak12sure">0</span><small>saniye · 🔴 dinliyorum</small></div><p class="note" id="ak12duy"></p><div class="bar-row"><button class="btn blue" data-v12="akbitir">■ Bitirdim</button></div></div>`;
-  if (d.durum === 'aciliyor' || d.durum === 'bitiyor') h += `<div class="spin">${d.durum === 'aciliyor' ? 'Mikrofon açılıyor…' : 'Okuman değerlendiriliyor…'}</div>`;
-  if (tarama && (d.durum === 'sorular' || d.durum === 'bitti')) {
-    h += `<div class="card"><p>Okuma: <b>${d.son.wcpm}</b> doğru kelime/dk · doğruluk %${d.son.dogruluk}</p>${p.son.map((s, i) => sec12(s[0], d.sops[i].map(o => o[0]), 'aks:' + i, d.cev[i], d.durum === 'bitti', d.sops[i].findIndex(o => o[1] === 0))).join('')}
-      ${d.durum === 'bitti' ? '<p class="ok8">✅ Taraman öğretmenine gönderildi. Teşekkürler!</p>' : `${msj12()}<div class="bar-row"><button class="btn blue" data-v12="akkaydet">Gönder</button></div>`}</div>`;
-    return h;
-  }
-  return h + `<div class="card okumametin12 buyuk12 ${d.durum === 'okuyor' && tarama ? '' : ''}">${kelimeHtml()}</div>`;
-}
-let saat12 = null;
-async function akBasla12() {
-  const d = V12.d, p = okumaBul12(d.pid); TTS.dur(); d.hata = ''; d.durum = 'aciliyor'; d.son = null; mfTazele();
-  d.kayit = await SES12.baslat(m => { d.duy = m; const e = document.getElementById('ak12duy'); if (e) e.textContent = m.split(' ').slice(-12).join(' '); });
-  if (d.kayit.hata) { d.durum = d.den.length ? 'sonuc' : 'hazir'; d.hata = d.kayit.hata; d.kayit = null; if (d.den.length) d.son = d.den.at(-1); return mfTazele(); }
-  d.durum = 'okuyor'; d.t0 = Date.now(); d.duy = ''; mfTazele();
-  saat12 = setInterval(() => { const sn = Math.floor((Date.now() - d.t0) / 1000), e = document.getElementById('ak12sure'); if (e) e.textContent = d.tarama ? 60 - sn : sn; if ((d.tarama && sn >= 60) || sn >= 240) akBitir12(); }, 300);
-}
-async function akBitir12() {
-  const d = V12.d; if (!d || d.durum !== 'okuyor') return; clearInterval(saat12); saat12 = null;
-  const sure = Math.max(5, Math.round((Date.now() - d.t0) / 1000)); d.durum = 'bitiyor'; mfTazele();
-  const r = await d.kayit.dur(); d.kayit = null;
-  if (!r.calisti) { d.hata = r.hata; d.durum = d.den.length ? 'sonuc' : 'hazir'; if (d.den.length) d.son = d.den.at(-1); return mfTazele(); }
-  const a = hizala12(metinDuz12(okumaBul12(d.pid)), r.metin || d.duy);
-  d.son = { wcpm: Math.round(a.dogru / (sure / 60)), dogruluk: a.okunan ? Math.round(a.dogru / a.okunan * 100) : 0, sure, okunan: a.okunan, dogru: a.dogru, yanlis: a.yanlis, esles: a.esles };
-  d.den.push({ wcpm: d.son.wcpm, dogruluk: d.son.dogruluk, sure, okunan: a.okunan });
-  d.durum = d.tarama ? 'sorular' : 'sonuc'; mfTazele();
-}
-async function akKaydet12() {
-  const d = V12.d, p = okumaBul12(d.pid);
-  if (d.tarama) {
-    if (p.son.some((s, i) => d.cev[i] == null)) { V12.msj = 'Bütün soruları cevapla.'; return mfTazele(); }
-    const dogru = p.son.filter((s, i) => d.sops[i][d.cev[i]][1] === 0).length;
-    try { await kaydet12('tarama', d.gid || d.pid, { pid: d.pid, ad: p.ad, wcpm: d.son.wcpm, dogruluk: d.son.dogruluk, anlama: dogru, anlamaToplam: p.son.length, zor: d.son.yanlis }); d.durum = 'bitti'; V12.msj = ''; } catch (e) { V12.msj = 'Gönderilemedi: ' + e.message; }
-    return mfTazele();
-  }
-  try { await kaydet12('akicilik', d.gid || d.pid + '-' + Date.now().toString(36), { pid: d.pid, ad: p.ad, denemeler: d.den, zor: [...new Set(d.den.length ? (d.son || {}).yanlis || [] : [])] }); V12.msj = '✅ Okuman kaydedildi.'; V12.d = null; S.v12 = d.gid ? null : 'akici'; }
-  catch (e) { V12.msj = 'Kaydedilemedi: ' + e.message; }
-  mfTazele();
-}
-
-/* ================= DİNLEME ================= */
-function dinleme12(pid, gid) {
-  const p = okumaBul12(pid); if (!p) return geri12('dinle');
-  let d = V12.d; if (!d || d.mod !== 'din' || d.pid !== pid) d = V12.d = { mod: 'din', pid, gid, kez: 0, cal: false, cev: {}, acik: '', sorular: [...p.parca.map(x => [x.k[0], x.k[1]]), ...p.son].map(s => [s[0], karistir12(s[1].map((o, i) => [o, i]))]) };
-  let h = geri12('dinle') + `<h2>🎧 ${esc(p.ad)}</h2><div class="card">${konus('dusun', TTS.var ? 'Metni dinle. İstersen bir kez daha dinleyebilirsin. Dinlerken önemli gördüğün bilgileri not alabilirsin.' : 'Bu cihazda sesli okuma özelliği yok. Metni öğretmenin ya da bir arkadaşın sana okusun; o sırada sen metni görme.')}</div>
-   <div class="card"><div class="bar-row">${TTS.var ? `<button class="btn blue big11" data-v12="dincal" ${d.kez >= 2 && !d.cal ? 'disabled' : ''}>${d.cal ? '■ Durdur' : d.kez ? '🔁 Bir kez daha dinle' : '▶ Dinle'}</button>` : ''}<span class="note">${d.kez} kez dinledin${d.kez >= 2 ? ' (en fazla 2)' : ''}</span></div>
-   <label>Notlarım</label><textarea rows="3" data-y12="not">${esc(d.not || '')}</textarea></div>`;
-  if (d.kez || !TTS.var) h += `<div class="card"><h3>Sorular</h3>${d.sorular.map((s, i) => sec12(s[0], s[1].map(o => o[0]), 'dns:' + i, d.cev[i], d.bitti, s[1].findIndex(o => o[1] === 0))).join('')}
-    <label>${esc(p.acik)}</label><textarea rows="3" data-y12="acik" ${d.bitti ? 'readonly' : ''}>${esc(d.acik)}</textarea>
-    ${d.bitti ? `<p class="ok8">✅ ${d.dogru}/${d.sorular.length} doğru. Kaydedildi.</p><details class="ac11"><summary>Metni oku</summary><div class="okumametin12">${p.parca.map(x => `<p>${esc(x.p.join(' '))}</p>`).join('')}</div></details>` : `${msj12()}<div class="bar-row"><button class="btn blue" data-v12="dinbitir">Bitir ve kaydet</button></div>`}</div>`;
-  return h;
-}
-
-/* ================= KELİME KUTUSU (aralıklı tekrar) ================= */
-function kelimeHavuz12() {
-  const h = new Map(); const ekle = (w, a) => { w = String(w).toLocaleLowerCase('tr-TR').trim(); if (w && a && !h.has(w)) h.set(w, a); };
+/* ================= KELİMELERİM ================= */
+function kelimeHavuz13() {
+  const h = new Map(), ekle = (w, a) => { w = kucuk13(w).trim(); if (w && a && !h.has(w)) h.set(w, a); };
   (typeof v7acikMetinler === 'function' ? v7acikMetinler() : []).forEach(m => ((typeof KELIMELER !== 'undefined' && KELIMELER[m.id]) || []).forEach(([w, a]) => ekle(w, a)));
   OKUMA12.filter(p => p.kademe.includes(SNF)).forEach(p => p.kel.forEach(([w, a]) => ekle(w, a)));
-  const k = kayit12('kelime', 'kutu'); ((k && k[3].ekle) || []).forEach(([w, a]) => ekle(w, a));
   return h;
 }
-function kelimeSira12(v, sadeceSay) {
-  const h = kelimeHavuz12(), K = (v && v.k) || {}, b = bugun12(), eski = [...h.keys()].filter(w => K[w] && K[w][1] <= b), yeni = [...h.keys()].filter(w => !K[w]).slice(0, 5);
-  return [...eski, ...yeni].slice(0, 12);
-}
-function kelimeKutu12() {
-  const k = kayit12('kelime', 'kutu'), v = (V12.d && V12.d.mod === 'kel') ? V12.d.v : JSON.parse(JSON.stringify((k && k[3]) || { k: {}, gunler: [], ekle: [] }));
-  let d = V12.d; if (!d || d.mod !== 'kel') d = V12.d = { mod: 'kel', v, sira: null, i: 0, dogru: 0 };
-  const h = kelimeHavuz12(), dag = [0, 0, 0, 0, 0, 0]; h.forEach((a, w) => dag[d.v.k[w] ? d.v.k[w][0] : 0]++);
-  let ust = geri12() + `<h2>🔤 Kelime kutum</h2><div class="card">${konus('dusun', 'Kelimeyi bilirsen bir sonraki kutuya geçer ve daha uzun aralıkla tekrar sorulur. Bilemezsen 1. kutuya döner. Her gün biraz çalışmak, bir günde çok çalışmaktan daha kalıcıdır.')}
-    <div class="kutular12">${['Yeni', '1. kutu', '2. kutu', '3. kutu', '4. kutu', '🏆 Öğrendim'].map((x, i) => `<div><b>${dag[i]}</b><small>${x}</small></div>`).join('')}</div>
-    <p class="note">Çalıştığın gün sayısı: ${d.v.gunler.length}${d.v.gunler.includes(bugun12()) ? ' · Bugün çalıştın ✅' : ''}</p></div>`;
-  if (!d.sira) { const s = kelimeSira12(d.v); return ust + (s.length ? `<div class="bar-row"><button class="btn blue big11" data-v12="kbasla">▶ Bugünkü tekrar (${s.length} kelime)</button></div>` : `<div class="card"><p class="ok8">🎉 Bugünlük tekrarın bitti. Yarın yeni kelimeler gelecek.</p></div>`)
-    + `<div class="card ekkokk12"><b>🧩 Ek-kök atölyesi</b><p class="note">Kelimeleri kök ve eklerine ayırmak, bilmediğin kelimelerin anlamını tahmin etmeni kolaylaştırır.</p><button class="btn alt sm" data-v12="ekkok">Ek-kök atölyesine git</button></div>`; }
-  if (d.i >= d.sira.length) return ust + `<div class="card"><p class="ok8">✅ Tekrar bitti: ${d.dogru}/${d.sira.length} doğru.</p>${msj12()}<div class="bar-row"><button class="btn alt" data-v12="">Ana sayfa</button></div></div>`;
-  const w = d.sira[d.i], an = h.get(w); if (!d.ops || d.opsW !== w) { d.opsW = w; d.ops = karistir12([w, ...karistir12([...h.keys()].filter(x => x !== w)).slice(0, 3)]); d.cvp = null; }
-  return ust + `<div class="card kart12"><small>${d.i + 1} / ${d.sira.length}</small><p class="anlam12">“${esc(an)}”</p><p class="note">Bu anlama gelen kelime hangisi?</p>
-    <div class="sec12">${d.ops.map((o, i) => `<button class="sec12b ${d.cvp != null ? (o === w ? 'dg' : i === d.cvp ? 'yn' : '') : ''}" data-v12="kc:${i}" ${d.cvp != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
-    ${d.cvp != null ? `<div class="bar-row">${TTS.var ? `<button class="btn alt sm" data-v7="soyle:${esc(w)}">🔊</button>` : ''}<button class="btn blue" data-v12="ksonraki">Sonraki →</button></div>` : ''}</div>`;
-}
-async function kelimeBitir12() {
-  const d = V12.d, b = bugun12(); if (!d.v.gunler.includes(b)) d.v.gunler.push(b); d.v.gunler = d.v.gunler.slice(-120);
-  try { await kaydet12('kelime', 'kutu', d.v); V12.msj = ''; } catch (e) { V12.msj = 'Kaydedilemedi: ' + e.message; }
-  mfTazele();
+function kelimeSira13(v, h) { const K = v.k || {}, b = bugun12(); return [...[...h.keys()].filter(w => K[w] && K[w][1] <= b && K[w][0] < 5).sort((a, c) => K[a][1].localeCompare(K[c][1])), ...[...h.keys()].filter(w => !K[w]).slice(0, 4)]; }
+function kelimelerim13() {
+  const h = kelimeHavuz13(); let d = V13.d; if (!d || d.mod !== 'kel') d = V13.d = { mod: 'kel', v: veri13('kelime', 'kutu', { k: {}, gunler: [], ekle: [] }), sec: null, giris: '' };
+  const K = d.v.k, ogr = [...h.keys()].filter(w => K[w] && K[w][0] >= 4), cal = [...h.keys()].filter(w => K[w] && K[w][0] < 4), kul = [...h.keys()].filter(w => K[w] && K[w][2]), sira = kelimeSira13(d.v, h);
+  let ust = geri13() + `<h2>🔤 Kelimelerim</h2><div class="stats"><div class="stat"><b>${ogr.length}</b><span>🏆 öğrendiğim</span></div><div class="stat"><b>${cal.length}</b><span>📚 çalıştığım</span></div><div class="stat"><b>${kul.length}</b><span>✍️ cümlede kullandığım</span></div><div class="stat"><b>${h.size}</b><span>metinlerdeki kelime</span></div></div>
+    <div class="card">${konus('dusun', 'Bir kelimeyi gerçekten öğrenmek için onu birkaç kez farklı günlerde hatırlaman ve kendi cümlende kullanman gerekir. Kelimeye dokun, cümlende kullan!')}</div>`;
+  if (d.sec) {
+    const w = d.sec; ust += `<div class="card kart12"><p class="anlam12">${esc(w)}</p><p>${esc(h.get(w))}</p>${K[w] && K[w][2] ? '<p class="ok8">✍️ Bu kelimeyi cümlende kullandın.</p>' : ''}
+      <label>“${esc(w)}” kelimesiyle bir cümle yaz</label><textarea rows="2" data-y13="giris">${esc(d.giris)}</textarea>${d.sorun ? `<ul class="sor13">${d.sorun.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}${msj13()}
+      <div class="bar-row">${TTS.var ? `<button class="btn alt sm" data-v7="soyle:${esc(w)}">🔊</button>` : ''}<button class="btn blue" data-v13="kcumle">Kontrol et</button><button class="btn alt" data-v13="ksec:">Kapat</button></div></div>`;
+  }
+  ust += `<div class="bar-row">${sira.length ? `<button class="btn blue big11" data-v13="rota">🔁 Tekrar zamanı gelen ${sira.length} kelimeyi Günün görevinde çalış</button>` : ''}</div>`;
+  const kutu = w => !K[w] ? 'Yeni' : K[w][0] >= 4 ? '🏆' : K[w][0] + '. kutu';
+  return ust + `<div class="kliste13">${[...h.keys()].sort((a, b) => (K[b] ? K[b][0] : -1) - (K[a] ? K[a][0] : -1)).map(w => `<button data-v13="ksec:${esc(w)}" class="${K[w] && K[w][0] >= 4 ? 'ogr' : ''}"><b>${esc(w)}${K[w] && K[w][2] ? ' ✍️' : ''}</b><small>${kutu(w)}</small></button>`).join('')}</div>`;
 }
 
-/* ================= CÜMLE BİRLEŞTİRME ================= */
-const norm12 = s => String(s || '').toLocaleLowerCase('tr-TR').replace(/[’']/g, '').replace(/[^a-zçğıöşü0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-function cumle12(gid) {
-  let d = V12.d; if (!d || d.mod !== 'cum') d = V12.d = { mod: 'cum', gid, l: karistir12(CUMLE12).slice(0, 6), i: 0, cev: '', sonuc: [], deneme: 0 };
-  let h = geri12() + `<h2>🔗 Cümle birleştirme</h2><div class="card">${konus('dusun', 'İki kısa cümleyi verilen bağlayıcıyla tek, akıcı bir cümle hâline getir. Yazarlar düşüncelerini böyle bağlar.')}</div>`;
-  if (d.i >= d.l.length) { const dg = d.sonuc.filter(x => x.ok).length; return h + `<div class="card"><p class="ok8">✅ ${dg}/${d.l.length} cümleyi doğru birleştirdin.</p>${msj12()}<div class="bar-row"><button class="btn alt" data-v12="cumle">Yeni set</button><button class="btn alt" data-v12="">Ana sayfa</button></div></div>`; }
-  const c = d.l[d.i];
-  return h + `<div class="card"><small>${d.i + 1} / ${d.l.length}</small><p class="cum12">1️⃣ ${esc(c.a)}<br>2️⃣ ${esc(c.b)}</p><p>Bağlayıcı: <b>${esc(c.bag)}</b></p>
-    <textarea rows="2" data-y12="cev" ${d.durum ? 'readonly' : ''}>${esc(d.cev)}</textarea>
-    ${d.durum === 'ok' ? `<p class="ok8">✅ Harika! ${d.ornek ? 'Başka bir doğru yazılış: ' + esc(c.kabul[0]) : ''}</p>` : d.durum === 'goster' ? `<p class="note">Örnek cevap: <b>${esc(c.kabul.join(' / '))}</b></p>` : d.yanlis ? `<p class="err">${esc(d.yanlis)}</p>` : ''}
-    <div class="bar-row">${d.durum ? `<button class="btn blue" data-v12="csonraki">Sonraki →</button>` : `<button class="btn blue" data-v12="ckontrol">Kontrol et</button>`}</div></div>`;
+/* ================= OKUMA: hız + anlama (kaldığın kelimeye dokun) ================= */
+function okumaListe13() {
+  const l = OKUMA12.filter(p => p.kademe.includes(SNF)), son = kayitlar13('okuma').sort((a, b) => b[0] - a[0]);
+  return geri13() + `<h2>📖 Okuma</h2><div class="card">${konus('dusun', 'Metni sesli ve anlayarak oku. Bir dakika dolunca kaldığın kelimeye dokun. Sonra metinle ilgili soruları cevapla. Hem hızını hem anlamanı göreceksin. Önemli olan hızlı değil, anlayarak okumak!')}</div>
+   ${son.length ? `<div class="card"><h3>Gelişimim</h3><table class="ytab"><thead><tr><th>Tarih</th><th>Metin</th><th>Kelime/dk</th><th>Anlama</th></tr></thead><tbody>${son.slice(0, 8).map(r => `<tr><td>${tarih9(r[0])}</td><td>${esc(r[3].ad)}</td><td class="n"><b>${r[3].wcpm}</b></td><td class="n">${r[3].anlama}/${r[3].toplam}</td></tr>`).join('')}</tbody></table></div>` : ''}
+   <div class="metin12l">${l.map(p => `<button class="card" data-v13="ok:${p.id}"><b>${esc(p.ad)}</b><small>${esc(p.tur)}${kayitlar13('okuma').some(r => r[3].pid === p.id) ? ' · ✅ okudun' : ''}</small></button>`).join('')}</div>`;
 }
-function cumleKontrol12() {
-  const d = V12.d, c = d.l[d.i], n = norm12(d.cev), cumleSay = (String(d.cev).match(/[.!?]/g) || []).length;
-  if (!n) return;
-  const tam = c.kabul.some(k => norm12(k) === n), yeterli = c.an.every(a => n.includes(norm12(a))) && cumleSay <= 1;
-  if (tam || yeterli) { d.durum = 'ok'; d.ornek = !tam; d.sonuc.push({ ok: true, cev: d.cev }); }
-  else { d.deneme++; if (d.deneme >= 2) { d.durum = 'goster'; d.sonuc.push({ ok: false, cev: d.cev }); } else d.yanlis = cumleSay > 1 ? 'Tek bir cümle yazmalısın (yalnızca sonda nokta).' : 'Tam olmadı. Bağlayıcıyı kullandığından ve iki cümlenin anlamını koruduğundan emin ol.'; }
-  mfTazele();
-}
-
-/* ================= EK-KÖK ATÖLYESİ ================= */
-function ekkok12(gid) {
-  let d = V12.d; if (!d || d.mod !== 'ek') d = V12.d = { mod: 'ek', gid, l: karistir12(EKKOK12).slice(0, 8), i: 0, a: null, b: null, dogru: 0 };
-  let h = geri12() + `<h2>🧩 Ek-kök atölyesi</h2><div class="card">${konus('dusun', 'Türkçede kelimeler köke ek getirerek türer. <b>Yapım eki</b> yeni bir kelime yapar (göz → gözlük). <b>Çekim eki</b> kelimenin anlamını değiştirmez, cümleye bağlar (gözlük → gözlükler).')}</div>`;
-  if (d.i >= d.l.length) return h + `<div class="card"><p class="ok8">✅ ${d.dogru}/${d.l.length * 2} doğru.</p>${msj12()}<div class="bar-row"><button class="btn alt" data-v12="ekkok">Yeni set</button><button class="btn alt" data-v12="">Ana sayfa</button></div></div>`;
-  const e = d.l[d.i]; if (!d.ops || d.opsK !== e.k) { d.opsK = e.k; const kk = e.kok.replace('-', ''); const yanlis = [...new Set([e.k.slice(0, Math.max(2, kk.length - 1)), e.k.slice(0, kk.length + 2), e.k.slice(0, kk.length + 1)].filter(x => x !== kk && x.length < e.k.length))].slice(0, 3); d.ops = karistir12([kk, ...yanlis]); }
-  const bitti = d.a != null && d.b != null, ky = e.y.length;
-  return h + `<div class="card kart12"><small>${d.i + 1} / ${d.l.length}</small><p class="anlam12">${esc(e.k)}</p>
-    ${sec12('Kökü hangisi?', d.ops, 'eka', d.a, d.a != null, d.ops.indexOf(e.kok.replace('-', '')))}
-    ${sec12('Kaç yapım eki var?', ['0', '1', '2', '3'], 'ekb', d.b, d.b != null, ky)}
-    ${bitti ? `<p class="parca12k"><span class="kok12">${esc(e.kok)}</span>${e.y.map(x => `<span class="yap12">${esc(x)}</span>`).join('')}${e.c.map(x => `<span class="cek12">${esc(x)}</span>`).join('')}</p><p class="note">🟦 kök · 🟩 yapım eki · 🟧 çekim eki · Anlamı: ${esc(e.anl)}</p><div class="bar-row"><button class="btn blue" data-v12="eksonraki">Sonraki →</button></div>` : ''}</div>`;
+let okSaat13 = null;
+function okuma13(pid, gid) {
+  const p = okumaBul12(pid); if (!p) return geri13('okuma');
+  let d = V13.d; if (!d || d.mod !== 'ok' || d.pid !== pid) d = V13.d = { mod: 'ok', pid, gid, durum: 'hazir', son: -1, cev: {}, sorular: [...p.parca.map(x => [x.k[0], x.k[1]]), ...p.son].map(s => [s[0], karistir12(s[1].map((o, i) => [o, i]))]) };
+  let wi = 0; const kel = () => p.parca.map(x => `<p>${x.p.join(' ').split(/\s+/).map(w => { const i = wi++; return d.durum === 'dokun' ? `<span class="okw13" data-v13="okw:${i}">${esc(w)}</span>` : `<span class="${d.son >= 0 && i <= d.son ? 'okundu13' : ''}">${esc(w)}</span>`; }).join(' ')}</p>`).join('');
+  let h = geri13('okuma') + `<h2>📖 ${esc(p.ad)}</h2>`;
+  if (d.durum === 'hazir') h += `<div class="card"><p>Hazır olduğunda <b>Başla</b>’ya bas ve metni sesli oku. Süre bir dakika.</p><div class="bar-row"><button class="btn blue big11" data-v13="okbasla">▶ Başla</button></div></div>`;
+  if (d.durum === 'okuyor') h += msj13() + `<div class="card okbar13"><span class="sayac11 kucuk"><span id="ok13sure">60</span><small>saniye</small></span><button class="btn alt" data-v13="okbitti">Metni bitirdim</button></div>`;
+  if (d.durum === 'dokun') h += `<div class="card dokun13">⏰ Süre doldu! <b>Kaldığın son kelimeye dokun.</b></div>`;
+  if (d.durum === 'sorular' || d.durum === 'bitti') {
+    h += `<div class="card"><p class="buyuk13">${d.wcpm} <small>kelime/dakika</small></p>${d.durum === 'bitti' ? `<p class="buyuk13">${d.dogru}/${d.sorular.length} <small>anlama</small></p><p>${d.dogru / d.sorular.length >= .8 ? 'Hem akıcı hem anlayarak okudun! 🌟' : 'Okurken anlamaya da odaklan; gerekirse biraz yavaşla.'}</p>${msj13()}<div class="bar-row"><button class="btn alt" data-v13="okuma">Başka metin</button></div>` : '<p class="note">Şimdi metinle ilgili soruları cevapla. Metne bakmadan cevaplamaya çalış.</p>'}</div>`;
+    if (d.durum === 'sorular') return h + `<div class="card">${d.sorular.map((s, i) => `<p><b>${esc(s[0])}</b></p>` + secB13(s[1].map(o => esc(o[0])), 'oks:' + i, d.cev[i], false, -1)).join('')}${msj13()}<div class="bar-row"><button class="btn blue" data-v13="okgonder">Bitir</button></div></div>`;
+    return h;
+  }
+  return h + `<div class="card okumametin12 buyuk12 ${d.durum === 'hazir' ? 'bulanik13' : ''}">${kel()}</div>`;
 }
 
-/* ================= OKUMA GÜNLÜĞÜ ================= */
-function gunlukVeri12() { const k = kayit12('gunluk', 'gunluk'); return JSON.parse(JSON.stringify((k && k[3]) || { kitaplar: [], kayitlar: [] })); }
-function seri12(kayitlar) { const g = new Set(kayitlar.map(x => x.g)); let n = 0, d = bugun12(); if (!g.has(d)) d = gunEkle12(d, -1); while (g.has(d)) { n++; d = gunEkle12(d, -1); } return n; }
-function gunluk12() {
-  const v = gunlukVeri12(), bas = haftaBasi12(), hafta = v.kayitlar.filter(x => new Date(x.g + 'T12:00:00').getTime() >= bas).reduce((a, x) => a + (+x.dk || 0), 0);
-  const liste = [...new Set([...(V12.g || []).filter(g => g[2].tur === 'kitap').flatMap(g => g[2].kitaplar || []), ...KITAP12])];
-  return geri12() + `<h2>📚 Okuma günlüğüm</h2>
-   <div class="stats"><div class="stat"><b>${hafta}</b><span>bu hafta (dk)</span></div><div class="stat"><b>🔥 ${seri12(v.kayitlar)}</b><span>günlük seri</span></div><div class="stat"><b>${v.kitaplar.filter(k => k.bitti).length}</b><span>bitirdiğim kitap</span></div><div class="stat"><b>${v.kayitlar.reduce((a, x) => a + (+x.sayfa || 0), 0)}</b><span>toplam sayfa</span></div></div>
-   <div class="card"><h3>Bugün okudum</h3>${v.kitaplar.filter(k => !k.bitti).length ? `<label>Kitap</label><select id="g12kitap">${v.kitaplar.map((k, i) => k.bitti ? '' : `<option value="${i}">${esc(k.ad)}</option>`).join('')}</select>
-     <div class="row2"><div><label>Kaç sayfa?</label><input id="g12sayfa" type="number" min="0" max="500"></div><div><label>Kaç dakika?</label><input id="g12dk" type="number" min="1" max="300"></div></div>
-     <label class="chk"><input type="checkbox" id="g12bitti"> Bu kitabı bitirdim 🎉</label>${msj12()}<div class="bar-row"><button class="btn blue" data-v12="gkaydet">Kaydet</button></div>` : '<p class="note">Önce okuduğun kitabı ekle.</p>'}</div>
-   <div class="card"><h3>Kitap ekle</h3><label>Kitabın adı ve yazarı</label><input id="g12ad" list="g12liste" placeholder="ör. Küçük Prens – Antoine de Saint-Exupéry"><datalist id="g12liste">${liste.map(k => `<option value="${esc(k)}">`).join('')}</datalist>
-     <div class="bar-row"><button class="btn alt" data-v12="gekle">+ Ekle</button></div>${liste.length ? `<p class="note">Öğretmeninin önerdiği kitaplar: ${liste.slice(0, 8).map(esc).join(' · ')}</p>` : ''}</div>
-   ${v.kayitlar.length ? `<div class="card"><h3>Son okumalarım</h3><table class="ytab"><tbody>${v.kayitlar.slice(-10).reverse().map(x => `<tr><td>${new Date(x.g + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}</td><td>${esc((v.kitaplar[x.kitap] || {}).ad || '')}</td><td class="n">${x.sayfa || 0} sf</td><td class="n">${x.dk} dk</td></tr>`).join('')}</tbody></table></div>` : ''}`;
-}
-
-/* ================= HAFTALIK HEDEF ================= */
-function hedef12() {
-  const an = haftaAnahtar12(), k = kayit12('hedef', an), h = k && k[3], hi = hedefIlerleme12(h);
-  const gecmis = kayitlar12('hedef').filter(r => r[2] !== an).sort((a, b) => b[0] - a[0]).slice(0, 5);
-  return geri12() + `<h2>🎯 Haftalık hedefim</h2><div class="card">${konus('dusun', 'Küçük ve ölçülebilir bir hedef seç. Hafta boyunca ilerlemeni burada görürsün. Hedef koyup takip eden öğrenciler daha çok gelişir!')}</div>
-   ${h ? `<div class="card"><h3>Bu haftanın hedefi</h3><p class="hedefb12">${esc(hedefMetni12(h))}</p>${hi ? `<span class="hbar12 buyuk"><i style="width:${Math.min(100, Math.round(hi.v / (hi.h || 1) * 100))}%"></i></span><p>${hi.v} / ${hi.h} ${hi.b} ${hi.v >= hi.h ? '🎉 Hedefine ulaştın!' : ''}</p>` :
-     `<p class="note">Hafta sonunda kendini değerlendir:</p><div class="bar-row">${['Başardım 🎉', 'Kısmen başardım', 'Henüz başaramadım'].map(x => `<button class="btn ${h.sonuc === x ? 'blue' : 'alt'} sm" data-v12="hsonuc:${x}">${x}</button>`).join('')}</div>`}
-     <label>Bu hedef için ne yaptım, neyi farklı yapacağım?</label><textarea rows="2" data-y12="hyans">${esc(h.yans || '')}</textarea><div class="bar-row"><button class="btn alt sm" data-v12="hyanskaydet">Kaydet</button><button class="btn alt sm" data-v12="hdegis">Hedefi değiştir</button></div>${msj12()}</div>` : ''}
-   ${!h || V12.hdegis ? `<div class="card"><h3>Hedef seç</h3>${HEDEF12.map(x => `<label class="chk"><input type="radio" name="h12" value="${x.id}" ${h && h.id === x.id ? 'checked' : ''}> ${esc(x.ad)}</label>`).join('')}
-     <div class="row2"><div><label>Sayı</label><input id="h12deger" type="number" min="1" value="${h && h.id !== 'serbest' ? esc(h.deger) : ''}" placeholder="ör. 120"></div><div><label>Kendi hedefim</label><input id="h12metin" value="${h && h.id === 'serbest' ? esc(h.metin) : ''}" placeholder="ör. Yazım hatalarımı yarıya indireceğim."></div></div>
-     ${msj12()}<div class="bar-row"><button class="btn blue" data-v12="hkaydet">Hedefimi kaydet</button></div></div>` : ''}
-   ${gecmis.length ? `<div class="card"><h3>Önceki hedeflerim</h3>${gecmis.map(r => `<p>${esc(r[2])}: ${esc(hedefMetni12(r[3]))} ${r[3].sonuc ? '· ' + esc(r[3].sonuc) : ''}</p>`).join('')}</div>` : ''}`;
+/* ================= KONUŞMA: kayıt + öz değerlendirme ================= */
+let kSaat13 = null;
+function konusma13(gid) {
+  let d = V13.d; if (!d || d.mod !== 'kon') { const g = (V13.g || []).find(x => x[1] === gid); d = V13.d = { mod: 'kon', gid, konu: g && g[2].konu ? g[2].konu : KONUSMA_KONU13[Math.floor(Math.random() * KONUSMA_KONU13.length)], durum: 'hazir', oz: [], sure: 0 }; }
+  const son = kayitlar13('konusmaoz').sort((a, b) => b[0] - a[0])[0];
+  let h = geri13() + `<h2>🎤 Konuşma</h2><div class="card konu11"><small>Konun</small><p>${esc(d.konu)}</p>${d.durum === 'hazir' ? '<button class="btn alt sm" data-v13="kkonu">🎲 Başka konu</button>' : ''}</div>`;
+  if (d.durum === 'hazir') h += `<div class="card"><b>💡 Konuşmanı planla</b><p class="note">Giriş: “Size … anlatmak istiyorum.” · Gelişme: “Öncelikle … Ardından … Çünkü …” · Sonuç: “Kısacası …”</p>${son && son[3].hedef ? `<p>🎯 Geçen sefer kendine şu hedefi koymuştun: <b>${esc(son[3].hedef)}</b></p>` : ''}
+    <div class="bar-row"><button class="btn blue big11" data-v13="kbasla">🎙️ Kaydı başlat</button></div><p class="note">En fazla 2 dakika. Kayıt yalnızca bu cihazda kalır; kendini dinlemen için.</p>${d.hata ? `<p class="err">${esc(d.hata)}</p><div class="bar-row"><button class="btn alt" data-v13="kkayitsiz">Kayıt olmadan konuştum, değerlendireyim</button></div>` : ''}</div>`;
+  if (d.durum === 'kayit') h += `<div class="card"><div class="sayac11 kucuk"><span id="k13sure">0</span><small>saniye · 🔴 kaydediliyor</small></div><div class="bar-row"><button class="btn blue" data-v13="kdur">■ Bitir</button></div></div>`;
+  if (d.durum === 'dinle' || d.durum === 'bitti') {
+    h += `<div class="card">${d.ses ? `<p>🎧 Kendini dinle:</p><audio controls src="${d.ses}"></audio>` : ''}<p class="note">Süre: ${Math.floor(d.sure / 60)}:${String(d.sure % 60).padStart(2, '0')}</p></div>
+      <div class="card"><h3>Kendini değerlendir</h3>${KONUSMA_OZ13.map((o, i) => `<div class="oz13"><span>${esc(o)}</span><div>${['😐 Geliştirmeliyim', '🙂 İyiydi', '🤩 Çok iyiydi'].map((e, j) => `<button class="${d.oz[i] === j + 1 ? 'on' : ''}" data-v13="koz:${i}:${j + 1}" ${d.durum === 'bitti' ? 'disabled' : ''}>${e}</button>`).join('')}</div></div>`).join('')}
+      ${d.durum === 'bitti' ? `<p class="ok8">✅ Kaydedildi. Hedefin: ${esc(d.hedef)}</p><div class="bar-row"><button class="btn alt" data-v13="konusma">Yeni konuşma</button></div>` : `${msj13()}<div class="bar-row"><button class="btn blue" data-v13="kkaydet">Kaydet</button></div>`}</div>`;
+  }
+  return h;
 }
 
 /* ================= Olaylar ================= */
 document.addEventListener('input', ev => {
-  const t = ev.target, k = t.dataset && t.dataset.y12; if (!k || !V12.d) return; const d = V12.d;
-  if (k.startsWith('plan.')) d.plan[k.slice(5)] = t.value;
-  else if (k.startsWith('kontrol.')) d.kontrol[+k.slice(8)] = t.checked;
-  else if (k.startsWith('st.')) d.st[+k.slice(3)] = t.value;
-  else d[k] = t.type === 'checkbox' ? t.checked : t.value;
-  if (k === 'taslak') { const e = document.getElementById('y12say'); if (e) e.textContent = kelimeler12(t.value).length + ' kelime · ' + String(t.value).split(/\n/).filter(x => x.trim()).length + ' paragraf'; }
-  V12.msj = '';
+  const t = ev.target, k = t.dataset && t.dataset.y13; if (!k || !V13.d) return; V13.d[k] = t.value; V13.msj = '';
+  if (k === 'metin') { try { localStorage.setItem(taslakAnahtar13(V13.d.an), t.value); } catch (e) {} const e = document.getElementById('yz13say'); if (e) e.textContent = kelimeler12(t.value).length + ' kelime · hedef ' + (({ '5': 100, '6': 120, '7': 150 })[SNF] || 120); }
 });
-document.addEventListener('change', ev => { const t = ev.target; if (t.dataset && t.dataset.y12 && t.dataset.y12.startsWith('kontrol.') && V12.d) V12.d.kontrol[+t.dataset.y12.slice(8)] = t.checked; });
-document.addEventListener('click', ev => { const b = ev.target.closest('[data-act],[data-v9],[data-yol]'); if (b && !b.closest('[data-v12]')) { if (S.v12) { S.v12 = null; V12.d = null; } if (b.dataset.act === 'cikis') V12.g = null; } }, true);
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-act],[data-v9],[data-yol],[data-v7]'); if (b && !b.closest('[data-v13]') && S.v13 && !(b.dataset.v7 || '').startsWith('soyle')) { S.v13 = null; V13.d = null; } if (b && b.dataset.act === 'cikis') { V13.g = null; V13.oz = null; } }, true);
 document.addEventListener('click', async ev => {
-  const b = ev.target.closest('[data-v12]'); if (!b) return; const p = b.dataset.v12, [k, x, y] = p.split(':'), d = V12.d;
-  if (p === '' || ['yazma', 'oku', 'akici', 'dinle', 'kelime', 'cumle', 'ekkok', 'gunluk', 'hedef'].includes(p)) { TTS.dur(); if (saat12) clearInterval(saat12); V12.hdegis = false; return git12(p || null); }
-  if (k === 'gorev') return gorevAc12(x);
-  if (['reh', 'ak', 'din', 'yaz', 'tar'].includes(k)) return git12(p, d && (d.pid === x || d.an === x) ? d : null);
-  /* yazma */
-  if (k === 'yazyeni') { V12.yeniTur = x; return git12('yaz:Y' + Date.now().toString(36), null); }
-  if (k === 'yadim') { d.adim = +x; V12.msj = ''; return mfTazele(); }
-  if (k === 'ykaydet') { try { const v = Object.assign({}, d); delete v.an; delete v.adim; delete v.gorev; delete v.donut; await kaydet12('yazma', d.an, v); V12.msj = '✅ Taslağın kaydedildi.'; } catch (e) { V12.msj = 'Kaydedilemedi: ' + e.message; } return mfTazele(); }
-  if (k === 'ygonder') return yazmaGonder12(x);
-  /* rehberli */
-  if (k === 'radim') { const pp = okumaBul12(d.pid); if (d.adim === 0 && kelimeler12(d.tahmin).length < 2) { V12.msj = ''; alert('Önce kısa bir tahmin yaz.'); return; }
-    if (d.adim > 0) { const i = d.adim - 1; if (!(d.kc[i] || {}).tamam) { V12.msj = 'Önce “Anladım mı?” sorusunu doğru cevapla.'; return mfTazele(); } if (kelimeler12(d.st[i]).length < 3) { V12.msj = 'Strateji görevine en az birkaç kelime yaz.'; return mfTazele(); } }
-    V12.msj = ''; d.adim++; mfTazele(); return; }
-  if (k === 'rk') { const i = +x, c = d.kc[i] = d.kc[i] || { deneme: 0 }; if (c.tamam) return; c.sec = +y; c.deneme++; const dog = d.ops[i][+y][1] === 0; if (dog) { c.tamam = true; if (c.deneme === 1) d.ilk++; } else { c.yanlis = true; if (c.deneme >= 2) c.tamam = true; } return mfTazele(); }
-  if (k === 'rs') { if (!d.bitti) d.son[+x] = +y; return mfTazele(); }
-  if (k === 'rbitir') return rehberliBitir12();
-  /* akıcı okuma */
-  if (k === 'akdinle') { const pp = okumaBul12(d.pid); TTS.oku(pp.parca.flatMap(q => q.p).flatMap(t => v7cumle(t)).map(t => ({ t, hiz: .85 }))); return; }
-  if (k === 'akbasla') return akBasla12();
-  if (k === 'akbitir') return akBitir12();
-  if (k === 'akkaydet') return akKaydet12();
-  if (k === 'aks') { if (d.durum !== 'bitti') d.cev[+x] = +y; return mfTazele(); }
-  if (k === 'akekle') { const kk = kayit12('kelime', 'kutu'), v = JSON.parse(JSON.stringify((kk && kk[3]) || { k: {}, gunler: [], ekle: [] })), pp = okumaBul12(d.pid);
-    (d.son.yanlis || []).forEach(w => { const g = pp.kel.find(q => kelimeler12(q[0])[0] === w); if (!(v.ekle || []).some(q => q[0] === w)) (v.ekle = v.ekle || []).push([w, g ? g[1] : '“' + pp.ad + '” metninde geçen kelime']); });
-    try { await kaydet12('kelime', 'kutu', v); V12.msj = '✅ Kelimeler kelime kutuna eklendi.'; } catch (e) { V12.msj = e.message; } return mfTazele(); }
-  /* dinleme */
-  if (k === 'dincal') { const pp = okumaBul12(d.pid); if (d.cal) { TTS.dur(); d.cal = false; return mfTazele(); } d.cal = true; d.kez++; mfTazele(); TTS.oku(pp.parca.flatMap(q => q.p).flatMap(t => v7cumle(t)).map(t => ({ t, hiz: .9 })), () => { d.cal = false; mfTazele(); }); return; }
-  if (k === 'dns') { if (!d.bitti) d.cev[+x] = +y; return mfTazele(); }
-  if (k === 'dinbitir') { if (d.sorular.some((s, i) => d.cev[i] == null) || kelimeler12(d.acik).length < 4) { V12.msj = 'Bütün soruları cevapla ve ana fikri yaz.'; return mfTazele(); }
-    TTS.dur(); d.dogru = d.sorular.filter((s, i) => s[1][d.cev[i]][1] === 0).length; const pp = okumaBul12(d.pid);
-    try { await kaydet12('dinleme', d.gid || d.pid, { pid: d.pid, ad: pp.ad, dogru: d.dogru, toplam: d.sorular.length, puan: Math.round(d.dogru / d.sorular.length * 100), kez: d.kez, acik: d.acik, not: d.not || '' }); d.bitti = true; V12.msj = ''; } catch (e) { V12.msj = e.message; } return mfTazele(); }
-  /* kelime kutusu */
-  if (k === 'kbasla') { d.sira = kelimeSira12(d.v); d.i = 0; d.dogru = 0; return mfTazele(); }
-  if (k === 'kc') { const w = d.sira[d.i], ok = d.ops[+x] === w, K = d.v.k[w] || [0, bugun12()]; d.cvp = +x; if (ok) { d.dogru++; K[0] = Math.min(5, K[0] + 1); } else K[0] = 1; K[1] = gunEkle12(bugun12(), ok ? ARALIK12[K[0]] : 1); d.v.k[w] = K; return mfTazele(); }
-  if (k === 'ksonraki') { d.i++; d.cvp = null; if (d.i >= d.sira.length) return kelimeBitir12(); return mfTazele(); }
-  /* cümle */
-  if (k === 'ckontrol') return cumleKontrol12();
-  if (k === 'csonraki') { d.i++; d.cev = ''; d.durum = null; d.yanlis = ''; d.deneme = 0; if (d.i >= d.l.length) { try { await kaydet12('cumle', d.gid || 'serbest-' + Date.now().toString(36), { dogru: d.sonuc.filter(q => q.ok).length, toplam: d.l.length, cevaplar: d.sonuc.map(q => q.cev) }); } catch (e) { V12.msj = e.message; } } return mfTazele(); }
-  /* ek-kök */
-  if (k === 'eka' || k === 'ekb') { const e = d.l[d.i]; if (k === 'eka' && d.a == null) { d.a = +y; if (d.ops[+y] === e.kok.replace('-', '')) d.dogru++; } if (k === 'ekb' && d.b == null) { d.b = +y; if (+y === e.y.length) d.dogru++; } return mfTazele(); }
-  if (k === 'eksonraki') { d.i++; d.a = d.b = null; if (d.i >= d.l.length) { try { await kaydet12('ekkok', d.gid || 'serbest-' + Date.now().toString(36), { dogru: d.dogru, toplam: d.l.length * 2 }); } catch (e) { V12.msj = e.message; } } return mfTazele(); }
-  /* okuma günlüğü */
-  if (k === 'gekle') { const ad = (document.getElementById('g12ad') || {}).value || ''; if (ad.trim().length < 2) return; const v = gunlukVeri12(); v.kitaplar.push({ ad: ad.trim().slice(0, 120), bitti: false });
-    try { await kaydet12('gunluk', 'gunluk', v); V12.msj = ''; } catch (e) { V12.msj = e.message; } return mfTazele(); }
-  if (k === 'gkaydet') { const v = gunlukVeri12(), ki = +(document.getElementById('g12kitap') || {}).value, sf = +(document.getElementById('g12sayfa') || {}).value || 0, dk = +(document.getElementById('g12dk') || {}).value || 0, bt = (document.getElementById('g12bitti') || {}).checked;
-    if (!(dk > 0)) { V12.msj = 'Kaç dakika okuduğunu yaz.'; return mfTazele(); }
-    v.kayitlar.push({ g: bugun12(), kitap: ki, sayfa: sf, dk }); v.kayitlar = v.kayitlar.slice(-300); if (bt && v.kitaplar[ki]) v.kitaplar[ki].bitti = true;
-    try { await kaydet12('gunluk', 'gunluk', v); V12.msj = bt ? '✅ Tebrikler, bir kitap daha bitti!' : '✅ Kaydedildi.'; } catch (e) { V12.msj = e.message; } return mfTazele(); }
-  /* hedef */
-  if (k === 'hdegis') { V12.hdegis = true; return mfTazele(); }
-  if (k === 'hkaydet') { const sec = (document.querySelector('input[name="h12"]:checked') || {}).value, t = HEDEF12.find(q => q.id === sec); if (!t) { V12.msj = 'Bir hedef seç.'; return mfTazele(); }
-    const deger = +(document.getElementById('h12deger') || {}).value || t.varsayilan, metin = (document.getElementById('h12metin') || {}).value || '';
-    if (sec === 'serbest' && metin.trim().length < 5) { V12.msj = 'Kendi hedefini yaz.'; return mfTazele(); }
-    try { await kaydet12('hedef', haftaAnahtar12(), { id: sec, deger, metin: metin.trim() }); V12.msj = '✅ Hedefin kaydedildi.'; V12.hdegis = false; } catch (e) { V12.msj = e.message; } return mfTazele(); }
-  if (k === 'hsonuc' || k === 'hyanskaydet') { const an = haftaAnahtar12(), h = Object.assign({}, kayit12('hedef', an)[3]); if (k === 'hsonuc') h.sonuc = x; else h.yans = (V12.d && V12.d.hyans) || h.yans || '';
-    try { await kaydet12('hedef', an, h); V12.msj = '✅ Kaydedildi.'; } catch (e) { V12.msj = e.message; } return mfTazele(); }
+  const b = ev.target.closest('[data-v13]'); if (!b) return; const p = b.dataset.v13, [k, x, y] = p.split(':'), d = V13.d;
+  if (p === '' || ['rota', 'yazma', 'kelime', 'okuma', 'konusma'].includes(p)) { clearInterval(okSaat13); clearInterval(kSaat13); TTS.dur(); return git13(p || null); }
+  if (k === 'gorev') { const g = (V13.g || []).find(q => q[1] === x); if (!g) return; const v = g[2]; if (v.tur === 'yazma') return git13('yz:' + x); if (v.tur === 'okuma') return git13('ok:' + v.hedef + ':' + x); if (v.tur === 'konusma') return git13('konusma:' + x); return git13('rota'); }
+  /* rota */
+  if (k === 'rotayeni') { V13.d = null; return git13('rota'); }
+  if (k === 'rc') { if (d.durum != null) return; d.cevap = +x; const it = d.items[d.i]; let ok;
+    if (it.tip === 'soru') ok = it.q.t === 'mc' ? it.ops[+x][1] === 0 : (+x === 0) === !!it.q.a; else if (it.tip === 'kelime') ok = it.ops[+x] === it.w; else ok = it.ops[+x] === it.e.kok.replace('-', '');
+    return rotaCevap13(ok); }
+  if (k === 'ryaz') { const it = d.items[d.i], n = s => String(s || '').replace(/[’']/g, '’').replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr-TR'); if (!n(d.giris)) return; return rotaCevap13(it.q.a.some(a => n(a) === n(d.giris))); }
+  if (k === 'rcumle') { const c = d.items[d.i].c, nn = norm13(d.giris); if (!nn) return; const ok = c.kabul.some(q => norm13(q) === nn) || (c.an.every(a => nn.includes(norm13(a))) && (String(d.giris).match(/[.!?]/g) || []).length <= 1); return rotaCevap13(ok); }
+  if (k === 'ryazkel') { const it = d.items[d.i], r = cumleDenetle13(d.giris, it.w); d.deneme = (d.deneme || 0) + 1; if (r.ok) { d.sorun = null; return rotaCevap13(true); } d.sorun = r.sorunlar; return mfTazele(); }
+  if (k === 'rgec') { d.durum = false; return mfTazele(); }
+  if (k === 'rdevam') { d.i++; d.cevap = null; d.durum = null; d.giris = ''; d.sorun = null; d.deneme = 0; mfTazele(); return window.scrollTo(0, 0); }
+  /* yazma koçu */
+  if (k === 'yzyeni') { V13.yeniTur = x; return git13('yz:Y' + Date.now().toString(36)); }
+  if (k === 'yz' || k === 'ok') return git13(p);
+  if (k === 'yzkontrol') { if (kelimeler12(d.metin).length < 15) { V13.msj = 'Koçunun değerlendirebilmesi için en az 15 kelime yaz.'; d.a = null; return mfTazele(); }
+    d.a = yazmaAnaliz13(d.metin, { sinif: SNF, hedefKelime: d.hedefKelime }); d.surumler.push(d.a.top); V13.msj = ''; mfTazele(); const e = document.querySelector('.koc13'); if (e) e.scrollIntoView({ behavior: 'smooth' }); return; }
+  if (k === 'yzgonder') { if (!String(d.konu || '').trim()) { V13.msj = 'Önce konunu yaz.'; return mfTazele(); } const a = d.a = yazmaAnaliz13(d.metin, { sinif: SNF, hedefKelime: d.hedefKelime }); if (d.surumler.at(-1) !== a.top) d.surumler.push(a.top);
+    if (a.kel < 40) { V13.msj = 'Yazın en az 40 kelime olsun.'; return mfTazele(); }
+    const veri = { tur: d.tur, konu: d.konu, metin: d.metin, puan: a.top, olcut: a.puan, kel: a.kel, hataSay: a.hataSay, hata100: a.hata100, ttr: a.ttr, paragraf: a.paragraf, surumler: d.surumler.slice(-10), hedefKelime: d.hedefKelime, hedefKullanilan: a.hedefKullanilan, durum: 'gonderildi', gonderim: Date.now() };
+    try { await kaydet13('yazma', d.an, veri); if (a.hedefKullanilan.length) { const kv = veri13('kelime', 'kutu', { k: {}, gunler: [], ekle: [] }); a.hedefKullanilan.forEach(w => { const K = kv.k[w] || [1, gunEkle12(bugun12(), 1)]; K[2] = 1; kv.k[w] = K; }); await kaydet13('kelime', 'kutu', kv); }
+      try { localStorage.removeItem(taslakAnahtar13(d.an)); } catch (e) {} d.gonderildi = true; V13.msj = '✅ Yazın gönderildi. +' + (30 + Math.round(a.top / 4) + a.hedefKullanilan.length * 10) + ' puan!'; if (typeof konfeti === 'function') setTimeout(konfeti, 80); }
+    catch (e) { V13.msj = 'Gönderilemedi: ' + e.message; }
+    return mfTazele(); }
+  /* kelimeler */
+  if (k === 'ksec') { d.sec = x || null; d.giris = ''; d.sorun = null; V13.msj = ''; mfTazele(); return window.scrollTo(0, 0); }
+  if (k === 'kcumle') { const r = cumleDenetle13(d.giris, d.sec); if (!r.ok) { d.sorun = r.sorunlar; return mfTazele(); } d.sorun = null; const K = d.v.k[d.sec] || [1, gunEkle12(bugun12(), 1)]; K[2] = 1; d.v.k[d.sec] = K; if (!d.v.gunler.includes(bugun12())) d.v.gunler.push(bugun12());
+    try { await kaydet13('kelime', 'kutu', d.v); V13.msj = '✅ Harika cümle! +10 puan'; } catch (e) { V13.msj = e.message; } return mfTazele(); }
+  /* okuma */
+  if (k === 'okbasla') { d.durum = 'okuyor'; d.t0 = Date.now(); mfTazele(); okSaat13 = setInterval(() => { const kal = 60 - Math.floor((Date.now() - d.t0) / 1000), e = document.getElementById('ok13sure'); if (e) e.textContent = Math.max(0, kal); if (kal <= 0) { clearInterval(okSaat13); if (typeof bip11 === 'function') bip11(); d.durum = 'dokun'; d.sure = 60; mfTazele(); } }, 250); return; }
+  if (k === 'okbitti') { clearInterval(okSaat13); const p2 = okumaBul12(d.pid), top = metinDuz12(p2).split(/\s+/).length; d.sure = Math.max(10, Math.round((Date.now() - d.t0) / 1000)); d.son = top - 1; d.wcpm = Math.round(top / (d.sure / 60)); if (d.wcpm > 220) { V13.msj = 'Bu çok hızlı görünüyor. Metni baştan sona sesli ve anlayarak oku, sonra “Metni bitirdim”e bas.'; d.durum = 'okuyor'; okSaat13 = setInterval(() => { const kal = 60 - Math.floor((Date.now() - d.t0) / 1000), e = document.getElementById('ok13sure'); if (e) e.textContent = Math.max(0, kal); if (kal <= 0) { clearInterval(okSaat13); d.durum = 'dokun'; d.sure = 60; V13.msj = ''; mfTazele(); } }, 250); return mfTazele(); } V13.msj = ''; d.durum = 'sorular'; return mfTazele(); }
+  if (k === 'okw') { d.son = +x; d.wcpm = Math.round((+x + 1) / (d.sure / 60)); d.durum = 'sorular'; mfTazele(); return window.scrollTo(0, 0); }
+  if (k === 'oks') { d.cev[+x] = +y; return mfTazele(); }
+  if (k === 'okgonder') { if (d.sorular.some((s, i) => d.cev[i] == null)) { V13.msj = 'Bütün soruları cevapla.'; return mfTazele(); } d.dogru = d.sorular.filter((s, i) => s[1][d.cev[i]][1] === 0).length; const p2 = okumaBul12(d.pid);
+    try { await kaydet13('okuma', d.gid || d.pid + '-' + Date.now().toString(36), { pid: d.pid, ad: p2.ad, wcpm: d.wcpm, sure: d.sure, anlama: d.dogru, toplam: d.sorular.length }); d.durum = 'bitti'; V13.msj = ''; } catch (e) { V13.msj = e.message; } return mfTazele(); }
+  /* konuşma */
+  if (k === 'kkonu') { d.konu = karistir12(KONUSMA_KONU13.filter(q => q !== d.konu))[0]; return mfTazele(); }
+  if (k === 'kbasla') { d.hata = ''; try { const ak = await navigator.mediaDevices.getUserMedia({ audio: true }), parca = []; const r = new MediaRecorder(ak); r.ondataavailable = e => e.data.size && parca.push(e.data); r.onstop = () => { ak.getTracks().forEach(t => t.stop()); if (parca.length) d.ses = URL.createObjectURL(new Blob(parca, { type: r.mimeType || 'audio/webm' })); d.durum = 'dinle'; mfTazele(); }; r.start(); d.rec = r; d.durum = 'kayit'; d.t0 = Date.now(); mfTazele();
+      kSaat13 = setInterval(() => { d.sure = Math.floor((Date.now() - d.t0) / 1000); const e = document.getElementById('k13sure'); if (e) e.textContent = d.sure; if (d.sure >= 120) { clearInterval(kSaat13); d.rec.stop(); } }, 300); }
+    catch (e) { d.hata = SES12.hata(e); mfTazele(); } return; }
+  if (k === 'kdur') { clearInterval(kSaat13); d.sure = Math.floor((Date.now() - d.t0) / 1000); if (d.rec && d.rec.state !== 'inactive') d.rec.stop(); return; }
+  if (k === 'kkayitsiz') { d.durum = 'dinle'; d.sure = 0; return mfTazele(); }
+  if (k === 'koz') { d.oz[+x] = +y; return mfTazele(); }
+  if (k === 'kkaydet') { if (KONUSMA_OZ13.some((o, i) => !d.oz[i])) { V13.msj = 'Bütün maddeler için kendini değerlendir.'; return mfTazele(); } const en = d.oz.indexOf(Math.min(...d.oz)); d.hedef = KONUSMA_OZ13[en];
+    try { await kaydet13('konusmaoz', d.gid || 'K' + Date.now().toString(36), { konu: d.konu, sure: d.sure, oz: d.oz, hedef: d.hedef, puan: Math.round(d.oz.reduce((a, c) => a + c, 0) / (KONUSMA_OZ13.length * 3) * 100) }); d.durum = 'bitti'; V13.msj = ''; } catch (e) { V13.msj = e.message; } return mfTazele(); }
 });
-/* hedef ekranındaki yansıtma kutusu için geçici durum */
-document.addEventListener('focusin', ev => { const t = ev.target; if (t.dataset && t.dataset.y12 === 'hyans' && !V12.d) V12.d = { mod: 'hedef' }; });
 
 
 /* ---------- Olaylar ---------- */

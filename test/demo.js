@@ -1,6 +1,6 @@
 /* TANITIM SÜRÜMÜ: Gerçek veri servisi (Kod.gs) tarayıcının içinde çalıştırılır; tablolar bu tarayıcıda (localStorage) tutulur, hiçbir yere gönderilmez. */
 (function () {
-  var ANAHTAR = 'zumre_demo_db_v3';
+  var ANAHTAR = 'zumre_demo_db_v4';
   var DB = null;
   try { DB = JSON.parse(localStorage.getItem(ANAHTAR) || 'null', function (k, v) { return v && typeof v === 'object' && '__d' in v ? new Date(v.__d) : v; }); } catch (e) {}
   if (!DB) DB = { tablolar: {}, props: {}, sira: 0 };
@@ -105,7 +105,7 @@ function doPost(e) {
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 var ACIK_FN = { kurulumDurumu: kurulumDurumu, ilkKurulum: ilkKurulum, ogretmenGiris: ogretmenGiris, ayarlariGetir: ayarlariGetir, girisYap: girisYap };
-var OGR_FN = { gorevlerim: gorevlerim, sonucKaydet: sonucKaydet, calismalarim: calismalarim, ogrenciForm: ogrenciForm, ogrenciFormlari: ogrenciFormlari, temaSonuKaydet: temaSonuKaydet };
+var OGR_FN = { gorevlerim: gorevlerim, sinifOzet: sinifOzet, sonucKaydet: sonucKaydet, calismalarim: calismalarim, ogrenciForm: ogrenciForm, ogrenciFormlari: ogrenciFormlari, temaSonuKaydet: temaSonuKaydet };
 var OGRT_FN = { gorevKaydet: gorevKaydet, panel: panel, ogretmenVerisi: ogretmenVerisi, maarifVerisi: maarifVerisi, maarifKaydet: maarifKaydet, maarifSil: maarifSil,
   ogrenciFormKaydet: ogrenciFormKaydet, metinleriAyarla: metinleriAyarla, sifreDegistir: sifreDegistir, ogrenciListesi: ogrenciListesi, ogrenciYukle: ogrenciYukle };
 var YON_FN = { ogretmenListe: ogretmenListe, ogretmenKaydet: ogretmenKaydet, sifreYenile: sifreYenile, subeKaydet: subeKaydet, subeSil: subeSil,
@@ -423,7 +423,7 @@ function maarifSil(o, s, tur, an, kimlik) {
     sayfa_('Kayitlar').deleteRow(i + 2); return true;
   });
 }
-var OGR_FORM = { okuma: 1, izleme: 1, oz: 1, akran: 1, tani: 1, yazma: 1, akicilik: 1, rehberli: 1, dinleme: 1, cumle: 1, ekkok: 1, kelime: 1, gunluk: 1, hedef: 1, tarama: 1 };
+var OGR_FORM = { okuma: 1, izleme: 1, oz: 1, akran: 1, tani: 1, yazma: 1, akicilik: 1, rehberli: 1, dinleme: 1, cumle: 1, ekkok: 1, kelime: 1, gunluk: 1, hedef: 1, tarama: 1, rota: 1, okuma: 1, konusmaoz: 1 };
 function ogrenciForm(ogr, p) {
   var tur = String(p && p.tur || ''); if (!OGR_FORM[tur]) throw new Error('Geçersiz form.');
   var an = temiz_(p.anahtar, 110).trim() || 'form', eski = eskiVeri_(tur, an, ogr.kimlik);
@@ -442,6 +442,18 @@ function gorevKaydet(o, s, id, v) {
   id = temiz_(id, 40) || ('G' + Date.now().toString(36)); v.ogretmenAd = o.ad; v.sube = sube; v.kimlikler = (v.kimlikler || []).slice(0, 60).map(function (k) { return temiz_(k, 40); });
   if (v.sil) return maarifSil(o, s, 'gorev', id, '');
   return yaz_('gorev', id, '', sube, v, o.id);
+}
+/* Sınıfın bu haftaki ortak çalışma hedefi: yalnızca toplam sayılar döner, kimin ne yaptığı dönmez */
+function sinifOzet(ogr) {
+  var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); var bas = d.getTime(), gunler = {}, aktif = {};
+  var gun = function (z) { var x = new Date(z); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); };
+  satirlar_('Kayitlar').forEach(function (r) {
+    if (String(r[1]) !== G || String(r[5]) !== ogr.sinif || !r[4]) return; var tur = r[2], k = String(r[4]);
+    if (tur === 'rota') { var v = {}; try { v = JSON.parse(r[6]); } catch (e) {} (v.log || []).forEach(function (q) { if (new Date(q.g + 'T12:00:00').getTime() >= bas) { gunler[k + q.g] = 1; aktif[k] = 1; } }); }
+    else if (['yazma', 'okuma', 'konusmaoz', 'kelime'].indexOf(tur) >= 0 && tarih_(r[0]) >= bas) { gunler[k + gun(tarih_(r[0]))] = 1; aktif[k] = 1; }
+  });
+  var n = satirlar_('Ogrenciler').filter(function (r) { return String(r[1]) === ogr.sinif && (r[8] === true || r[8] === 'EVET'); }).length;
+  return { gun: Object.keys(gunler).length, hedef: n * 4, ogrenci: n, aktif: Object.keys(aktif).length };
 }
 function gorevlerim(ogr) {
   return satirlar_('Kayitlar').filter(function (r) { return String(r[1]) === G && r[2] === 'gorev' && String(r[5]) === ogr.sinif && !r[4]; }).map(function (r) {
@@ -513,33 +525,24 @@ function ogretmenVerisi(o) {
       if (PU[i]) { var tp = PU[i].reduce(function (a, b) { return a + b; }, 0); calistir('ogrenciFormKaydet', ['', 'konusma', 'Ktohum', o[0], '6A', { sinav: '1. Dönem Konuşma Sınavı', tur: 'Hazırlıklı', konu: KONU[i], puan: PU[i], kriter: KR, toplam: tp, not100: Math.round(tp / 35 * 100), metin: '', not: i === 1 ? 'Giriş cümlesini planlayarak başlamayı dene.' : '' }], '6', null, t); }
     });
     calistir('maarifKaydet', ['', 'konusmaayar', '6A', { sube: '6A', id: 'Ktohum', ad: '1. Dönem Konuşma Sınavı', tur: 'Hazırlıklı', hazirlik: 60, sure: 2, havuz: KONU }], '6', null, t);
-    /* v12: görevler ve öğrenci atölye kayıtları (6A) */
+    /* v13: görevler ve öğrenci çalışmaları (6A); öğretmen hiçbir veri girmez */
     var G6 = function (i) { var o = OGRENCI['6A'][i]; return { sinif: '6A', no: String(o[0]), ad: o[1], soyad: o[2] }; };
     var gs = function (n) { return new Date(simdi + n * gun).toISOString().slice(0, 10); };
-    var hafta = (function () { var d = new Date(), u = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), g = u.getUTCDay() || 7; u.setUTCDate(u.getUTCDate() + 4 - g); var y = new Date(Date.UTC(u.getUTCFullYear(), 0, 1)); return u.getUTCFullYear() + '-H' + String(Math.ceil(((u - y) / 864e5 + 1) / 7)).padStart(2, '0'); })();
-    var GOR = [['Gtohum1', { tur: 'yazma', yazTur: 'hikaye', konu: 'Kayıp bir eşyanın peşinde', baslik: 'Hikâye yazalım: Kayıp bir eşyanın peşinde', son: gs(5), aciklama: 'Planla, taslağını yaz, kendini kontrol et ve gönder.' }],
-      ['Gtohum2', { tur: 'akicilik', hedef: 'p_defter', baslik: 'Akıcı okuma: Kayıp Defter', son: gs(3), aciklama: 'Metni üç kez oku; her okumada biraz daha akıcı olmaya çalış.' }],
-      ['Gtohum3', { tur: 'cumle', baslik: 'Cümle birleştirme (destek çalışması)', son: gs(4), kimlikler: [liste[3][0], liste[1][0]], aciklama: 'Bağlaçlar ve virgül kullanımı için' }],
-      ['Gtohum4', { tur: 'kitap', hedef: 120, kitaplar: ['Küçük Prens – Antoine de Saint-Exupéry', 'Kaşağı – Ömer Seyfettin', 'Define Adası – Robert Louis Stevenson'], baslik: 'Bu hafta 120 dakika kitap okuma', son: gs(6) }],
-      ['Gtohum5', { tur: 'rehberli', hedef: 'p_ari', baslik: 'Rehberli okuma: Arıların Dansı', son: gs(7) }]];
-    GOR.forEach(function (g) { g[1].sube = '6A'; g[1].kimlikler = g[1].kimlikler || []; calistir('gorevKaydet', ['', g[0], g[1]], '6', null, t); });
-    var YAZI = ['Kayıp Kalem\n\nSabah okula geldiğimde en sevdiğim mavi kalemimin kaybolduğunu fark ettim. Çantamı üç kez boşalttım ama bulamadım. Teneffüste sınıfı dolaştım, sıraların altına baktım.\n\nSonunda kütüphanedeki masada kalemimi gördüm. Yanında bir not vardı: “Bunu buldum, sahibi alsın.” Notu yazan arkadaşıma teşekkür ettim. O günden sonra eşyalarıma daha dikkatli bakıyorum.',
-      'kayıp top\n\nbizim mahallede bir topumuz vardı bir gün top kayboldu herkes çok üzüldü biz her yere baktık parka baktık bahçeye baktık sonra bakkal amca topu getirdi meğer topu onun dükkanının önünde bulmuş bizde çok sevindik ve maç yaptık',
-      'Dedemin Saati\n\nDedemin bana bıraktığı eski cep saati bir gün odamdan kayboldu. Bütün evi aradım; dolapları, kitaplığı, yatağın altını… Sanki saat yer yarılıp içine girmişti.\n\nAkşam annem çamaşırları katlarken bir tıkırtı duydu. Saat, montumun iç cebinde, astarın arasına kaymıştı! Saati avucuma aldığımda tik takları dedemin sesi gibi geldi. Artık onu her gece aynı kutuya koyuyorum.'];
-    [0, 1, 2].forEach(function (i) { calistir('ogrenciForm', [{ tur: 'yazma', anahtar: 'Gtohum1', veri: { tur: 'hikaye', konu: 'Kayıp bir eşyanın peşinde', plan: { kisi: ['Ben ve sınıf arkadaşım', 'ben ve arkadaşlarım', 'Ben ve annem'][i], yer: ['Okulda, sabah', 'mahallede', 'Evde, akşam'][i], sorun: 'Değerli bir eşyam kayboldu.', cozum: 'Sonunda bulundu.' }, taslak: YAZI[i], kontrol: [true, true, true, i !== 1, i !== 1, true], durum: 'gonderildi', gonderim: simdi - (i + 1) * gun } }], '6', G6(i)); });
-    var y3 = calistir('maarifVerisi', [], '6', null, t).sonuc.filter(function (r) { return r[1] === 'yazma' && r[3] === liste[2][0]; })[0];
-    if (y3) { var v3 = y3[5]; v3.donut = { puan: [4, 4, 4, 3], guclu: 'Saatin bulunduğu anı “tik takları dedemin sesi gibi geldi” benzetmesiyle çok etkileyici anlatmışsın.', gelistir: 'Üç noktayı (…) bir kez kullanman yeterli; son hâlinde noktalama işaretlerini yeniden gözden geçir.', yorum: 'Duygularını okura hissettiren güzel bir hikâye olmuş!', z: simdi }; calistir('ogrenciFormKaydet', ['', 'yazma', 'Gtohum1', liste[2][0], '6A', v3], '6', null, t); }
-    calistir('ogrenciForm', [{ tur: 'akicilik', anahtar: 'Gtohum2', veri: { pid: 'p_defter', ad: 'Kayıp Defter', denemeler: [{ wcpm: 84, dogruluk: 93, sure: 118 }, { wcpm: 97, dogruluk: 95, sure: 104 }, { wcpm: 106, dogruluk: 97, sure: 96 }], zor: ['özenli', 'utangaç'] } }], '6', G6(0));
-    calistir('ogrenciForm', [{ tur: 'akicilik', anahtar: 'Gtohum2', veri: { pid: 'p_defter', ad: 'Kayıp Defter', denemeler: [{ wcpm: 58, dogruluk: 86, sure: 160 }, { wcpm: 66, dogruluk: 90, sure: 141 }], zor: ['armağan', 'köşenin', 'özenli'] } }], '6', G6(3));
-    calistir('ogrenciForm', [{ tur: 'rehberli', anahtar: 'Gtohum5', veri: { pid: 'p_ari', ad: 'Arıların Dansı', ilk: 3, bolum: 3, sonDogru: 2, sonToplam: 3, puan: 83, tahmin: 'Arılar birbirine bir şey anlatıyor olabilir.', strateji: {}, acik: 'Trafik polisi kol hareketleriyle yön gösterir.' } }], '6', G6(0));
-    calistir('ogrenciForm', [{ tur: 'rehberli', anahtar: 'p_kaplumbaga', veri: { pid: 'p_kaplumbaga', ad: 'Kumsaldaki Gece Yolcuları', ilk: 1, bolum: 3, sonDogru: 1, sonToplam: 3, puan: 33, tahmin: 'yarasalar', strateji: {}, acik: 'ışık tutmam' } }], '6', G6(3));
-    calistir('ogrenciForm', [{ tur: 'dinleme', anahtar: 'p_ebru', veri: { pid: 'p_ebru', ad: 'Suyun Üzerindeki Resim: Ebru', dogru: 5, toplam: 6, puan: 83, kez: 2, acik: 'Ebru suyun üzerinde yapılan ve her seferinde farklı olan bir sanattır.' } }], '6', G6(1));
-    calistir('ogrenciForm', [{ tur: 'kelime', anahtar: 'kutu', veri: { k: { seyyah: [4, gs(5)], torun: [3, gs(2)], avlu: [2, gs(1)], 'sözlük': [5, gs(20)], tutku: [1, gs(0)] }, gunler: [gs(-4), gs(-3), gs(-1)], ekle: [] } }], '6', G6(0));
-    calistir('ogrenciForm', [{ tur: 'kelime', anahtar: 'kutu', veri: { k: { seyyah: [2, gs(1)], torun: [1, gs(0)] }, gunler: [gs(-2)], ekle: [] } }], '6', G6(2));
-    [[0, [[-5, 20, 25], [-3, 15, 20], [-1, 22, 30]]], [1, [[-2, 10, 15]]], [2, [[-6, 30, 40], [-4, 25, 30], [-2, 18, 25], [-1, 20, 25]]]].forEach(function (x) {
-      calistir('ogrenciForm', [{ tur: 'gunluk', anahtar: 'gunluk', veri: { kitaplar: [{ ad: 'Küçük Prens – Antoine de Saint-Exupéry', bitti: x[0] === 2 }], kayitlar: x[1].map(function (q) { return { g: gs(q[0]), kitap: 0, sayfa: q[1], dk: q[2] }; }) } }], '6', G6(x[0])); });
-    calistir('ogrenciForm', [{ tur: 'hedef', anahtar: hafta, veri: { id: 'okuma_dk', deger: 120, metin: '' } }], '6', G6(0));
-    calistir('ogrenciForm', [{ tur: 'hedef', anahtar: hafta, veri: { id: 'kelime_gun', deger: 4, metin: '' } }], '6', G6(2));
+    [['Gtohum1', { tur: 'yazma', yazTur: 'hikaye', konu: 'Kayıp bir eşyanın peşinde', baslik: 'Kayıp bir eşyanın peşinde', son: gs(5) }],
+     ['Gtohum2', { tur: 'okuma', hedef: 'p_defter', baslik: 'Okuma: Kayıp Defter', son: gs(3) }]].forEach(function (g) { g[1].sube = '6A'; g[1].kimlikler = []; calistir('gorevKaydet', ['', g[0], g[1]], '6', null, t); });
+    var YAZI = ['Kayıp Kalem\n\nSabah okula geldiğimde en sevdiğim mavi kalemimin kaybolduğunu fark ettim. Çantamı üç kez boşalttım ama bulamadım. Teneffüste sınıfı dolaştım, sıraların altına baktım.\n\nSonunda kütüphanedeki masada kalemimi gördüm. Yanında bir not vardı: “Bunu buldum, sahibi alsın.” Notu yazan arkadaşıma teşekkür ettim.\n\nO günden sonra eşyalarıma daha dikkatli bakıyorum.',
+      'kayıp top\n\nbizim mahallede bir topumuz vardı bir gün top kayboldu herkez çok üzüldü biz her yere baktık parka baktık bahçeye baktık sonra bakkal amca topu getirdi meğer topu onun dükkanının önünde bulmuş bizde çok sevindik ve maç yaptık',
+      'Dedemin Saati\n\nDedemin bana bıraktığı eski cep saati bir gün odamdan kayboldu. Bütün evi aradım; dolapları, kitaplığı, yatağın altını… Sanki saat yer yarılıp içine girmişti.\n\nAkşam annem çamaşırları katlarken bir tıkırtı duydu. Saat, montumun iç cebinde, astarın arasına kaymıştı!\n\nSaati avucuma aldığımda tik takları dedemin sesi gibi geldi. Artık onu her gece aynı kutuya koyuyorum.'];
+    var YP = [[69, [3, 3, 3, 3], [56, 69], 1.6], [38, [1, 2, 2, 1], [31, 38], 10.3], [81, [2, 4, 4, 3], [72, 81], 1.7]];
+    [0, 1, 2].forEach(function (i) { calistir('ogrenciForm', [{ tur: 'yazma', anahtar: 'Gtohum1', veri: { tur: 'hikaye', konu: 'Kayıp bir eşyanın peşinde', metin: YAZI[i], puan: YP[i][0], olcut: YP[i][1], surumler: YP[i][2], hata100: YP[i][3], kel: YAZI[i].split(/\s+/).length, paragraf: i === 1 ? 2 : 4, hedefKelime: ['seyyah', 'avlu', 'hazine'], hedefKullanilan: [], durum: 'gonderildi', gonderim: simdi - (i + 1) * gun } }], '6', G6(i)); });
+    [[0, 'p_defter', 106, 5, 6], [3, 'p_defter', 64, 3, 6], [2, 'p_kaplumbaga', 121, 6, 6], [1, 'p_kaplumbaga', 82, 4, 6]].forEach(function (x) {
+      calistir('ogrenciForm', [{ tur: 'okuma', anahtar: x[1] === 'p_defter' ? 'Gtohum2' : x[1] + '-s', veri: { pid: x[1], ad: x[1] === 'p_defter' ? 'Kayıp Defter' : 'Kumsaldaki Gece Yolcuları', wcpm: x[2], sure: 60, anlama: x[3], toplam: x[4] } }], '6', G6(x[0])); });
+    var ROTA = [[0, [[-4, 10, 12], [-3, 9, 12], [-1, 11, 12], [0, 10, 12]]], [1, [[-2, 6, 12]]], [2, [[-6, 12, 12], [-5, 11, 12], [-3, 12, 12], [-2, 10, 12], [-1, 12, 12]]], [3, [[-1, 5, 12], [0, 7, 12]]]];
+    ROTA.forEach(function (x) { calistir('ogrenciForm', [{ tur: 'rota', anahtar: 'durum', veri: { q: { 't1m1#0': [1, gs(0)], 't1m1#3': [1, gs(0)] }, log: x[1].map(function (q) { return { g: gs(q[0]), d: q[1], t: q[2] }; }) } }], '6', G6(x[0])); });
+    calistir('ogrenciForm', [{ tur: 'kelime', anahtar: 'kutu', veri: { k: { seyyah: [4, gs(5), 1], torun: [3, gs(2)], avlu: [2, gs(1), 1], 'sözlük': [5, gs(20)], tutku: [1, gs(0)], hazine: [4, gs(6)] }, gunler: [gs(-4), gs(-3), gs(-1)], ekle: [] } }], '6', G6(0));
+    calistir('ogrenciForm', [{ tur: 'kelime', anahtar: 'kutu', veri: { k: { seyyah: [2, gs(1)], torun: [1, gs(0)], 'töre': [4, gs(4), 1], lonca: [4, gs(5)] }, gunler: [gs(-2), gs(-6)], ekle: [] } }], '6', G6(2));
+    calistir('ogrenciForm', [{ tur: 'konusmaoz', anahtar: 'Ktohum1', veri: { konu: 'Okuduğun son kitabı tanıt.', sure: 95, oz: [3, 2, 2, 3, 2], hedef: 'Giriş, gelişme ve sonuç bölümlerim vardı.', puan: 80 } }], '6', G6(0));
+    calistir('ogrenciForm', [{ tur: 'konusmaoz', anahtar: 'Ktohum2', veri: { konu: 'Unutamadığın bir gününü anlat.', sure: 48, oz: [2, 1, 1, 2, 1], hedef: 'Giriş, gelişme ve sonuç bölümlerim vardı.', puan: 47 } }], '6', G6(3));
     /* kayıt tarihlerini geriye yay: gelişim çizgileri anlamlı görünsün */
     Object.keys(DB.tablolar).forEach(function (id) { DB.tablolar[id].sheets.forEach(function (sh) {
       if (sh.ad === 'Kayitlar') sh.rows.forEach(function (r) { var m = /^Otohum\d(\d)$/.exec(r[3]); if (m) r[0] = new Date(simdi - (2 - +m[1]) * 21 * gun); });

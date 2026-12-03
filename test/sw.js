@@ -1,5 +1,5 @@
 /* Uygulama dosyalarını telefonda saklar: içerik bir kez iner, sonraki açılışlar hızlıdır. Veri servisi çağrıları saklanmaz. */
-const KASA = 'zumre-65cf6b95d2';
+const KASA = 'zumre-e0819f968d';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== KASA).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
