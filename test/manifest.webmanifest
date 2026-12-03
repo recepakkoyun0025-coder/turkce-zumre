@@ -1,0 +1,2 @@
+{ "name": "Türkçe Zümre", "short_name": "Türkçe", "start_url": "./index.html", "display": "standalone", "background_color": "#f6f4ee", "theme_color": "#2d3a8c", "lang": "tr",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }
