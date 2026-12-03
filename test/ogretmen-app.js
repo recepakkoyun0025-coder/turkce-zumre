@@ -3509,7 +3509,7 @@ const EKRAN11 = {
     const sessiz = V.ogr.filter(x => !x.son || gun11(x.son) > 14);
     const zayif = V.konular.filter(k => k.t >= 4).slice(0, 3), guclu = V.konular.filter(k => k.t >= 4).slice(-3).reverse();
     const ok = (k, v, alt) => `<div class="stat"><b>${v == null ? '–' : v}</b><span>${k}</span>${alt ? `<small>${alt}</small>` : ''}</div>`;
-    return hafta + `<div class="stats">${ok('öğrenci', n)}${ok('son 7 günde çalışan', aktif, n ? '%' + Math.round(aktif / n * 100) : '')}${ok('ortalama başarı', ort == null ? null : '%' + ort)}${ok('okuma hızı (kelime/dk)', okOrt, okl.length + ' öğrenci okudu')}${ok('konuşma (öz değerlendirme)', koOrt, kol.length + ' öğrenci')}</div>
+    return hafta + `<div class="stats">${ok('öğrenci', n)}${ok('son 7 günde çalışan', aktif, n ? '%' + Math.round(aktif / n * 100) : '')}${ok('ortalama başarı', ort == null ? null : '%' + ort)}${ok('okuma hızı (kelime/dk)', okOrt, okl.length + ' öğrenci okudu')}</div>
      <div class="row2"><div class="card"><h3>🌱 Sınıfın zorlandığı konular</h3>${zayif.length ? `<ul class="l11">${zayif.map(k => `<li><span class="dot ${renk11(k.p)}"></span>${esc(k.ad)} <b>%${k.p}</b> <button class="link" data-v11="destek:${esc(k.k)}">kimler?</button></li>`).join('')}</ul>` : '<p class="note">Henüz yeterli veri yok.</p>'}</div>
        <div class="card"><h3>💪 Sınıfın güçlü olduğu konular</h3>${guclu.length ? `<ul class="l11">${guclu.map(k => `<li><span class="dot ${renk11(k.p)}"></span>${esc(k.ad)} <b>%${k.p}</b></li>`).join('')}</ul>` : '<p class="note">Henüz yeterli veri yok.</p>'}</div></div>
      <div class="row2"><div class="card"><h3>🔎 Desteğe ihtiyacı olanlar</h3>${dusuk.length ? `<ul class="l11">${dusuk.slice(0, 8).map(x => `<li><button class="link" data-v11="ogr:${esc(x.o[0])}">${esc(ad11(x.o))}</button> · ortalama %${x.ort}${x.kk[0] ? ' · en zayıf: ' + esc(KAD(x.kk[0].k)) : ''}</li>`).join('')}</ul>` : '<p class="note">Ortalaması %55’in altında öğrenci yok.</p>'}</div>
@@ -4163,7 +4163,7 @@ SEKME11.length = 0;
 SEKME11.push(['pano', '🏠 Sınıf panosu'], ['gelisim', '📈 Sınıf gelişimi'], ['gorev', '📌 Görevler'], ['ogrencilerim', '👥 Öğrencilerim'], ['yplan', '🗓️ Yıllık plan'], ['maarif', '📁 Maarif dosyası'], ['ozet', '📊 Alıştırma raporları']);
 YENI11.length = 0; YENI11.push('pano', 'gelisim', 'gorev', 'ogrencilerim', 'yplan');
 const V13T = { gf: null, msj: '', yazi: null };
-const GTUR13T = { metin: ['🏝️', 'Metin durakları'], yazma: ['✍️', 'Yazma koçu'], okuma: ['📖', 'Okuma'], kelime: ['🔤', 'Kelime tekrarı'], konusma: ['🎤', 'Konuşma'] };
+const GTUR13T = { metin: ['🏝️', 'Metin durakları'], okuma: ['📖', 'Okuma'], kelime: ['🔤', 'Kelime tekrarı'] };
 const okr13 = (tur, kim, an) => mfRows().filter(r => r[1] === tur && r[3] === kim && (an == null || r[2] === an)).sort((a, b) => b[0] - a[0]);
 const ogrKayitlari13 = kim => mfRows().filter(r => r[3] === kim).map(r => [r[0], r[1], r[2], r[5]]);
 
@@ -4185,13 +4185,12 @@ function beceriTablo13(V) {
       ${a.olcut.map((c, i) => `<div class="olc13"><span>${esc(c)}</span><span class="hbar12"><i style="width:${a.puan[i] * 25}%"></i></span><b>${YDUZEY12[a.puan[i] - 1]}</b></div>`).join('')}
       <div class="isaretli13">${yazmaIsaretli13(a)}</div></div>`; }
   return panel + `<p class="lead">Bütün veriler öğrencilerin kendi çalışmalarından otomatik gelir; sizin bir şey girmeniz gerekmez.</p>
-    <div class="card scroll"><table class="ytab bp12"><thead><tr><th>Öğrenci</th><th>🚀 Günün görevi<br><small>bu hafta gün · doğru %</small></th><th>✍️ Yazma koçu<br><small>son puan (ilk)</small></th><th>🔤 Kelime<br><small>öğrendi · kullandı</small></th><th>📖 Okuma<br><small>kelime/dk · anlama</small></th><th>🎤 Konuşma<br><small>öz değ.</small></th><th>⭐ Puan · 🔥 seri</th></tr></thead><tbody>
-    <tr class="sinif11"><td><b>Sınıf</b></td><td class="n">${sat.filter(s => s.haftaGun).length}/${sat.length} çalıştı</td>${hucre11(ort(sat.filter(s => s.yazma).map(s => s.yazma[5].puan)), 'Yazma')}<td class="n">${ort(sat.map(s => s.ogrendi)) ?? ''}</td><td class="n">${ort(sat.filter(s => s.ok).map(s => s.ok[5].wcpm)) ?? ''}</td>${hucre11(ort(sat.filter(s => s.kon).map(s => s.kon[5].puan)), 'Konuşma')}<td></td></tr>
+    <div class="card scroll"><table class="ytab bp12"><thead><tr><th>Öğrenci</th><th>🚀 Günün görevi<br><small>bu hafta gün · doğru %</small></th><th>🔤 Kelime<br><small>öğrendi · kullandı</small></th><th>📖 Okuma<br><small>kelime/dk · anlama</small></th><th>⭐ Puan · 🔥 seri</th></tr></thead><tbody>
+    <tr class="sinif11"><td><b>Sınıf</b></td><td class="n">${sat.filter(s => s.haftaGun).length}/${sat.length} çalıştı</td><td class="n">${ort(sat.map(s => s.ogrendi)) ?? ''}</td><td class="n">${ort(sat.filter(s => s.ok).map(s => s.ok[5].wcpm)) ?? ''}</td><td></td></tr>
     ${sat.map(s => `<tr><td><button class="link" data-v11="ogr:${esc(s.x.o[0])}">${esc(s.x.o[2] + ' ' + ad11(s.x.o))}</button></td>
       <td class="hm ${s.haftaGun >= 4 ? 'h5' : s.haftaGun >= 2 ? 'h4' : s.haftaGun ? 'h3' : 'h1'}">${s.haftaGun} gün${s.rotaYuzde != null ? `<br><small>%${s.rotaYuzde}</small>` : ''}</td>
-      ${s.yazma ? `<td class="hm ${renk11(s.yazma[5].puan)}"><button class="link" data-t13="yazi:${esc(s.x.o[0])}|${esc(s.yazma[2])}">${s.yazma[5].puan}</button>${s.yazmaIlk && s.yazmaIlk !== s.yazma ? `<br><small>(${s.yazmaIlk[5].puan})</small>` : ''}</td>` : '<td></td>'}
-      <td class="n">${s.ogrendi} · ${s.kullandi}</td><td class="n">${s.ok ? `<b>${s.ok[5].wcpm}</b> · ${s.ok[5].anlama}/${s.ok[5].toplam}` : ''}</td>${hucre11(s.kon ? s.kon[5].puan : null, 'Konuşma öz değerlendirmesi')}<td class="n">${s.xp} · 🔥${s.seri}</td></tr>`).join('')}</tbody></table></div>
-    <p class="note">Yazma puanı koçun otomatik puanıdır (uzunluk, paragraf düzeni, kelime çeşitliliği, yazım-noktalama); yazıyı görmek için puana basın. Okuma: öğrencinin bir dakikada okuduğu kelime ve anlama soruları. Konuşma: öğrencinin kendi değerlendirmesi.</p>`;
+      <td class="n">${s.ogrendi} · ${s.kullandi}</td><td class="n">${s.ok ? `<b>${s.ok[5].wcpm}</b> · ${s.ok[5].anlama}/${s.ok[5].toplam}` : ''}</td><td class="n">${s.xp} · 🔥${s.seri}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note">Okuma: öğrencinin bir dakikada okuduğu kelime ve anlama soruları.</p>`;
 }
 
 /* ---------- 👥 Öğrencilerim: sınıftan çıkar / geri al ---------- */

@@ -2874,7 +2874,7 @@ function gorevDurum13(g) {
   if (v.tur === 'kelime') { const k = veri13('kelime', 'kutu', {}); return ((k.gunler || []).filter(x => new Date(x + 'T23:59:59').getTime() >= z).length) >= (+v.hedef || 3); }
   return !!kayit13({ yazma: 'yazma', okuma: 'okuma', konusma: 'konusmaoz' }[v.tur], id);
 }
-const GTUR13 = { metin: ['🏝️', 'Metin durakları'], yazma: ['✍️', 'Yazma koçu'], okuma: ['📖', 'Okuma'], kelime: ['🔤', 'Kelime tekrarı'], konusma: ['🎤', 'Konuşma'] };
+const GTUR13 = { metin: ['🏝️', 'Metin durakları'], okuma: ['📖', 'Okuma'], kelime: ['🔤', 'Kelime tekrarı'] };
 function anaEk13() {
   if (!V13.g && !V13.gyuk) gorevYukle13(); if (!V13.oz && !V13.ozyuk) ozYukle13();
   const P = benimPuan13(), sv = seviye13(P.xp), seri = seri13(P.gunler), bugun = rotaBugun13(), oz = V13.oz || {};
@@ -2884,7 +2884,7 @@ function anaEk13() {
     <button class="rota13b ${bugun ? 'bitti' : ''}" data-v13="rota"><span>${bugun ? '✅' : '🚀'}</span><div><b>${bugun ? 'Bugünün görevi tamam!' : 'Günün görevi'}</b><small>${bugun ? bugun.d + '/' + bugun.t + ' doğru · İstersen bir tur daha çalış' : 'Sana özel 10 dakikalık çalışma: tekrarlar, zorlandığın konular, yeni kelimeler'}</small></div></button>
     ${oz.hedef ? `<div class="sinif13"><small>🤝 ${esc(S.ogr.sinif)} sınıf hedefi · bu hafta</small><span class="hbar12"><i style="width:${Math.min(100, Math.round(oz.gun / oz.hedef * 100))}%"></i></span><small>${oz.gun} / ${oz.hedef} çalışma günü ${oz.gun >= oz.hedef ? '🎉 Sınıfça başardınız!' : '· Her çalışman sınıfına da katkı'}</small></div>` : ''}
   </div>
-  <div class="dort13">${[['yazma', '✍️', 'Yazma koçu', 'Yaz, koçun anında puanlasın'], ['kelime', '🔤', 'Kelimelerim', 'Öğren, tekrar et, yazında kullan'], ['okuma', '📖', 'Okuma', 'Hızını ve anlamanı ölç'], ['konusma', '🎤', 'Konuşma', 'Kaydet, dinle, değerlendir']]
+  <div class="dort13">${[['kelime', '🔤', 'Kelimelerim', 'Öğren, tekrar et, cümlende kullan'], ['okuma', '📖', 'Okuma', 'Hızını ve anlamanı ölç']]
     .map(([k, i, a, x]) => `<button data-v13="${k}"><span>${i}</span><b>${a}</b><small>${x}</small></button>`).join('')}</div>
   ${h ? `<div class="card hafta13"><small>📅 Bu hafta · ${h.no}. hafta · ${esc(h.tarih)} · ${esc(h.tema.split(' → ').at(-1))}</small>
     ${metinler.length ? `<div class="bar-row">${metinler.map(m => acikMi(m.id) ? `<button class="btn ${onceki ? 'alt' : 'blue'} sm" data-yol="${m.id}">🏝️ ${esc(m.ad)}</button>` : '').join('')}</div>` : ''}
