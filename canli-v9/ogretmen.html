@@ -681,6 +681,27 @@ tr.cik13 td{opacity:.55}
 .yolnot14{margin:4px 2px 10px}
 .inc14h p{max-width:62ch}
 
+/* v15: sınıf listeleri ve çizelgeler */
+.lk15 summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline}.lk15 summary::-webkit-details-marker{display:none}
+.lk15 ul{margin:8px 0;padding-left:20px}.imp15{border-top:1px dashed var(--line,#d5d9ef);margin-top:10px;padding-top:10px}
+.imp15 textarea,.imp15 input:not([type=checkbox]){width:100%;box-sizing:border-box;margin:4px 0 10px;font:15px/1.4 inherit;padding:8px;border-radius:10px;border:1.5px solid #cfd5ea}
+.czl15,.czt15{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.czl15 button,.czt15 button{text-align:left;border:1.5px solid #d5d9ef;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:700 14px Nunito,sans-serif;color:inherit}
+.czl15 button{display:grid;grid-template-columns:28px 1fr;gap:0 6px}.czl15 span{grid-row:span 2;font-size:22px}.czl15 small{color:#667;font-weight:600}
+.czl15 button:hover,.czt15 button:hover{border-color:var(--lac,#3a46b0)}
+.gun15{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.gun15 input{padding:6px 8px;border-radius:10px;border:1.5px solid #cfd5ea;font:inherit}
+.tw15{overflow-x:auto}.t15{min-width:100%}.t15 th{font-size:12.5px;white-space:normal;min-width:64px}.t15 td{text-align:center;padding:4px}.t15 td.ad15{text-align:left;white-space:nowrap;font-weight:700}
+.t15 tr:nth-child(even) td{background:#f6f7fc}
+.hc15{min-width:44px;min-height:36px;border-radius:9px;border:1.5px solid #d5d9ef;background:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
+.hc15.t-v{background:#dff5e8;border-color:#7cc9a0;color:#0d6b47}.hc15.t-y{background:#fde4e1;border-color:#ee9b90;color:#a3271a}.hc15.t-h{background:#fff3d6;border-color:#e8c46a;color:#8a5a00}
+.hc15.t-1{background:#fde4e1}.hc15.t-2{background:#fff3d6}.hc15.t-3{background:#e3f1fb}.hc15.t-4{background:#dff5e8}.hc15.t-bos{color:#bbb}
+.say15{display:inline-flex;align-items:center;gap:2px}.say15 button{width:30px;height:34px;border-radius:8px;border:1.5px solid #d5d9ef;background:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
+.say15 .arti{background:#eef0fb}.say15 b{min-width:22px}.say15 b.var{color:#a3271a;font-size:17px}
+.gir15{width:110px;padding:6px;border-radius:8px;border:1.5px solid #cfd5ea;font:inherit}
+.link.on{text-decoration:underline;font-weight:900}
+@media print{.nav11,.olc11b,.gun15,.lk15{display:none}}
+.gun15 input{width:auto!important;margin:0!important}.gun15 .btn{width:auto;flex:none;margin:0}.say15 b.iyi{color:#0d6b47;font-size:17px}
+
 
 </style>
 <script>window.__SNF = '6'; window.__URL = ''; window.__FURL = 'https://ornek-ogrenci-baglantisi';</script><script>
@@ -10123,6 +10144,244 @@ if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
   sinifOzet() { return { gun: 7, hedef: 96, ogrenci: 24, aktif: 5 }; },
   gorevlerim() { return this._mf().filter(r => r[1] === 'gorev').map(r => [r[0], r[2], r[5]]); },
   gorevKaydet(s, id, v) { this.ogretmenVerisi(s); id = id || 'G' + Date.now().toString(36); if (v.sil) { this._mfK(this._mf().filter(r => !(r[1] === 'gorev' && r[2] === id))); return true; } return this._yaz('gorev', id, '', v.sube, v); }
+});
+
+/* ===================== v15 ÖĞRETMEN: Sınıf listeleri + çizelgeler (defter-kitap, sınıf içi davranış, ölçekler) =====================
+   Kayıt türleri (Kayıtlar tablosu, yalnızca öğretmen): liste (anahtar=şube), cz (çizelge tanımı), czg (çizelgenin bir günü: anahtar=id|YYYY-MM-DD, günsüzse id|_) */
+const V15 = { cz: null, gun: null, ozet: false, msj: '', imp: null, bek: {}, zam: null };
+const CZ15 = [
+  { k: 'davranis', ad: 'Sınıf İçi Davranış Takibi', ik: '🚦', gunluk: 1, not: 'Ders sırasında dokun: her dokunuş bir işaret. Yanlış dokunduysan − ile geri al.', cols: [['İzinsiz konuşma', 'sayac'], ['Dersin akışını bozma', 'sayac'], ['Araç-gereç getirmeme', 'sayac'], ['Ödev yapmama', 'sayac'], ['Olumlu davranış ⭐', 'sayac']] },
+  { k: 'defter', ad: 'Defter – Kitap Kontrol', ik: '📓', gunluk: 1, not: 'Dokun: boş → ✓ getirdi → ✗ getirmedi. Düzen ve temizlik 1–4.', cols: [['Defter', 'check'], ['Ders kitabı', 'check'], ['Okuma kitabı', 'check'], ['Defter düzeni', 'olcek'], ['Temizlik', 'olcek']] },
+  { k: 'katilim', ad: 'Derse Katılım Çizelgesi', ik: '🙋', gunluk: 1, not: '✓ etkin · ½ kısmen · ✗ katılmadı.', cols: [['Katılım', 'uclu']] },
+  { k: 'odev', ad: 'Ödev Takip Çizelgesi', ik: '📝', gunluk: 1, not: 'Ödevin verildiği gün: ✓ ½ ✗', cols: [['Ödev', 'uclu']] },
+  { k: 'sozluk', ad: 'Sözlük Kontrol Çizelgesi', ik: '📚', gunluk: 1, not: 'Sözlük getirme, yeni kelime ve örnek cümle.', cols: [['Sözlük', 'check'], ['Yeni kelime sayısı', 'sayi'], ['Örnek cümle', 'check'], ['Düzen', 'olcek']] },
+  { k: 'okuma', ad: 'Sesli Okuma Ölçeği', ik: '📖', cols: [['Doğru okuma', 'olcek'], ['Akıcılık', 'olcek'], ['Vurgu ve tonlama', 'olcek'], ['Noktalamaya uyma', 'olcek'], ['Okuduğunu anlama', 'olcek']] },
+  { k: 'konusma', ad: 'Konuşma Ölçeği', ik: '🎤', cols: [['Konuya uygunluk', 'olcek'], ['Düşünceleri sıralama', 'olcek'], ['Kelime seçimi', 'olcek'], ['Akıcılık ve telaffuz', 'olcek'], ['Beden dili, göz teması', 'olcek'], ['Süreyi kullanma', 'olcek']] },
+  { k: 'dinleme', ad: 'Dinleme / İzleme Ölçeği', ik: '👂', cols: [['Dikkatini sürdürme', 'olcek'], ['Ana fikri belirleme', 'olcek'], ['Not alma', 'olcek'], ['Soru sorma, yorum', 'olcek']] },
+  { k: 'yazma', ad: 'Yazma Ölçeği', ik: '✍️', cols: [['Başlık ve giriş', 'olcek'], ['Paragraf düzeni', 'olcek'], ['Yazım ve noktalama', 'olcek'], ['Kelime zenginliği', 'olcek'], ['Okunaklılık, sayfa düzeni', 'olcek']] },
+  { k: 'gozlem', ad: 'Sınıf İçi Gözlem Formu', ik: '👀', cols: [['Kurallara uyma', 'olcek'], ['Arkadaşlarıyla iletişim', 'olcek'], ['Sorumluluk', 'olcek'], ['Öz denetim', 'olcek'], ['Derse ilgi', 'olcek']] },
+  { k: 'kitap', ad: 'Kitap Okuma Takip', ik: '📕', cols: [['Kitap adı', 'metin'], ['Yazar', 'metin'], ['Sayfa', 'sayi'], ['Özet / sunum', 'olcek']] },
+  { k: 'bos', ad: 'Boş Çizelge', ik: '▫️', gunluk: 1, cols: [['Kontrol', 'check']] }
+];
+const TIP15 = { check: ['', 'v', 'y'], uclu: ['', 'v', 'h', 'y'], olcek: ['', '1', '2', '3', '4'] };
+const GOR15 = { v: '✓', y: '✗', h: '½' };
+const bugun15 = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const gunTR15 = g => g && g !== '_' ? g.split('-').reverse().slice(0, 2).join('.') : '';
+const kid15 = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* ---------- Başka sınıf düzeyine kayıt (5H listesi 5. sınıf kayıtlarına gider) ---------- */
+const apiG15 = (g, fn, ...a) => (GERCEK && typeof google !== 'undefined' && google.script && google.script.run)
+  ? new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e)))).cagir(fn, a, g))
+  : api(fn, ...a);
+const duzey15 = sube => (String(sube).match(/^[5-8]/) || [SINIF])[0];
+
+/* ---------- Liste ile uygulama öğrencilerini birleştir ---------- */
+const listeler15 = () => mfRows().filter(r => r[1] === 'liste' && r[5] && Array.isArray(r[5].ogr));
+const liste15 = sube => { const r = listeler15().find(x => x[2] === sube); return r ? r[5].ogr : null; };
+function birlestir15() {
+  if (!S.ogrt || !S.maarif) return;
+  const o = S.ogrt.ogrenciler = S.ogrt.ogrenciler.filter(x => x[6] !== 'liste');
+  listeler15().forEach(r => r[5].ogr.forEach(([no, ad, soyad]) => {
+    const kim = r[2] + '-' + no; if (!o.some(x => x[0] === kim)) o.push([kim, r[2], String(no), ad, soyad, 0, 'liste']);
+  }));
+}
+const _ogretmen15 = ogretmen;
+ogretmen = function () { birlestir15(); return _ogretmen15(); };
+const kayitli15 = o => o[6] !== 'liste';
+
+/* ---------- Sekme ---------- */
+SEKME11.splice(Math.max(SEKME11.findIndex(s => s[0] === 'ogrencilerim') + 1, 0), 0, ['cz', '📋 Çizelgeler']);
+YENI11.push('cz');
+const czler15 = () => mfRows().filter(r => r[1] === 'cz' && r[5] && r[5].sube === S.sinifF).sort((a, b) => (b[5].olusturma || 0) - (a[5].olusturma || 0));
+const czGun15 = (id, gun) => { const r = mfRows().find(x => x[1] === 'czg' && x[2] === id + '|' + gun); return r ? r[5] : null; };
+const czGunler15 = id => mfRows().filter(x => x[1] === 'czg' && x[2].startsWith(id + '|')).map(x => [x[2].slice(id.length + 1), x[5]]).sort((a, b) => a[0].localeCompare(b[0]));
+const sinifOgr15 = () => _ogrs11x().filter(o => !cikar11().has(o[0])).slice().sort((a, b) => +a[2] - +b[2]);
+
+EKRAN11.cz = function () {
+  const ust = listeKart15();
+  if (!S.sinifF) return ust + subeSec11();
+  if (V15.cz) { const r = mfRows().find(x => x[1] === 'cz' && x[2] === V15.cz); if (r) return ust.replace(/<details[\s\S]*<\/details>/, '') + (V15.ozet ? czOzet15(r) : czEkran15(r)); V15.cz = null; }
+  const l = czler15();
+  return ust + `<div class="card"><h3 style="margin-top:0">${S.sinifF} çizelgeleri</h3>
+    ${l.length ? `<div class="czl15">${l.map(r => { const v = r[5], T = CZ15.find(t => t.k === v.sablon) || {}, g = czGunler15(r[2]); return `<button data-c15="ac:${r[2]}"><span>${T.ik || '📋'}</span><b>${esc(v.ad)}</b><small>${v.gunluk ? (g.length ? g.length + ' gün · son ' + gunTR15(g[g.length - 1][0]) : 'Henüz işaret yok') : 'Ölçek · ' + Object.keys((czGun15(r[2], '_') || {})).length + ' öğrenci'}</small></button>`; }).join('')}</div>` : '<p class="note">Bu şubede henüz çizelge yok. Aşağıdan bir tane oluşturun.</p>'}
+    <h4>Yeni çizelge</h4><div class="czt15">${CZ15.map(t => `<button data-c15="yeni:${t.k}">${t.ik} ${t.ad}</button>`).join('')}</div>${V15.msj ? `<p class="note">${esc(V15.msj)}</p>` : ''}</div>`;
+};
+
+/* ---------- Sınıf listeleri kartı ---------- */
+function listeKart15() {
+  const l = listeler15(), I = V15.imp;
+  const satir = l.map(r => { const ad = r[2], ogr = (S.ogrt.ogrenciler || []).filter(o => o[1] === ad), kay = ogr.filter(kayitli15).length, lis = r[5].ogr.length;
+    return `<li><b>${esc(ad)}</b> · listede ${lis} öğrenci · uygulamaya giren ${kay}${ad === S.sinifF ? '' : ` <button class="link" data-c15="sube:${esc(ad)}">aç</button>`}</li>`; }).join('');
+  return `<details class="card lk15" ${!l.length || I ? 'open' : ''}><summary><b>👥 Sınıf listeleri</b> <small class="note">${l.length ? l.length + ' şube kayıtlı' : 'henüz liste yok'}</small></summary>
+    ${l.length ? `<ul>${satir}</ul><p class="note">Listeler yalnızca bu düzeyin (${SINIF}. sınıf) kayıtlarıdır. Öğrenci numarası uygulamadaki numarayla eşleştirilir; uygulamaya hiç girmeyenler de raporlarda ve ölçeklerde görünür.</p>` : ''}
+    ${I ? impOnizle15(I) : `<div class="bar-row"><label class="btn blue" for="imp15">📥 Öğretmen Dosyam yedeğinden al</label><input type="file" id="imp15" accept=".json,application/json" hidden>
+      <button class="btn alt" data-c15="yapistir">📋 Listeyi yapıştır</button></div>
+      <p class="note">Yedek dosyası bu cihazda okunur; dosyadan yalnızca sınıf listeleri ve çizelgeler alınır, öteki evrak ve dosyalar gönderilmez.</p>`}</details>`;
+}
+function impOnizle15(I) {
+  if (I.yapistir) return `<div class="imp15"><label>Şube</label><input id="c15sube" placeholder="Örn. 6A" value="${esc(S.sinifF || '')}">
+     <label>Liste (her satıra: numara ad soyad — Excel’den kopyalayabilirsiniz)</label><textarea id="c15metin" rows="8" placeholder="101 Ali Kaya&#10;102 Ayşe Demir"></textarea>
+     <div class="bar-row"><button class="btn blue" data-c15="yapkaydet">Kaydet</button><button class="btn alt" data-c15="impiptal">Vazgeç</button></div>${V15.msj ? `<p class="err">${esc(V15.msj)}</p>` : ''}</div>`;
+  return `<div class="imp15"><p><b>Yedekte bulunanlar:</b></p><ul>${I.siniflar.map(s => `<li><label><input type="checkbox" data-c15s="${esc(s.ad)}" checked> <b>${esc(s.ad)}</b> · ${s.ogr.length} öğrenci${s.cz.length ? ` · ${s.cz.length} çizelge (${s.cz.map(c => esc(c.ad.split(' · ')[0])).join(', ')})` : ''}</label></li>`).join('')}</ul>
+    <p class="note">Her şube kendi sınıf düzeyine kaydedilir (5H → 5. sınıf, 7D → 7. sınıf). Aynı şubenin eski listesi varsa yenisiyle değiştirilir; öğrencilerin çalışmalarına dokunulmaz.</p>
+    <div class="bar-row"><button class="btn blue" data-c15="impkaydet">✅ Seçilenleri kaydet</button><button class="btn alt" data-c15="impiptal">Vazgeç</button></div>${V15.msj ? `<p class="note">${esc(V15.msj)}</p>` : ''}</div>`;
+}
+const buyukHarf15 = w => w ? w.charAt(0).toLocaleUpperCase('tr') + w.slice(1).toLocaleLowerCase('tr') : w;
+const adBol15 = t => { const p = String(t).trim().split(/\s+/).map(w => w === w.toLocaleUpperCase('tr') ? buyukHarf15(w) : w); return p.length > 1 ? [p.slice(0, -1).join(' '), p[p.length - 1]] : [p[0] || '', '']; };
+const subeTemiz15 = s => String(s || '').toLocaleUpperCase('tr').replace(/[^0-9A-ZÇĞİÖŞÜ]/g, '').slice(0, 4);
+async function yedekOku15(f) {
+  V15.msj = 'Dosya okunuyor…'; mfTazele11();
+  try {
+    const j = JSON.parse(await f.text()), k = j.kayitlar || j; const siniflar = [];
+    Object.keys(k).filter(x => x.startsWith('sinif_') && k[x] && Array.isArray(k[x].ogr)).forEach(x => {
+      const s = k[x], ad = subeTemiz15(s.ad); if (!/^[5-8][A-ZÇĞİÖŞÜ]{1,2}$/.test(ad)) return;
+      const ogr = s.ogr.filter(o => o && o.no && o.ad).map(o => [String(o.no).trim(), ...adBol15(o.ad)]);
+      const cz = Object.keys(k).filter(c => c.startsWith('cizelge_') && k[c].sinifId === x).map(c => { const z = k[c], no = {}; s.ogr.forEach(o => { no[o.id] = String(o.no).trim(); });
+        const v = {}; Object.entries(z.v || {}).forEach(([oid, d]) => { const n = no[oid]; if (!n) return; const e = {}; Object.entries(d || {}).forEach(([cid, val]) => { if (val !== '' && val != null) e[cid] = String(val).slice(0, 80); }); if (Object.keys(e).length) v[n] = e; });
+        return { ad: String(z.ad || 'Çizelge'), sablon: z.sablon || 'bos', cols: (z.cols || []).map(c => ({ id: String(c.id), ad: String(c.ad).slice(0, 40), tip: c.tip })), v, olusturma: z.olusturma || Date.now() }; });
+      siniflar.push({ ad, ogr, cz });
+    });
+    if (!siniflar.length) throw new Error('Dosyada sınıf listesi bulunamadı.');
+    V15.imp = { siniflar }; V15.msj = '';
+  } catch (e) { V15.msj = 'Dosya okunamadı: ' + (e.message || e); V15.imp = null; }
+  mfTazele11();
+}
+async function impKaydet15() {
+  const sec = new Set([...document.querySelectorAll('[data-c15s]')].filter(i => i.checked).map(i => i.dataset.c15s));
+  const l = V15.imp.siniflar.filter(s => sec.has(s.ad)); let n = 0;
+  try {
+    for (const s of l) {
+      const g = duzey15(s.ad), v = { ogr: s.ogr, kaynak: 'Öğretmen Dosyam', tarih: Date.now() };
+      V15.msj = s.ad + ' kaydediliyor…'; mfTazele11();
+      await apiG15(g, 'maarifKaydet', S.ogrtSifre, 'liste', s.ad, v);
+      if (g === SINIF) yerelYaz15('liste', s.ad, v);
+      for (const c of s.cz) {
+        const id = 'cz' + kid15(), d = { ad: c.ad, sube: s.ad, sablon: c.sablon, cols: c.cols, gunluk: 0, olusturma: c.olusturma, kaynak: 'Öğretmen Dosyam' };
+        await apiG15(g, 'maarifKaydet', S.ogrtSifre, 'cz', id, d); if (g === SINIF) yerelYaz15('cz', id, d);
+        if (Object.keys(c.v).length) { await apiG15(g, 'maarifKaydet', S.ogrtSifre, 'czg', id + '|_', c.v); if (g === SINIF) yerelYaz15('czg', id + '|_', c.v); }
+      }
+      n++;
+    }
+    V15.imp = null; V15.msj = `✅ ${n} şubenin listesi kaydedildi.${l.some(s => duzey15(s.ad) !== SINIF) ? ' Öteki düzeylerin listelerini o düzeyin ekranında (5. sınıf / 7. sınıf) görürsünüz.' : ''}`;
+  } catch (e) { V15.msj = 'Kaydedilemedi: ' + (e.message || e); }
+  mfTazele11();
+}
+function yerelYaz15(tur, an, veri) { const r = mfRows().find(x => x[1] === tur && x[2] === an && !x[3]); if (r) { r[0] = Date.now(); r[5] = veri; } else (S.maarif = mfRows()).push([Date.now(), tur, an, '', '', veri]); }
+async function yapKaydet15() {
+  const sube = subeTemiz15(document.getElementById('c15sube').value), t = document.getElementById('c15metin').value;
+  if (!/^[5-8][A-ZÇĞİÖŞÜ]{1,2}$/.test(sube)) { V15.msj = 'Şubeyi “6A” biçiminde yazın.'; return mfTazele11(); }
+  const ogr = t.split(/\n/).map(s => s.replace(/\t/g, ' ').trim()).map(s => s.match(/^(\d{1,5})[\s.)-]+(.+)$/)).filter(Boolean).map(m => [m[1], ...adBol15(m[2])]);
+  if (!ogr.length) { V15.msj = 'Satırlar “numara ad soyad” biçiminde olmalı.'; return mfTazele11(); }
+  V15.imp = { siniflar: [{ ad: sube, ogr, cz: [] }] };
+  document.body.insertAdjacentHTML('beforeend', `<input type="checkbox" data-c15s="${sube}" checked hidden id="c15gecici">`);
+  await impKaydet15(); const g = document.getElementById('c15gecici'); if (g) g.remove();
+}
+
+/* ---------- Çizelge ekranı (bir gün) ---------- */
+function hucre15(c, val) {
+  if (c.tip === 'sayac') return `<span class="say15"><button class="eksi" data-c15="eksi:${c.id}">−</button><b class="${+val ? (/olumlu/i.test(c.ad) ? 'iyi' : 'var') : ''}">${+val || ''}</b><button class="arti" data-c15="arti:${c.id}">+</button></span>`;
+  if (c.tip === 'metin' || c.tip === 'sayi') return `<input class="gir15" data-c15i="${c.id}" ${c.tip === 'sayi' ? 'inputmode="numeric"' : ''} value="${esc(val || '')}">`;
+  return `<button class="hc15 t-${esc(val || 'bos')}" data-c15="tik:${c.id}">${GOR15[val] || esc(val || '·')}</button>`;
+}
+function czEkran15(r) {
+  const v = r[5], id = r[2], T = CZ15.find(t => t.k === v.sablon) || {}, gun = v.gunluk ? (V15.gun || bugun15()) : '_', d = czGun15(id, gun) || {}, ogr = sinifOgr15(), gl = czGunler15(id);
+  return `<div class="card cz15"><div class="olc11b"><button class="link" data-c15="geri">← Çizelgeler</button><span><button class="link" data-c15="ozet">📊 Özet</button> · <button class="link" data-c15="kopyala">⧉ Excel’e kopyala</button> · <button class="link" data-c15="sil">Sil</button></span></div>
+    <h3>${T.ik || '📋'} ${esc(v.ad)}</h3>${T.not ? `<p class="note">${esc(T.not)}</p>` : ''}
+    ${v.gunluk ? `<div class="gun15"><button class="btn alt sm" data-c15="gun:-1">◀</button><input type="date" id="c15gun" value="${gun}"><button class="btn alt sm" data-c15="gun:1">▶</button>${gun !== bugun15() ? `<button class="link" data-c15="gun:0">Bugün</button>` : ''}
+      ${gl.length ? `<small class="note">İşaretli günler: ${gl.slice(-8).map(([g]) => `<button class="link" data-c15="git:${g}">${gunTR15(g)}</button>`).join(' ')}</small>` : ''}</div>` : ''}
+    <div class="tw15"><table class="ytab t15"><thead><tr><th>No</th><th>Öğrenci</th>${v.cols.map(c => `<th>${esc(c.ad)}${c.tip === 'check' || c.tip === 'uclu' ? `<br><button class="link" data-c15="hepsi:${c.id}">boşlara ✓</button>` : ''}</th>`).join('')}</tr></thead><tbody>
+    ${ogr.map(o => `<tr data-no="${esc(o[2])}"><td>${esc(o[2])}</td><td class="ad15">${esc(ad11(o))}${kayitli15(o) ? '' : ' <small title="Uygulamaya hiç girmedi">○</small>'}</td>${v.cols.map(c => `<td>${hucre15(c, (d[o[2]] || {})[c.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="note">${V15.msj ? esc(V15.msj) : 'Değişiklikler kendiliğinden kaydedilir.'} ${ogr.length ? '' : 'Bu şubede öğrenci yok: önce sınıf listesini ekleyin.'}</p></div>`;
+}
+function degistir15(no, cid, fn) {
+  const r = mfRows().find(x => x[1] === 'cz' && x[2] === V15.cz); if (!r) return;
+  const gun = r[5].gunluk ? (V15.gun || bugun15()) : '_', an = V15.cz + '|' + gun;
+  const d = JSON.parse(JSON.stringify(czGun15(V15.cz, gun) || {})), e = d[no] || (d[no] = {});
+  const y = fn(e[cid]); if (y === '' || y == null || y === 0) delete e[cid]; else e[cid] = y; if (!Object.keys(e).length) delete d[no];
+  yerelYaz15('czg', an, d); V15.bek[an] = d; V15.msj = 'Kaydediliyor…';
+  clearTimeout(V15.zam); V15.zam = setTimeout(kaydetBekleyen15, 1200); mfTazele11();
+}
+async function kaydetBekleyen15() {
+  const l = Object.entries(V15.bek); V15.bek = {};
+  try { for (const [an, d] of l) { if (Object.keys(d).length) await api('maarifKaydet', S.ogrtSifre, 'czg', an, d); else await api('maarifSil', S.ogrtSifre, 'czg', an, ''); } V15.msj = '✅ Kaydedildi.'; }
+  catch (e) { l.forEach(([an, d]) => { V15.bek[an] = d; }); V15.msj = '⚠️ Kaydedilemedi, tekrar denenecek: ' + (e.message || e); clearTimeout(V15.zam); V15.zam = setTimeout(kaydetBekleyen15, 8000); }
+  if (S.sekme === 'cz') mfTazele11();
+}
+window.addEventListener('beforeunload', ev => { if (Object.keys(V15.bek).length) { ev.preventDefault(); ev.returnValue = ''; } });
+
+/* ---------- Özet ---------- */
+function topla15(id, gunler) {
+  const t = {}; gunler.forEach(([g, d]) => Object.entries(d || {}).forEach(([no, e]) => Object.entries(e).forEach(([cid, val]) => {
+    const x = ((t[no] = t[no] || {})[cid] = t[no][cid] || { n: 0, v: 0, y: 0, h: 0, top: 0, say: 0, son: '' });
+    x.n++; if (val === 'v' || val === 'y' || val === 'h') x[val]++; else if (!isNaN(+val)) { x.top += +val; x.say++; } x.son = val; })));
+  return t;
+}
+function czOzet15(r) {
+  const v = r[5], ogr = sinifOgr15(), hafta = V15.donem ? '0000' : (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); })();
+  const gl = czGunler15(r[2]).filter(([g]) => g === '_' || g >= hafta), t = topla15(r[2], gl);
+  const goster = (c, x) => !x ? '' : c.tip === 'sayac' ? (x.top || '') : c.tip === 'olcek' || c.tip === 'sayi' ? (x.say ? (c.tip === 'olcek' ? (x.top / x.say).toFixed(1) : x.top) : '') : c.tip === 'metin' ? esc(x.son) : `${x.v}✓${x.h ? ' ' + x.h + '½' : ''}${x.y ? ' ' + x.y + '✗' : ''}`;
+  let uyari = '';
+  if (v.sablon === 'davranis') {
+    const olumsuz = v.cols.filter(c => !/olumlu/i.test(c.ad)), sira = ogr.map(o => [o, olumsuz.reduce((a, c) => a + (((t[o[2]] || {})[c.id] || {}).top || 0), 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    uyari = `<div class="card"><h4 style="margin-top:0">🔎 ${V15.donem ? 'Dönem boyunca' : 'Bu hafta'} en sık işaret alanlar</h4>${sira.length ? `<ol>${sira.map(([o, n]) => `<li>${esc(ad11(o))} · <b>${n}</b> işaret</li>`).join('')}</ol><p class="note">Sık tekrarlayan durumlar için öğrenciyle bireysel görüşme, gerekirse rehberlik servisi ve veli görüşmesi planlanabilir.</p>` : '<p class="note">İşaret yok. 👏</p>'}</div>`;
+  }
+  return `<div class="card cz15"><div class="olc11b"><button class="link" data-c15="geriCz">← ${esc(v.ad)}</button>${v.gunluk ? `<span><button class="link ${V15.donem ? '' : 'on'}" data-c15="donem:0">Bu hafta</button> · <button class="link ${V15.donem ? 'on' : ''}" data-c15="donem:1">Tümü</button></span>` : ''}</div>
+    <h3>📊 ${esc(v.ad)} · özet</h3><p class="note">${v.gunluk ? gl.length + ' gün' : 'Ölçek puanları (1–4)'}</p>
+    <div class="tw15"><table class="ytab t15"><thead><tr><th>No</th><th>Öğrenci</th>${v.cols.map(c => `<th>${esc(c.ad)}</th>`).join('')}</tr></thead><tbody>
+    ${ogr.map(o => `<tr><td>${esc(o[2])}</td><td class="ad15">${esc(ad11(o))}</td>${v.cols.map(c => `<td>${goster(c, (t[o[2]] || {})[c.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>${uyari}`;
+}
+function kopyala15() {
+  const r = mfRows().find(x => x[1] === 'cz' && x[2] === V15.cz); if (!r) return;
+  const v = r[5], ogr = sinifOgr15(), gl = czGunler15(r[2]);
+  const bas = ['No', 'Ad Soyad'], sat = ogr.map(o => [o[2], ad11(o)]);
+  gl.forEach(([g, d]) => v.cols.forEach(c => { bas.push((g === '_' ? '' : gunTR15(g) + ' ') + c.ad); sat.forEach((s, i) => { const x = ((d || {})[ogr[i][2]] || {})[c.id]; s.push(x == null ? '' : GOR15[x] || x); }); }));
+  const tsv = [bas, ...sat].map(s => s.join('\t')).join('\n');
+  (navigator.clipboard ? navigator.clipboard.writeText(tsv) : Promise.reject()).then(() => { V15.msj = '✅ Tablo kopyalandı; Excel’e yapıştırabilirsiniz.'; mfTazele11(); }, () => { V15.msj = 'Kopyalanamadı.'; mfTazele11(); });
+}
+
+/* ---------- Olaylar ---------- */
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-c15]'); if (!b) return; ev.preventDefault();
+  const [a, x] = b.dataset.c15.split(/:(.*)/s); const tr = b.closest('tr'), no = tr && tr.dataset.no;
+  if (a === 'ac') { V15.cz = x; V15.gun = null; V15.ozet = false; V15.msj = ''; }
+  else if (a === 'geri') { V15.cz = null; V15.msj = ''; }
+  else if (a === 'ozet') V15.ozet = true;
+  else if (a === 'geriCz') V15.ozet = false;
+  else if (a === 'donem') V15.donem = x === '1';
+  else if (a === 'sube') { S.sinifF = x; V15.cz = null; }
+  else if (a === 'yapistir') { V15.imp = { yapistir: 1 }; V15.msj = ''; }
+  else if (a === 'impiptal') { V15.imp = null; V15.msj = ''; }
+  else if (a === 'impkaydet') return impKaydet15();
+  else if (a === 'yapkaydet') return yapKaydet15();
+  else if (a === 'kopyala') return kopyala15();
+  else if (a === 'gun') { if (x === '0') V15.gun = bugun15(); else { const d = new Date((V15.gun || bugun15()) + 'T12:00:00'); d.setDate(d.getDate() + +x); V15.gun = d.toISOString().slice(0, 10); } }
+  else if (a === 'git') V15.gun = x;
+  else if (a === 'yeni') {
+    const T = CZ15.find(t => t.k === x), id = 'cz' + kid15(), d = { ad: T.ad + ' · ' + S.sinifF, sube: S.sinifF, sablon: T.k, gunluk: T.gunluk ? 1 : 0, cols: T.cols.map(([ad, tip], i) => ({ id: 'c' + i, ad, tip })), olusturma: Date.now() };
+    yerelYaz15('cz', id, d); V15.cz = id; V15.gun = null; V15.ozet = false; V15.msj = 'Kaydediliyor…'; mfTazele11();
+    try { await api('maarifKaydet', S.ogrtSifre, 'cz', id, d); V15.msj = ''; } catch (e) { V15.msj = 'Çizelge kaydedilemedi: ' + (e.message || e); }
+  }
+  else if (a === 'sil') {
+    if (!confirm('Bu çizelge ve bütün işaretleri silinsin mi?')) return;
+    const id = V15.cz, gl = czGunler15(id);
+    try { for (const [g] of gl) await api('maarifSil', S.ogrtSifre, 'czg', id + '|' + g, ''); await api('maarifSil', S.ogrtSifre, 'cz', id, '');
+      S.maarif = mfRows().filter(r => !(r[2] === id && r[1] === 'cz') && !(r[1] === 'czg' && r[2].startsWith(id + '|'))); V15.cz = null; V15.msj = 'Çizelge silindi.'; }
+    catch (e) { V15.msj = 'Silinemedi: ' + (e.message || e); }
+  }
+  else if (a === 'tik' && no) { const r = mfRows().find(y => y[1] === 'cz' && y[2] === V15.cz), c = r[5].cols.find(y => y.id === x), s = TIP15[c.tip] || TIP15.check; return degistir15(no, x, v => s[(s.indexOf(v || '') + 1) % s.length]); }
+  else if (a === 'hepsi') {
+    const r = mfRows().find(y => y[1] === 'cz' && y[2] === V15.cz), gun = r[5].gunluk ? (V15.gun || bugun15()) : '_', an = V15.cz + '|' + gun, d = JSON.parse(JSON.stringify(czGun15(V15.cz, gun) || {}));
+    sinifOgr15().forEach(o => { const e = d[o[2]] || (d[o[2]] = {}); if (!e[x]) e[x] = 'v'; });
+    yerelYaz15('czg', an, d); V15.bek[an] = d; V15.msj = 'Kaydediliyor…'; clearTimeout(V15.zam); V15.zam = setTimeout(kaydetBekleyen15, 1200);
+  }
+  else if (a === 'arti' && no) return degistir15(no, x, v => (+v || 0) + 1);
+  else if (a === 'eksi' && no) return degistir15(no, x, v => Math.max(0, (+v || 0) - 1));
+  mfTazele11();
+});
+document.addEventListener('change', ev => {
+  if (ev.target.id === 'imp15' && ev.target.files[0]) return yedekOku15(ev.target.files[0]);
+  if (ev.target.id === 'c15gun' && ev.target.value) { V15.gun = ev.target.value; return mfTazele11(); }
+  const i = ev.target.closest('[data-c15i]'); if (i) { const no = i.closest('tr').dataset.no, val = i.value.trim().slice(0, 80); degistir15(no, i.dataset.c15i, () => val); }
 });
 
 
