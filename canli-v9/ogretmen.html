@@ -10384,6 +10384,24 @@ document.addEventListener('change', ev => {
   const i = ev.target.closest('[data-c15i]'); if (i) { const no = i.closest('tr').dataset.no, val = i.value.trim().slice(0, 80); degistir15(no, i.dataset.c15i, () => val); }
 });
 
+/* ---------- Öğrencilerim: sınıf listesindeki her öğrencinin uygulamada evde yaptığı alıştırmalar ---------- */
+function calisma15(kim) {
+  const d = (S.ogrt.denemeler || []).filter(x => x[1] === kim), son = {};
+  d.forEach(x => { if (!son[x[2]] || +x[0] > +son[x[2]][0]) son[x[2]] = x; });
+  const l = Object.values(son), ort = l.length ? Math.round(l.reduce((a, x) => a + (+x[3] || 0), 0) / l.length) : null;
+  return { n: l.length, ort, son: d.reduce((a, x) => Math.max(a, +x[0] || 0), 0), hafta: d.filter(x => +x[0] > Date.now() - 7 * 864e5).length };
+}
+EKRAN11.ogrencilerim = function () {
+  if (!S.sinifF) return subeSec11();
+  const tum = _ogrs11x().slice().sort((a, b) => +a[2] - +b[2]), c = cikar11(), girmeyen = tum.filter(o => !kayitli15(o) && !c.has(o[0])).length;
+  return `<div class="card">${konus('dusun', 'Sınıf listesindeki her öğrencinin uygulamada evde yaptığı alıştırmalar kendiliğinden buraya gelir. ○ işaretli öğrenciler uygulamaya hiç girmedi. Deneme için girilen ya da sınıftan ayrılan öğrencileri <b>sınıftan çıkarabilirsiniz</b>; öğrenci silinmez, yalnızca bu şubenin raporlarında görünmez.')}</div>
+    <div class="card tw15"><table class="ytab t15"><thead><tr><th>No</th><th>Öğrenci</th><th>Tamamlanan durak</th><th>Ortalama</th><th>Bu hafta</th><th>Son çalışma</th><th>Durum</th><th></th></tr></thead><tbody>
+    ${tum.map(o => { const cik = c.has(o[0]), k = calisma15(o[0]); return `<tr class="${cik ? 'cik13' : ''}"><td>${esc(o[2])}</td><td class="ad15">${esc(ad11(o))}${kayitli15(o) ? '' : ' <small title="Uygulamaya hiç girmedi">○</small>'}</td>
+      <td>${k.n || '–'}</td><td>${k.ort != null ? '%' + k.ort : '–'}</td><td>${k.hafta || '–'}</td><td>${k.son ? tarihTR(k.son) : kayitli15(o) ? 'Çalışma yok' : 'Hiç girmedi'}</td><td>${cik ? 'Sınıftan çıkarıldı' : 'Sınıfta'}</td>
+      <td><button class="btn ${cik ? 'blue' : 'alt'} sm" data-t13="cikar:${esc(o[0])}">${cik ? '↩ Geri al' : 'Sınıftan çıkar'}</button></td></tr>`; }).join('')}</tbody></table>
+    ${V13T.msj ? `<p class="err">${esc(V13T.msj)}</p>` : ''}<p class="note">Bu şubede ${tum.length - [...c].filter(k => tum.some(o => o[0] === k)).length} öğrenci değerlendiriliyor${girmeyen ? ` · ${girmeyen} öğrenci uygulamaya hiç girmedi` : ''}. Bir öğrencinin bütün çalışmaları için “📊 Alıştırma raporları” sekmesine bakın.</p></div>`;
+};
+
 
 /* ---------- Olaylar ---------- */
 document.addEventListener('submit', ev => {
