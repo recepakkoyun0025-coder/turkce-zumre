@@ -22,7 +22,7 @@ button.ana:disabled{opacity:.6}
 </style></head><body>
 <header><h1>Öğrenci Bilgi Formu</h1><p id="ust">Sınıf rehber öğretmeni için · yükleniyor…</p></header>
 <main>
-<div id="sonuc"></div>
+<div class="msj ok" style="font-weight:400">Önizleme: Bu sayfa gerçek sisteme bağlı değildir. Örnek 6A listesinden bir öğrenciyle deneyin (örn. <b>3 – Elif Yılmaz</b>, 4 – Mert Kaya, 5 – Zeynep Demir, 6 – Yusuf Çelik, 7 – Ayşe Şahin, 8 – Ömer Arslan). Gönderdikten sonra aynı tarayıcıda öğretmen önizlemesini yenileyin; form Rehberlik (6A) sekmesinde görünür.</div><div id="sonuc"></div>
 <form id="f" autocomplete="off">
 <section><h2>1. Öğrenci</h2><p class="n">Formun doğru öğrenciye kaydedilmesi için okul numarasını ve adı soyadını e-Okul'daki gibi yazın.</p>
  <div class="iki"><div><label class="s">Öğrencinin okul numarası *</label><input type="number" name="no" required inputmode="numeric"></div>
@@ -80,7 +80,11 @@ button.ana:disabled{opacity:.6}
 </section>
 </form>
 </main>
-<script>window.google={script:{run:(function(){const mk=(ok,no)=>new Proxy({},{get:(t,k)=>k==='withSuccessHandler'?f=>mk(f,no):k==='withFailureHandler'?f=>mk(ok,f):(fn,a)=>setTimeout(()=>{try{const r=({veliBilgi:()=>({sube:'6A',okul:'Örnek Ortaokulu',ogretmen:'Örnek Öğretmen'}),veliKaydet:(t,v)=>{if(!v.no||!v.ograd)throw new Error('Öğrenci numarasını ve adını soyadını yazın.');return{ok:true,ad:String(v.ograd).toLocaleUpperCase('tr')}},veliBelge:()=>({ok:true})})[fn](...a);ok&&ok(r)}catch(e){no&&no(e)}},400)});return mk()})()}};</script><script>
+<script>const DEMO17=[[3,'ELİF YILMAZ'],[4,'MERT KAYA'],[5,'ZEYNEP DEMİR'],[6,'YUSUF ÇELİK'],[7,'AYŞE ŞAHİN'],[8,'ÖMER ARSLAN']];
+const nrm=s=>String(s||'').toLocaleUpperCase('tr-TR').replace(/[^A-ZÇĞİÖŞÜ ]/g,' ').replace(/\s+/g,' ').trim();
+window.google={script:{run:(function(){const mk=(ok,no)=>new Proxy({},{get:(t,k)=>k==='withSuccessHandler'?f=>mk(f,no):k==='withFailureHandler'?f=>mk(ok,f):(fn,a)=>setTimeout(()=>{try{const r=({veliBilgi:()=>({sube:'6A',okul:'Örnek Ortaokulu',ogretmen:'Örnek Öğretmen'}),
+veliKaydet:(t,v)=>{const o=DEMO17.find(x=>String(x[0])===String(v.no).trim());if(!o||o[1]!==nrm(v.ograd))throw new Error('Bu numara ve ad soyad 6A sınıf listesinde bulunamadı. Lütfen e-Okul\'daki gibi yazın ya da öğretmeninize danışın.');
+let l=[];try{l=JSON.parse(localStorage.getItem('veli17_demo')||'[]')}catch(e){}v.gonderim=Date.now();l.push(v);localStorage.setItem('veli17_demo',JSON.stringify(l));return{ok:true,ad:o[1]}},veliBelge:()=>({ok:true})})[fn](...a);ok&&ok(r)}catch(e){no&&no(e)}},400)});return mk()})()}};</script><script>
 const G = '6', T = 'ornek';
 const cagir = (fn, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e)))).veliCagir(fn, a, G));
 document.querySelectorAll('[data-r],[data-c]').forEach(d => { const r = d.dataset.r, c = d.dataset.c; d.innerHTML = d.textContent.trim().split('|').map(v => `<label><input type="${r ? 'radio' : 'checkbox'}" name="${r || c}" value="${v}" ${r && d.dataset.z ? 'required' : ''}> ${v}</label>`).join(''); });

@@ -741,6 +741,9 @@ tr.cik13 td{opacity:.55}
 .m17 small{display:block;color:#7a5a20;font-size:12px}.uyari17{background:#fff6e0;border-radius:8px;padding:8px 10px;font-size:14px}
 .on17{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #e6e9f4}.on17 small{display:block;color:#5b6180}
 .t17{display:grid;gap:3px;padding:7px 0;border-top:1px solid #e6e9f4}.t17 small{color:#4d5470}.t17 input[type=text]{padding:6px 9px;border:1.5px solid #d0d5ea;border-radius:8px;font:inherit;font-size:14px}
+.rm17 small{display:block;font-size:11.5px;color:#5b6180;line-height:1.3;margin-top:2px}.hr17 td{font-size:13.5px}.hr17 tr.var17{background:#fff6ea}.hr17 tr:not(.var17) td{color:#8a90a8}
+.ozet17{margin:0;padding-left:18px}.ozet17 li{margin:4px 0}.ozet17 small{display:block;color:#4d5470}
+.belge16 td{white-space:pre-line}
 
 
 </style>
@@ -10869,7 +10872,7 @@ function panoEkran17() {
   const sube = rehberSube17(), l = ogrler17().map(o => [o, durum17(o[0])]), say = k => l.filter(x => x[1].grup === k).length, gelen = l.filter(x => x[1].f).length;
   const msjVeli = V17.link ? `Sayın velimiz, ${sube} sınıfının rehber öğretmeni olarak çocuğunuzu daha iyi tanıyabilmek için öğrenci bilgi formunu doldurmanızı rica ederim. Form telefonda yaklaşık 5 dakika sürer: ${V17.link}` : '';
   return `<div class="card">${konus('dusun', `Bu bölüm yalnızca <b>${esc(sube)}</b> içindir ve yalnızca sizde görünür. Veliler bağlantıdan bilgi formunu doldurur; risk maddeleri ve gruplar kendiliğinden çıkar, siz onaylarsınız.`)}
-    <div class="bar-row"><button class="btn blue sm" data-r17="link">🔗 Veli bağlantısı${V17.link ? 'nı yenile' : ''}</button><button class="btn alt sm" data-r17="harita">🗺️ Sınıf risk haritası</button>${subeSecim17()}</div>
+    <div class="bar-row"><button class="btn blue sm" data-r17="link">🔗 Veli bağlantısı${V17.link ? 'nı yenile' : ''}</button>${subeSecim17()}</div>
     ${V17.link ? `<div class="link17"><input readonly value="${esc(V17.link)}" onclick="this.select()"><button class="btn alt sm" data-r17="kopya:${esc(V17.link)}">Bağlantıyı kopyala</button><button class="btn alt sm" data-r17="kopya:${esc(msjVeli)}">Veli mesajını kopyala</button><button class="link" data-r17="yenilink">Yeni bağlantı üret</button> · <button class="link" data-r17="kapat">Bağlantıyı kapat</button></div>
       <p class="note">Bağlantıyı yalnızca ${esc(sube)} velilerine (sınıf WhatsApp grubu ya da tek tek) gönderin. Form, öğrenci numarası ile adı soyadı sınıf listesiyle eşleşmezse kaydedilmez. Yeni bağlantı üretirseniz eskisi çalışmaz.</p>` : ''}
     ${V17.msj ? `<p class="note">${esc(V17.msj)}</p>` : ''}</div>
@@ -10877,8 +10880,11 @@ function panoEkran17() {
     <div class="card tw15"><table class="ytab t15"><thead><tr><th>No</th><th>Öğrenci</th><th>Form</th><th>Risk maddeleri</th><th>Grup</th><th>Eksik / öneri</th></tr></thead><tbody>
     ${l.map(([o, d]) => `<tr><td>${esc(o[2])}</td><td class="ad15"><button class="link" data-r17="ac:${esc(o[0])}">${esc(o[3] + ' ' + o[4])}</button></td>
       <td>${d.f ? '✓ ' + new Date(d.f.gonderim).toLocaleDateString('tr-TR') : '<span class="note">—</span>'}</td>
-      <td>${d.ks.map(k => `<span class="chip17" title="${esc(RAD17[k])}">${k}</span>`).join('')}</td><td><span class="gc17 g-${d.grup}">${GRUP17[d.grup][0]}</span></td>
+      <td class="rm17">${d.ks.map(k => `<span class="chip17" title="${esc(RAD17[k])}">${k}</span>`).join('')}${d.ks.length ? `<small>${esc(d.ks.map(k => RAD17[k]).join(' · '))}</small>` : ''}</td><td><span class="gc17 g-${d.grup}">${GRUP17[d.grup][0]}</span></td>
       <td><small>${d.f && d.eksik.length ? 'Eksik: ' + esc(d.eksik.join(', ')) : ''}${Object.keys(d.oner).length ? `${d.f && d.eksik.length ? '<br>' : ''}🔎 ${Object.keys(d.oner).length} öneri bekliyor` : ''}</small></td></tr>`).join('') || '<tr><td colspan="6">Bu şubenin listesi yok. Çizelgeler → Sınıf listeleri bölümünden ekleyin.</td></tr>'}</tbody></table></div>
+    <div class="card"><div class="olc11b"><h3 style="margin:0">Sınıf risk haritası (${esc(sube)})</h3><span><button class="btn alt sm" data-r17="harita">🖨️ Yazdır</button> <button class="btn alt sm" data-r17="hword">📄 Word</button></span></div>
+      <table class="ytab hr17"><thead><tr><th>No</th><th>Risk etkeni</th><th>Sayı</th><th>Öğrenciler</th></tr></thead><tbody>${RISK17.map(([k, ad]) => { const ol = l.filter(x => x[1].m[k]);
+        return `<tr class="${ol.length ? 'var17' : ''}"><td>${k}</td><td>${esc(ad)}</td><td>${ol.length || ''}</td><td>${ol.map(x => `<button class="link" data-r17="ac:${esc(x[0][0])}">${esc(x[0][3] + ' ' + x[0][4])}</button>`).join(', ')}</td></tr>`; }).join('')}</tbody></table></div>
     <p class="note">Gruplar: <b>Öncelikli takip</b> koruyucu tedbir, aile içi şiddet, kurum bakımı gibi maddelerden biri ya da 5+ madde; <b>Yakın takip</b> önemli maddelerden biri ya da 3+ madde; <b>İzleme</b> 1–2 madde. Son karar sizindir: öğrencinin sayfasında her maddeyi açıp kapatabilirsiniz.</p>`;
 }
 function ogrEkran17() {
@@ -10891,6 +10897,7 @@ function ogrEkran17() {
     <h2 style="margin:6px 0">${esc(o[3] + ' ' + o[4])} <span class="gc17 g-${d.grup}">${GRUP17[d.grup][0]}</span></h2>${GRUP17[d.grup][1] ? `<p class="note">${GRUP17[d.grup][1]}</p>` : ''}
     ${d.eksik.length ? `<p class="uyari17">Eksik bilgi: ${esc(d.eksik.join(', '))}. Veli görüşmesinde tamamlayabilir ya da belge ekleyebilirsiniz.</p>` : ''}${d.belirtmedi.length ? `<p class="note">Velinin belirtmek istemediği: ${esc(d.belirtmedi.join(', '))}</p>` : ''}
     ${V17.msj ? `<p class="note">${esc(V17.msj)}</p>` : ''}</div>
+    <div class="card"><h3 style="margin-top:0">${esc(o[3])}'${/[aıou]/.test((o[3].toLocaleLowerCase('tr').match(/[aeıioöuü]/g) || ['e']).pop()) ? 'ın' : 'in'} risk haritası</h3>${d.ks.length ? `<ul class="ozet17">${d.ks.map(k => `<li><b>${k}.</b> ${esc(RAD17[k])}${TEDBIR17[k] ? `<small>Tedbir: ${esc(TEDBIR17[k])}</small>` : ''}</li>`).join('')}</ul>` : `<p class="note">${d.f ? 'Belirlenen risk etkeni yok.' : 'Bilgi formu gelmedi; aşağıdan maddeleri elle işaretleyebilirsiniz.'}</p>`}</div>
     ${oner.length ? `<div class="card oneri16"><b>🔎 Onay bekleyen öneriler</b>${oner.map(([k, g]) => `<div class="on17"><span><b>${k}. ${esc(RAD17[k])}</b><small>${esc(g)}</small></span><span><button class="btn blue sm" data-r17="kabul:${k}">Haritaya ekle</button><button class="btn alt sm" data-r17="red:${k}">Uygun değil</button></span></div>`).join('')}</div>` : ''}
     <div class="card"><h3>Sınıf risk haritası maddeleri</h3><p class="note">Formdan gelenler kendiliğinden işaretlenir. Aile içi şiddet, bağımlılık, cezai hüküm, tedbir kararı, devamsızlık ve akran grubu gibi maddeleri veli formunda sormuyoruz; bunları siz, gözleminize ve resmî bilgiye göre işaretleyin.</p><div class="kumeler17">${kumeler}</div></div>
     ${d.ks.length ? `<div class="card"><h3>Tedbirler</h3>${d.ks.map(k => { const t = (R.ted || {})[k] || {}; return `<div class="t17"><label><input type="checkbox" data-r17c="ted:${k}" ${t.ok ? 'checked' : ''}> <b>${k}. ${esc(RAD17[k])}</b></label><small>${esc(TEDBIR17[k] || '')}</small><input type="text" data-r17c="tnot:${k}" value="${esc(t.not || '')}" placeholder="Yapılan / planlanan, tarih"></div>`; }).join('')}</div>` : ''}
@@ -10912,10 +10919,10 @@ function obfB17(o, f) {
 const obfHtml17 = (o, f) => belgeHtml16(obfB17(o, f));
 function haritaB17() {
   const a = mfAyar(), sube = rehberSube17(), l = ogrler17().map(o => [o, durum17(o[0])]);
-  const rows = [['No', 'Risk etkeni', 'Sayı', 'Öğrenciler (okul no)']].concat(RISK17.map(([k, ad]) => { const ol = l.filter(x => x[1].m[k]); return [String(k), ad, String(ol.length || ''), ol.map(x => x[0][2]).join(', ')]; }));
+  const rows = [['No', 'Risk etkeni', 'Sayı', 'Öğrenciler (no, ad soyad)']].concat(RISK17.map(([k, ad]) => { const ol = l.filter(x => x[1].m[k]); return [String(k), ad, String(ol.length || ''), ol.map(x => x[0][2] + ' ' + x[0][3] + ' ' + x[0][4]).join('\n')]; }));
   const P = [['t', [['Okul', a.okul || ''], ['Sınıf / Şube', sube], ['Öğrenci sayısı', String(l.length)], ['Formu gelen', String(l.filter(x => x[1].f).length)], ['Eğitim öğretim yılı', egitimYili()]]], ['t', rows]];
-  P.push(['p', 'Risk grupları', { b: 1 }]); P.push(['t', [['Grup', 'Öğrenciler (okul no)']].concat(['k', 't', 'i', 'e'].map(g => [GRUP17[g][0], l.filter(x => x[1].grup === g).map(x => x[0][2]).join(', ')]))]);
-  P.push(['p', 'Not: Harita gizlidir; yalnızca okul rehberlik servisine teslim edilir. Öğrenciler okul numarasıyla belirtilmiştir.', {}]);
+  P.push(['p', 'Risk grupları', { b: 1 }]); P.push(['t', [['Grup', 'Öğrenciler']].concat(['k', 't', 'i', 'e'].map(g => [GRUP17[g][0], l.filter(x => x[1].grup === g).map(x => x[0][2] + ' ' + x[0][3] + ' ' + x[0][4]).join('\n')]))]);
+  P.push(['p', 'Not: Harita gizlidir; yalnızca okul rehberlik servisine teslim edilir.', {}]);
   P.push(['imza', [[a.ogretmen || '........................', sube + ' Sınıf Rehber Öğretmeni'], ['........................', 'Okul Rehber Öğretmeni']]]);
   return { okul: a.okul || '................................ Ortaokulu', baslik: 'SINIF RİSK HARİTASI', P };
 }
@@ -11004,14 +11011,18 @@ document.addEventListener('change', ev => {
 /* ---------- Tanıtım sürümü ---------- */
 function demo17() {
   if (typeof MOCK === 'undefined' || V17.demo || !S.maarif) return; V17.demo = 1;
-  const l = ogrler17(); if (!l.length || mfRows().some(r => r[1] === 'obf')) return;
+  const l = ogrler17(); if (!l.length) return;
+  let gel = []; try { gel = JSON.parse(localStorage.getItem('veli17_demo') || '[]'); } catch (e) {}
+  gel.forEach(v => { const o = l.find(x => String(x[2]) === String(v.no)); if (o && !mfRows().some(r => r[1] === 'obf' && r[2] === o[0] + '|' + v.gonderim)) S.maarif.push([v.gonderim, 'obf', o[0] + '|' + v.gonderim, '', o[1], Object.assign({}, v, { kim: o[0], sube: o[1] })]); });
+  const dolu = new Set(gel.map(v => String(v.no)));
+  if (mfRows().some(r => r[1] === 'obf' && !gel.some(v => r[2].endsWith('|' + v.gonderim)))) return;
   const ornek = [
     { kiminle: 'Anne ve babasıyla', birliktelik: 'Birlikte yaşıyorlar', annehayat: 'Hayatta', babahayat: 'Hayatta', anneegitim: 'Lise', babaegitim: 'Önlisans / Lisans', kardes: '1', maddi: 'Geçimimizi rahat sağlıyoruz', surekli: 'Yok', ozelegitim: 'Yok', iletisim: 'Hafta içi akşam', ilgi: 'Futbol, resim' },
     { kiminle: 'Yalnızca annesiyle', birliktelik: 'Boşanmışlar', annehayat: 'Hayatta', babahayat: 'Hayatta', anneegitim: 'İlkokul', babaegitim: 'Ortaokul', kardes: '2', maddi: 'Zaman zaman zorlanıyoruz', surekli: 'Yok', ozelegitim: 'Yok', iletisim: 'Cumartesi' },
     { kiminle: 'Anne ve babasıyla', birliktelik: 'Birlikte yaşıyorlar', annehayat: 'Hayatta', babahayat: 'Hayatta', anneegitim: 'İlkokul', babaegitim: 'İlkokul', kardes: '5', maddi: 'Ciddi maddi sıkıntı yaşıyoruz', mevsimlik: 'Evet', surekli: 'Var', surekliacik: 'Astım (spreyi çantasında)', ozelegitim: 'Yok', iletisim: '' },
     { kiminle: 'Anne ve babasıyla', birliktelik: 'Birlikte yaşıyorlar', annehayat: 'Hayatta', babahayat: 'Hayatta', anneegitim: 'Önlisans / Lisans', babaegitim: 'Lise', kardes: '0', maddi: 'Geçimimizi rahat sağlıyoruz', surekli: 'Yok', ozelegitim: 'Var', ozelegitimacik: 'Öğrenme güçlüğü', iletisim: 'Her gün 18.00 sonrası' },
     { kiminle: 'Büyükanne / büyükbabasıyla', birliktelik: 'Ayrı yaşıyorlar', annehayat: 'Hayatta', babahayat: 'Hayatta değil', anneegitim: 'Ortaokul', babaegitim: '', kardes: '1', maddi: 'Belirtmek istemiyorum', surekli: 'Yok', ozelegitim: 'Yok' }];
-  ornek.forEach((v, i) => { const o = l[i]; if (o) S.maarif.push([Date.now(), 'obf', o[0] + '|' + i, '', o[1], Object.assign({ no: o[2], ograd: o[3] + ' ' + o[4], veliad: 'Örnek Veli', yakinlik: i % 2 ? 'Babası' : 'Annesi', kim: o[0], sube: o[1], gonderim: Date.now() - i * 864e5 }, v)]); });
+  ornek.forEach((v, i) => { const o = l[i]; if (o && !dolu.has(String(o[2]))) S.maarif.push([Date.now(), 'obf', o[0] + '|' + i, '', o[1], Object.assign({ no: o[2], ograd: o[3] + ' ' + o[4], veliad: 'Örnek Veli', yakinlik: i % 2 ? 'Babası' : 'Annesi', kim: o[0], sube: o[1], gonderim: Date.now() - i * 864e5 }, v)]); });
 }
 if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
   veliLinki(s, sube, y) { return { url: y === 'kapat' ? '' : 'https://script.google.com/macros/s/ORNEK/exec?s=' + String(sube).charAt(0) + '&veli=ornekbaglanti' }; },
