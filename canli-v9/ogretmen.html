@@ -780,6 +780,19 @@ tr.yp19>td{background:#fbfcff;padding:10px 12px}.dp19{display:grid;gap:8px}
 tr.pasif21 td{opacity:.55}
 .cift15 .s15n{padding:2px 4px;border-radius:8px;background:#fdf0ee}.cift15 .s15p{padding:2px 4px;border-radius:8px;background:#e9f6ee;display:flex;align-items:center;gap:2px;font-size:12px}
 
+.nav22{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.nav22 button{border:1.5px solid #cfe3d6;background:#f4fbf6;border-radius:10px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}.nav22 button.on{background:#1f7a4d;border-color:#1f7a4d;color:#fff;font-weight:700}
+.agac22{display:flex;gap:14px;align-items:center}.agacik22{font-size:48px;line-height:1}.agac22>div:last-child{flex:1}
+.hv22{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.hvk22{border:1.5px solid #dde1f0;border-radius:12px;padding:10px 12px;background:#fff}.hvk22.bu{border-color:#1f7a4d;background:#f4fbf6}.hvk22 small{display:block;color:#5b6180}.hvk22 p{font-size:13.5px;margin:6px 0}
+.pr22{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.pr22{grid-template-columns:1fr}}.pr22 ul{margin:0;padding-left:18px}
+.dg22{display:grid;grid-template-columns:150px 1fr 1fr 80px;gap:6px;align-items:center;font-size:13.5px;margin:3px 0}.cb22{height:12px;background:#f3f4f9;border-radius:6px;display:flex;justify-content:flex-end;overflow:hidden}.cb22.p{justify-content:flex-start}.cb22 i{display:block;height:100%;background:#2a9d8f;border-radius:6px}.cb22 i.n{background:#e0703a}
+.as22 li{margin:5px 0}.hf22{border-top:1px dashed #d3d8ec;padding-top:8px;margin-top:8px}
+.kf22{max-width:100%;max-height:420px;border-radius:10px;margin:8px 0;display:block}
+.uy22{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:13.5px;padding:3px 0;border-top:1px solid #eef0f6}.uy22 select{font-size:12px}.ga22{border:0;font:inherit;font-weight:700;width:70%;background:transparent}
+.tm22 tr.simdi{background:#fff6df}.tm22 tr.ok td{opacity:.7}
+.aile22b,.ag22{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #1f7a4d;background:#f4fbf6;cursor:pointer;font:inherit}.aile22b>span:first-child{font-size:30px}.aile22b div,.ag22 div{flex:1}.aile22b small,.ag22 small{display:block;color:#4d5470}
+.ag22{border-color:#cfe3d6;background:#fff}.dg22c{display:inline-block;background:#eef0fb;color:#2d3a8c;border-radius:999px;padding:1px 8px;font-weight:700}
+.as22o{border-left:5px solid #1f7a4d}.as22a{border-left:5px solid #2d3a8c}.pasif22{opacity:.6}
+
 
 </style>
 <script>window.__SNF = '6'; window.__URL = ''; window.__FURL = 'https://ornek-ogrenci-baglantisi';</script><script>
@@ -11972,9 +11985,9 @@ const V21 = { ekran: null, donem: 28, sec: {}, msj: '' };
 const rol21 = ad => ROL21.find(r => r[0].test(ad));
 
 /* Bir şubenin davranış çizelgelerinden öğrenci başına çift sayıları: {no: {cid: {ad, neg, pos, tarih:[...] }}, gen: olumlu genel} */
-function davSayim21(sube, bas, kimSon) {
+function davSayim21(sube, bas, kimSon, sablon) {
   const out = {};
-  mfRows().filter(r => r[1] === 'cz' && r[5] && r[5].sube === sube && r[5].sablon === 'davranis').forEach(cz => {
+  mfRows().filter(r => r[1] === 'cz' && r[5] && r[5].sube === sube && r[5].sablon === (sablon || 'davranis')).forEach(cz => {
     const v = cz[5], neg = (v.cols || []).filter(c => !olumlu15(c)), gen = (v.cols || []).filter(c => olumlu15(c) && !c.karsi);
     const gunler = mfRows().filter(r => r[1] === 'czg' && r[2].startsWith(cz[2] + '|')).map(r => [r[2].slice(cz[2].length + 1), r[5] || {}]).filter(([g]) => g !== '_' && (!bas || g >= bas)).sort((a, b) => a[0].localeCompare(b[0]));
     gunler.forEach(([g, d]) => Object.entries(d).forEach(([no, e]) => {
@@ -12101,6 +12114,254 @@ if (typeof MOCK !== 'undefined' && typeof demo17 === 'function') {
     const g = n => g18(Date.now() - n * 864e5), ornek = { 3: { c7: 2, c9: 1 }, 4: { c0: 2, c1: 1 }, 5: { c5: 1, c12: 2 }, 6: { c8: 1, c4: 1 } };
     [6, 4, 2, 1].forEach((n, i) => S.maarif.push([Date.now(), 'czg', id + '|' + g(n), '', '6A', JSON.parse(JSON.stringify(ornek)) ])); };
 }
+
+/* ===================== v22 ÖĞRETMEN: 🏡 Sınıf ailesi – yalnızca rehberlik sınıfı (6A) =====================
+   Öğrenci 360° profili · değer gözlem çizelgesi · aile grupları · aşamalı, kanıta dayalı görevler (öğrenci yalnızca kendi / grubunun görevini görür)
+   · kanıt değerlendirme ve puan · haftalık değer teması. Kayıtlar: agorev (sube=6A), akanit (öğrenci), akdeg (öğretmen değerlendirmesi, sube=6A), ahavuz, agrup, adeger */
+const V22 = { ekran: 'pano', kim: null, ver: null, havuzForm: null, foto: {}, msj: '', acik: {} };
+/* Değer gözlem çizelgesi (olumsuz – olumlu eşleri) */
+const DEGERCOL22 = [['Haksızlık yaptı', '⭐ Adil davrandı, hakkı gözetti', 'Adalet'], ['Saygısız davrandı', '⭐ Saygılı davrandı', 'Saygı'], ['Kırıcı davrandı', '⭐ Sevgisini gösterdi', 'Sevgi'], ['Arkadaşını dışladı', '⭐ Arkadaşını destekledi, kaynaştı', 'Dostluk'],
+  ['Yardımdan kaçındı', '⭐ Yardım etti', 'Yardımseverlik'], ['Görevini aksattı', '⭐ Görevini yerine getirdi', 'Sorumluluk'], ['Gerçeği sakladı', '⭐ Doğruyu söyledi', 'Dürüstlük'], ['Grup çalışmasını bozdu', '⭐ Grubuyla uyumlu çalıştı', 'Birlik ve beraberlik']];
+const n22 = DEGERCOL22.length;
+CZ15.push({ k: 'deger', ad: 'Değerler Gözlem Çizelgesi', ik: '💎', gunluk: 1, not: 'Gözlediğiniz anda dokunun. Her değerin altında olumlu davranış (⭐) var; olumlu işaret aynı değerdeki bir gelişim işaretini siler.', cols: DEGERCOL22.map(([a], i) => [a, 'sayac', { karsi: i + n22 }]).concat(DEGERCOL22.map(([, b], i) => [b, 'sayac', { olumlu: 1, karsi: i }])) });
+const DEGERLER22 = DEGERCOL22.map(x => x[2]);
+/* Haftalık değer teması (iki haftada bir değer; atasözleri halk mirasıdır) */
+const TEMA22 = [
+  ['Sınıfımız bir aile', 'Birlik ve beraberlik', 'Birlikten kuvvet doğar.', 'Her öğrenci “bu sınıfta beni ne mutlu eder?” kartını yazar; kartlar “ailemiz” panosunda birleştirilir. Aile grupları kurulur ve grup adları birlikte seçilir.'],
+  ['Saygı köprüsü', 'Saygı', 'Saygı gören saygı gösterir.', 'Gruplar “saygı nasıl görünür, nasıl duyulur?” tablosu hazırlar (sözler, davranışlar). Hafta boyunca gözlenen saygılı davranışlar ⭐ ile işaretlenir.'],
+  ['Adalet terazisi', 'Adalet', 'Adalet mülkün temelidir.', 'Sınıfta “adil mi, eşit mi?” tartışması yapılır: herkese aynı şeyi vermek ile herkese ihtiyacı kadarını vermek karşılaştırılır. Sınıf kuralları adalet açısından gözden geçirilir.'],
+  ['Dostluk ağacı', 'Dostluk', 'Dost kara günde belli olur.', 'Her öğrenci gizli bir “iyilik arkadaşı” çeker ve hafta boyunca ona fark ettirmeden destek olur; hafta sonunda tahmin oyunu oynanır.'],
+  ['Yardımlaşma zinciri', 'Yardımseverlik', 'Bir elin nesi var, iki elin sesi var.', 'Ders içinde “yardım iste – yardım et” kartları kullanılır. Gruplar okulda kime nasıl yardım edebileceklerini planlar.'],
+  ['Söz ve sorumluluk', 'Sorumluluk', 'Söz uçar, yazı kalır.', 'Her öğrenci sınıf için bir sorumluluk sözü yazar ve imzalar; sözler hafta sonunda birlikte değerlendirilir.'],
+  ['Doğruluk aynası', 'Dürüstlük', 'Doğru söyleyenin dostu az olmaz, değeri çok olur.', 'Kısa bir ikilem öyküsü okunur; öğrenciler “doğruyu söylemek neden zor, neden değerli?” sorusunu tartışır.'],
+  ['Sevgiyle büyümek', 'Sevgi', 'Tatlı dil yılanı deliğinden çıkarır.', 'Her öğrenci bir arkadaşının güzel bir özelliğini yazar; “güzel sözler kutusu” her cuma açılır.'],
+  ['Ailem ve ben', 'Aile bütünlüğü', 'Yuvayı dişi kuş yapar.', 'Öğrenciler evde üstlenebilecekleri bir sorumluluğu seçer; aile büyüklerinden “bizim zamanımızda yardımlaşma” üzerine kısa bir anı toplar.'],
+  ['Komşuluk ve dayanışma', 'Yardımseverlik', 'Komşu komşunun külüne muhtaçtır.', 'Okulun ve mahallenin ortak alanları için gruplar küçük bir iyileştirme projesi planlar.'],
+  ['Hakkını ara, hakkı gözet', 'Adalet', 'Hak yerini bulur.', 'Teneffüs oyunlarında adil kurallar üzerine gruplar afiş hazırlar; anlaşmazlıkta “önce dinle, sonra konuş” adımları canlandırılır.'],
+  ['Farklılıklarımız zenginliğimiz', 'Saygı', 'Beş parmağın beşi bir değil.', 'Her öğrenci kendine özgü bir yeteneğini tanıtır; sınıfın “yetenek haritası” çıkarılır ve görevler buna göre paylaşılır.'],
+  ['Birlikte üretmek', 'Birlik ve beraberlik', 'Taş yerinde ağırdır.', 'Aile grupları birlikte bir ürün (pano, kitapçık, sunum) hazırlar; her üyenin katkısı görünür kılınır.'],
+  ['Merhamet ve duyarlılık', 'Sevgi', 'İyilik eden iyilik bulur.', 'Okulda yardıma ihtiyacı olan biri için (yaşlılar, hayvanlar, küçük sınıflar) bir iyilik etkinliği planlanır.'],
+  ['Sorumluluk zinciri', 'Sorumluluk', 'Ağaç yaş iken eğilir.', 'Sınıf görevleri dönüşümlü dağıtılır; her öğrenci görevini kanıtıyla tamamlar ve kısa bir öz değerlendirme yazar.'],
+  ['Güvenin inşası', 'Dürüstlük', 'Güven bir kere kırılır.', 'Gruplar “bir sözü tutmak için neler gerekir?” üzerine kısa bir canlandırma hazırlar.'],
+  ['Vefa', 'Dostluk', 'Bir fincan kahvenin kırk yıl hatırı vardır.', 'Öğrenciler önceki öğretmenlerine ya da okul çalışanlarına teşekkür mektubu yazar.'],
+  ['Ailemizin bir yılı', 'Birlik ve beraberlik', 'Birlik olan dağı yerinden oynatır.', 'Yıl boyunca yapılan görevlerin kanıtlarıyla “sınıf ailesi albümü” hazırlanır; her öğrenci bir sonraki yıla bir öneri yazar.']];
+/* Görev havuzu: aşamalar [ad, açıklama, {foto, alanlar, metin}, puan] */
+const HAVUZ22 = [
+  { k: 'tesekkur', baslik: 'Teşekkür kartı sorumlusu', deger: 'Saygı', tur: 'bireysel', aciklama: 'Bir hafta boyunca okulda emeği geçenlere teşekkür kartı hazırlayıp verirsin.', asamalar: [['Teşekkür edeceğin 3 kişiyi belirle', 'Kimlere ve neden teşekkür etmek istediğini yaz.', { alanlar: ['1. kişi ve nedeni', '2. kişi ve nedeni', '3. kişi ve nedeni'] }, 10], ['Kartları hazırla', 'Üç kartın fotoğrafını çek.', { foto: 1 }, 15], ['Kartları ver ve anlat', 'Kartları verdiğinde neler hissettiğini ve neler gözlediğini yaz.', { metin: 1 }, 15]] },
+  { k: 'yardimci', baslik: 'Arkadaş yardımcısı', deger: 'Yardımseverlik', tur: 'bireysel', aciklama: 'Bir arkadaşına bir hafta boyunca destek olursun (ders, uyum ya da arkadaşlık).', asamalar: [['Plan yap', 'Kime, hangi konuda, nasıl yardım edeceğini yaz.', { alanlar: ['Yardım edeceğim arkadaşım', 'Hangi konuda', 'Nasıl'] }, 10], ['Yardım günlüğü', 'En az 3 gün ne yaptığını kısaca yaz.', { metin: 1 }, 20], ['Arkadaşının görüşü', 'Arkadaşına yardımın ona nasıl geldiğini sor ve yaz.', { alanlar: ['Arkadaşımın görüşü'] }, 10]] },
+  { k: 'kutuphane', baslik: 'Sınıf kütüphanesi sorumlusu', deger: 'Sorumluluk', tur: 'bireysel', aciklama: 'Sınıf kitaplığını düzenler, ödünç takibini yaparsın.', asamalar: [['Rafı düzenle', 'Düzenledikten sonra rafın fotoğrafını çek.', { foto: 1 }, 15], ['Ödünç çizelgesi', 'Bir hafta tuttuğun ödünç çizelgesinin fotoğrafını ekle.', { foto: 1 }, 15], ['Kitap tanıt', 'Sınıfa önerdiğin bir kitabı 4-5 cümleyle tanıt.', { metin: 1 }, 10]] },
+  { k: 'sozsirasi', baslik: 'Söz sırası sorumlusu', deger: 'Saygı', tur: 'bireysel', aciklama: 'Sınıf tartışmalarında söz sırasını tutar, herkesin dinlenmesine yardım edersin.', asamalar: [['Söz sırası listesi', 'Üç derste tuttuğun söz sırası listelerinin fotoğrafını ekle.', { foto: 1 }, 20], ['Değerlendir', 'Herkesin dinlenmesi sınıfı nasıl değiştirdi? Sen nasıl davrandın?', { metin: 1 }, 15]] },
+  { k: 'hazirlik', baslik: 'Ders başlangıç hazırlık sorumlusu', deger: 'Sorumluluk', tur: 'bireysel', aciklama: 'Ders başlamadan tahta, materyal ve sınıf düzenini hazırlarsın.', asamalar: [['Kontrol listesi', 'Beş gün işaretlediğin kontrol listesinin fotoğrafı.', { foto: 1 }, 20], ['Öz değerlendirme', 'Bu görev sana ne kazandırdı?', { metin: 1 }, 10]] },
+  { k: 'arabulucu', baslik: 'Adalet elçisi', deger: 'Adalet', tur: 'bireysel', aciklama: 'Adil davranmanın ne demek olduğunu araştırır, sınıfta anlaşmazlıkların adil çözümüne örnek olursun (öğretmen gözetiminde).', asamalar: [['Adalet nedir?', 'Adil davranmayı 5 cümleyle anlat ve bir örnek ver.', { metin: 1 }, 10], ['Bir çözüm örneği', 'İsim vermeden, gözlediğin bir anlaşmazlığı ve adil çözümünü yaz.', { alanlar: ['Anlaşmazlık neydi', 'Nasıl adil çözüldü'] }, 15], ['Afiş', '“Adil sınıf” afişinin fotoğrafını ekle.', { foto: 1 }, 15]] },
+  { k: 'nezaket', baslik: 'Nezaket elçisi', deger: 'Saygı', tur: 'bireysel', aciklama: 'Bir hafta boyunca nezaket sözcüklerini bilinçli kullanır, örnek olursun.', asamalar: [['Nezaket günlüğü', 'Her gün “lütfen, teşekkür ederim, özür dilerim” sözlerini nerede kullandığını yaz.', { metin: 1 }, 20], ['Nezaket köşesi', 'Sınıf için hazırladığın nezaket kartının fotoğrafı.', { foto: 1 }, 10]] },
+  { k: 'evgorevi', baslik: 'Evde sorumluluk haftası', deger: 'Aile bütünlüğü', tur: 'bireysel', aciklama: 'Evde bir hafta boyunca bir sorumluluk üstlenirsin.', asamalar: [['Sorumluluğunu seç', 'Evde hangi işi üstleneceğini yaz.', { alanlar: ['Üstlendiğim sorumluluk'] }, 5], ['Aile onayı', 'Ailenin imzaladığı bir haftalık çizelgenin fotoğrafı.', { foto: 1 }, 20], ['Ne öğrendim?', 'Ailende birbirinize nasıl destek olduğunuzu yaz.', { metin: 1 }, 10]] },
+  { k: 'pano', baslik: 'Ailemizin değeri panosu', deger: 'Birlik ve beraberlik', tur: 'grup', aciklama: 'Grupça haftanın değerini anlatan bir pano hazırlarsınız.', asamalar: [['Görev dağılımı', 'Kim ne yapacak? Grupça karar verin.', { alanlar: ['Görev dağılımı (kim ne yapacak)'] }, 10], ['Pano', 'Bitmiş panonun fotoğrafı.', { foto: 1 }, 25], ['Sunum', 'Panoyu sınıfa nasıl anlattınız? Her üye ne kattı?', { metin: 1 }, 15]] },
+  { k: 'guzellestir', baslik: 'Sınıfımızı güzelleştiriyoruz', deger: 'Sorumluluk', tur: 'grup', aciklama: 'Grupça sınıfın ya da okulun bir köşesini düzenleyip güzelleştirirsiniz.', asamalar: [['Plan', 'Neresi, ne yapılacak, kim ne getirecek?', { alanlar: ['Yer', 'Yapılacaklar', 'Görev dağılımı'] }, 10], ['Önce', 'Başlamadan önceki fotoğraf.', { foto: 1 }, 10], ['Sonra', 'Bittikten sonraki fotoğraf.', { foto: 1 }, 20], ['Birlikte çalışmak', 'Birlikte çalışırken neler yaşadınız, nasıl anlaştınız?', { metin: 1 }, 10]] },
+  { k: 'roportaj', baslik: 'Büyüklerimizden dayanışma anıları', deger: 'Aile bütünlüğü', tur: 'grup', aciklama: 'Aile büyükleriyle eskiden komşuluk ve yardımlaşma üzerine röportaj yaparsınız.', asamalar: [['Sorular', 'Röportaj sorularınızı yazın.', { metin: 1 }, 10], ['Röportaj', 'Röportaj notlarınızı yazın; isterseniz fotoğraf ekleyin.', { metin: 1, foto: 0 }, 20], ['Sınıfa sunum', 'Sunumun fotoğrafı ve çıkardığınız ders.', { foto: 1, alanlar: ['Çıkardığımız ders'] }, 20]] },
+  { k: 'kurallar', baslik: 'Adil sınıf kuralları', deger: 'Adalet', tur: 'grup', aciklama: 'Grupça sınıf kurallarını adalet açısından inceleyip öneri getirirsiniz.', asamalar: [['İnceleme', 'Hangi kural herkes için adil, hangisi geliştirilmeli?', { alanlar: ['Adil bulduğumuz kural', 'Geliştirilmesi gereken kural ve önerimiz'] }, 15], ['Sunum', 'Önerinizi sunarken çekilen fotoğraf.', { foto: 1 }, 15], ['Sonuç', 'Sınıfın oylaması ve vardığınız karar.', { metin: 1 }, 10]] },
+  { k: 'iyilik', baslik: 'İyilik projesi', deger: 'Sevgi', tur: 'grup', aciklama: 'Okulda ya da çevrede yardıma ihtiyacı olan biri için iyilik etkinliği yaparsınız.', asamalar: [['Plan', 'Kime, ne zaman, nasıl?', { alanlar: ['Kime', 'Ne yapacağız', 'Ne zaman'] }, 10], ['Uygulama', 'Etkinliğin fotoğrafı.', { foto: 1 }, 25], ['Duygularımız', 'İyilik yaparken ne hissettiniz?', { metin: 1 }, 10]] }];
+const havuz22 = () => HAVUZ22.concat(mfRows().filter(r => r[1] === 'ahavuz' && r[5]).map(r => Object.assign({ k: r[2], ozel: 1 }, r[5])));
+const sube22 = () => rehberSube17();
+const ogr22 = () => ogrler17();
+const ad22 = o => o ? o[2] + ' ' + o[3] + ' ' + o[4] : '';
+/* yerel kayıt güncelle (ogrenciFormKaydet ile yazılanlar için) */
+function yerel22(tur, an, kim, sube, veri, sil) { S.maarif = mfRows().filter(r => !(r[1] === tur && r[2] === an && String(r[3] || '') === String(kim || ''))); if (!sil) S.maarif.push([Date.now(), tur, an, kim || '', sube, veri]); }
+async function yaz22(tur, an, veri, msj) { try { await api('ogrenciFormKaydet', S.ogrtSifre, tur, an, '', sube22(), veri); yerel22(tur, an, '', sube22(), veri); V22.msj = '✅ ' + (msj || 'Kaydedildi.'); } catch (e) { V22.msj = '⚠️ Kaydedilemedi: ' + (e.message || e); } mfTazele11(); }
+
+/* ---------- Veriler ---------- */
+const gorevler22 = () => mfRows().filter(r => r[1] === 'agorev' && r[5] && r[4] === sube22()).map(r => Object.assign({ id: r[2] }, r[5])).sort((a, b) => String(b.bas).localeCompare(String(a.bas)));
+const kanitlar22 = () => mfRows().filter(r => r[1] === 'akanit' && r[5]).map(r => { const [id, as, hk] = r[2].split('|'); return Object.assign({ an: r[2], id, asama: +as, hk, kim: r[3], z: r[0] }, r[5]); });
+const deg22 = an => mfGet('akdeg', an) || mfRows().filter(r => r[1] === 'akdeg' && r[2] === an).map(r => r[5]).pop() || null;
+function puanlar22() {
+  const p = {}, gl = gorevler22();
+  gl.forEach(g => (g.asamalar || []).forEach((a, i) => { const hk = g.grup ? ['G'] : g.hedef; hk.forEach(h => { const d = deg22(g.id + '|' + i + '|' + h); if (d && d.durum === 'onay') (g.grup ? g.hedef : [h]).forEach(k => p[k] = (p[k] || 0) + (+d.puan || 0)); }); }));
+  return p;
+}
+function gorevDurum22(g) {
+  const hk = g.grup ? ['G'] : g.hedef, ad = (g.asamalar || []).length; let onay = 0, bek = 0, kazan = 0, top = 0;
+  (g.asamalar || []).forEach((a, i) => { top += +a.puan || 0; hk.forEach(h => { const an = g.id + '|' + i + '|' + h, d = deg22(an), k = kanitlar22().filter(x => x.an === an).sort((x, y) => (y.zaman || 0) - (x.zaman || 0))[0]; if (d && d.durum === 'onay') { onay++; kazan += +d.puan || 0; } else if (k && (!d || (k.zaman || 0) > (d.zaman || 0))) bek++; }); });
+  return { onay, bek, ad, kazan, top, bitti: onay >= ad };
+}
+const bekleyen22 = () => { const l = []; gorevler22().filter(g => g.durum === 'aktif').forEach(g => (g.asamalar || []).forEach((a, i) => (g.grup ? ['G'] : g.hedef).forEach(h => { const an = g.id + '|' + i + '|' + h, d = deg22(an), k = kanitlar22().filter(x => x.an === an).sort((x, y) => (y.zaman || 0) - (x.zaman || 0))[0]; if (k && (!d || (d.durum !== 'onay' && (k.zaman || 0) > (d.zaman || 0)))) l.push({ g, a, i, h, k }); }))); return l; };
+/* 360 profil */
+function profil22(o) {
+  const kim = o[0], no = o[2], den = (S.ogrt ? S.ogrt.denemeler : []).filter(x => x[1] === kim), ort = den.length ? Math.round(den.reduce((a, x) => a + (+x[3] || 0), 0) / den.length) : null;
+  const ok = mfRows().filter(r => r[1] === 'okhiz' && r[3] === kim && r[5]).sort((a, b) => a[0] - b[0]).map(r => +r[5].wcpm || 0);
+  const bas = new Date(Date.now() - 42 * 864e5).toISOString().slice(0, 10), dv = (davSayim21(o[1], bas)[no]) || {}, dg = (davSayim21(o[1], bas, null, 'deger')[no]) || {};
+  const davP = Object.values(dv).filter(x => typeof x === 'object').reduce((a, x) => a + x.pos, 0) + (dv._gen || 0), davN = Object.values(dv).filter(x => typeof x === 'object').reduce((a, x) => a + x.net, 0);
+  const deger = DEGERCOL22.map(([n, p, ad]) => { const x = dg[n] || { pos: 0, neg: 0, net: 0 }; return { ad, pos: x.pos, neg: x.neg, net: x.net }; });
+  const f = obf17(kim), d17 = durum17(kim), puan = puanlar22()[kim] || 0, gl = gorevler22().filter(g => (g.hedef || []).includes(kim)), bitti = gl.filter(g => gorevDurum22(g).bitti).length;
+  const guclu = [], destek = [];
+  if (ort != null) (ort >= 75 ? guclu : ort < 50 ? destek : []).push(`Alıştırma ortalaması %${ort}`);
+  if (ok.length >= 2) (ok.at(-1) > ok[0] ? guclu : destek).push(`Okuma hızı ${ok[0]} → ${ok.at(-1)} kelime/dk`);
+  deger.forEach(x => { if (x.pos >= 2 && x.pos > x.neg) guclu.push(`${x.ad} (${x.pos} ⭐)`); if (x.net >= 2) destek.push(`${x.ad} (net ${x.net} gelişim işareti)`); });
+  if (davP >= 3 && davN === 0) guclu.push(`Sınıf içi davranış: ${davP} olumlu işaret`); if (davN >= 3) destek.push(`Sınıf içi davranış: net ${davN} olumsuz işaret`);
+  if (bitti) guclu.push(`${bitti} görevi kanıtıyla tamamladı`); if (gl.some(g => g.durum === 'aktif' && g.bit < g18(Date.now()) && !gorevDurum22(g).bitti)) destek.push('Süresi geçen görevi var');
+  if (f && f.ilgi) guclu.push('İlgi alanları: ' + f.ilgi);
+  /* önerilen görevler: destek gereken değerlere göre */
+  const ihtiyac = deger.filter(x => x.net >= 1).sort((a, b) => b.net - a.net).map(x => x.ad);
+  const oner = havuz22().filter(h => h.tur === 'bireysel' && (ihtiyac.includes(h.deger) || (davN >= 3 && h.deger === 'Sorumluluk'))).slice(0, 3);
+  return { ort, ok, davP, davN, deger, f, d17, puan, gl, guclu, destek, oner, ihtiyac };
+}
+/* aile grupları */
+const gruplar22 = () => ((mfGet('agrup', sube22()) || {}).gruplar || []);
+const GRUPAD22 = ['Çınar', 'Kartal', 'Fidan', 'Güneş', 'Deniz', 'Yıldız', 'Gökkuşağı', 'Pusula'];
+function grupOlustur22(boy) {
+  const l = ogr22().map(o => { const p = profil22(o); return [o, p.davP - p.davN * 2 + (p.ort || 50) / 25 + p.puan / 20, cins18(o[0]), ['k', 't'].includes(p.d17.grup)]; }).sort((a, b) => b[1] - a[1]);
+  const n = Math.max(1, Math.round(l.length / (boy || 5))), G = Array.from({ length: n }, (_, i) => ({ ad: GRUPAD22[i % GRUPAD22.length], uyeler: [] }));
+  l.forEach((x, i) => { const tur = Math.floor(i / n), j = tur % 2 ? n - 1 - (i % n) : i % n; G[j].uyeler.push(x[0][0]); });
+  return G;
+}
+
+/* ---------- Ekranlar ---------- */
+EKR18.splice(1, 0, ['aile', '🏡 Sınıf ailesi']);
+const _rehber22 = EKRAN11.rehber;
+EKRAN11.rehber = function () {
+  if (V18.ekran !== 'aile' || V17.kim || V18.form || V18.belge) return _rehber22();
+  const sube = sube18(); if (!sube || sube.charAt(0) !== SINIF) return _rehber22();
+  const alt = [['pano', '🌳 Pano'], ['profil', '🧭 Öğrenci profilleri'], ['gorev', '🎯 Görevler'], ['kanit', `📥 Kanıtlar${bekleyen22().length ? ' (' + bekleyen22().length + ')' : ''}`], ['grup', '👨‍👩‍👧‍👦 Aile grupları'], ['tema', '💎 Değer takvimi']];
+  return nav18() + `<div class="nav22">${alt.map(([k, a]) => `<button class="${V22.ekran === k ? 'on' : ''}" data-a22="ekr:${k}">${a}</button>`).join('')}</div>${V22.msj ? `<div class="card"><p class="note" style="margin:0">${esc(V22.msj)}</p></div>` : ''}`
+    + ({ pano: pano22, profil: profilEkran22, gorev: gorevEkran22, kanit: kanitEkran22, grup: grupEkran22, tema: temaEkran22 }[V22.ekran] || pano22)();
+};
+function temaNo22() { const h = buHafta18(); return Math.min(TEMA22.length - 1, Math.max(0, Math.floor((h - 1) / 2))); }
+function pano22() {
+  const l = ogr22(), p = puanlar22(), top = Object.values(p).reduce((a, x) => a + x, 0), hedef = (mfGet('adeger', 'hedef') || {}).puan || Math.max(500, l.length * 100), t = TEMA22[temaNo22()];
+  const akt = gorevler22().filter(g => g.durum === 'aktif'), bek = bekleyen22(), yuzde = Math.min(100, Math.round(top / hedef * 100));
+  const ag = ['🌱', '🌿', '🪴', '🌳', '🌳🍎'][Math.min(4, Math.floor(yuzde / 25))];
+  return `<div class="card">${konus('dusun', `<b>${esc(sube18())} bir aile.</b> Öğrenciler kendilerine ya da gruplarına verilen görevleri aşama aşama kanıtıyla tamamlar; siz onayladıkça puanlar sınıfın ortak ağacını büyütür. Bu bölümü yalnızca siz görürsünüz; öğrenci yalnızca kendi görevini, grup görevinde de grubu görür.`)}</div>
+    <div class="card agac22"><div class="agacik22">${ag}</div><div><b>Sınıf ailesi ağacı</b><span class="hbar12"><i style="width:${yuzde}%"></i></span><small>${top} / ${hedef} puan · %${yuzde}</small> <button class="link" data-a22="hedef">hedefi değiştir</button></div></div>
+    <div class="grp17"><div class="g17"><b>${akt.length}</b><span>Aktif görev</span></div><div class="g17 ${bek.length ? 'g-t' : ''}"><b>${bek.length}</b><span>Onay bekleyen kanıt</span></div><div class="g17"><b>${gorevler22().filter(g => gorevDurum22(g).bitti).length}</b><span>Tamamlanan görev</span></div><div class="g17"><b>${gruplar22().length}</b><span>Aile grubu</span></div></div>
+    <div class="card oneri16"><b>💎 Bu haftanın teması: ${esc(t[0])}</b> <span class="gc17">${esc(t[1])}</span><p><i>“${esc(t[2])}”</i></p><p>${esc(t[3])}</p><div class="bar-row"><button class="btn blue sm" data-a22="ekr:gorev">🎯 Bu değere uygun görev ver</button><button class="btn alt sm" data-a22="degercz">💎 Değer gözlem çizelgesi</button></div></div>
+    ${bek.length ? `<div class="card"><b>📥 ${bek.length} kanıt onayınızı bekliyor</b> <button class="btn blue sm" data-a22="ekr:kanit">Değerlendir</button></div>` : ''}
+    <div class="card"><h3>Puan tablosu</h3><table class="ytab"><tbody>${l.map(o => [o, p[o[0]] || 0]).sort((a, b) => b[1] - a[1]).map(([o, x]) => `<tr><td><button class="link" data-a22="profil:${esc(o[0])}">${esc(ad22(o))}</button></td><td class="n"><b>${x}</b></td><td>${gorevler22().filter(g => g.durum === 'aktif' && (g.hedef || []).includes(o[0])).map(g => `<span class="chip17">${esc(g.baslik)}</span>`).join('')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function profilEkran22() {
+  const l = ogr22();
+  if (V22.kim && l.some(o => o[0] === V22.kim)) {
+    const o = l.find(x => x[0] === V22.kim), P = profil22(o), mx = Math.max(1, ...P.deger.map(x => Math.max(x.pos, x.neg)));
+    return `<div class="card"><div class="olc11b"><button class="link" data-a22="profil:">← Profiller</button><span><button class="btn alt sm" data-a22="ver:${esc(o[0])}">🎯 Görev ver</button> <button class="link" data-r17="ac:${esc(o[0])}">Rehberlik dosyası →</button></span></div>
+      <h2 style="margin:6px 0">${esc(o[3] + ' ' + o[4])} <small class="note">${esc(o[1])} · ${esc(o[2])}</small> ${P.d17.grup !== 'y' && P.d17.grup !== 'e' ? `<span class="gc17 g-${P.d17.grup}">${GRUP17[P.d17.grup][0]}</span>` : ''}</h2>
+      <div class="pr22"><div><h4>💪 Güçlü yönleri</h4>${P.guclu.length ? `<ul>${P.guclu.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="note">Veri biriktikçe görünür.</p>'}</div><div><h4>🌱 Desteklenmesi gerekenler</h4>${P.destek.length ? `<ul>${P.destek.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="note">Belirgin bir alan yok.</p>'}</div></div></div>
+      <div class="card"><h4>💎 Değerler (son 6 hafta)</h4>${P.deger.map(x => `<div class="dg22"><span>${esc(x.ad)}</span><span class="cb22"><i class="n" style="width:${x.neg / mx * 50}%"></i></span><span class="cb22 p"><i style="width:${x.pos / mx * 50}%"></i></span><small>${x.pos}⭐ / ${x.neg}</small></div>`).join('')}<p class="note">Değer gözlem çizelgesindeki işaretlerden. Sol: gelişim işareti, sağ: ⭐ olumlu.</p></div>
+      <div class="card"><h4>📊 Diğer boyutlar</h4><table class="ytab"><tbody><tr><th>Akademik</th><td>${P.ort == null ? '—' : 'Alıştırma ortalaması %' + P.ort}${P.ok.length ? ` · okuma ${P.ok.at(-1)} kelime/dk` : ''}</td></tr><tr><th>Sınıf içi davranış</th><td>${P.davP} olumlu · net ${P.davN} olumsuz (son 6 hafta)</td></tr><tr><th>Görevler</th><td>${P.gl.length} görev · ${P.puan} puan</td></tr><tr><th>Aile ve uyum</th><td>${P.f ? esc([P.f.kiminle, P.f.ilgi ? 'ilgi: ' + P.f.ilgi : '', P.f.hedef ? 'hedef: ' + P.f.hedef : ''].filter(Boolean).join(' · ')) : 'Bilgi formu gelmedi'}</td></tr></tbody></table></div>
+      ${P.oner.length ? `<div class="card oneri16"><b>Önerilen görevler</b><p class="note">Desteklenmesi gereken değerlere göre.</p>${P.oner.map(h => `<div class="on17"><span><b>${esc(h.baslik)}</b><small>${esc(h.deger)} · ${esc(h.aciklama)}</small></span><button class="btn blue sm" data-a22="hizli:${esc(o[0])}:${esc(h.k)}">Bu görevi ver</button></div>`).join('')}</div>` : ''}`;
+  }
+  return `<div class="card"><p class="note">Her öğrenci; akademik durumu, sınıf içi davranışı, değer gözlemleri, görevleri ve aile-uyum bilgileriyle tek sayfada. Bir öğrenciye dokunun.</p><table class="ytab"><thead><tr><th>Öğrenci</th><th>💪 Güçlü</th><th>🌱 Destek</th><th>Puan</th></tr></thead><tbody>${l.map(o => { const P = profil22(o); return `<tr><td><button class="link" data-a22="profil:${esc(o[0])}">${esc(ad22(o))}</button></td><td><small>${esc(P.guclu.slice(0, 2).join(' · '))}</small></td><td><small>${esc(P.destek.slice(0, 2).join(' · '))}</small></td><td class="n">${P.puan}</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+function gorevEkran22() {
+  if (V22.havuzForm) return havuzForm22();
+  if (V22.ver) return verForm22();
+  const gl = gorevler22(), t = TEMA22[temaNo22()];
+  return `<div class="card"><div class="olc11b"><h3 style="margin:0">Görev havuzu</h3><button class="btn alt sm" data-a22="yenihavuz">+ Kendi görevimi oluştur</button></div><p class="note">Her görev aşamalardan oluşur; öğrenci her aşamayı fotoğraf, form ya da yazıyla kanıtlar, siz onayladıkça puan alır. Bu haftanın değeri: <b>${esc(t[1])}</b>.</p>
+    <div class="hv22">${havuz22().sort((a, b) => (b.deger === t[1]) - (a.deger === t[1])).map(h => `<div class="hvk22 ${h.deger === t[1] ? 'bu' : ''}"><b>${h.tur === 'grup' ? '👥' : '👤'} ${esc(h.baslik)}</b><small>${esc(h.deger)} · ${(h.asamalar || []).length} aşama · ${(h.asamalar || []).reduce((a, x) => a + (+x[3] || +x.puan || 0), 0)} puan</small><p>${esc(h.aciklama)}</p><div class="bar-row"><button class="btn blue sm" data-a22="ver:h:${esc(h.k)}">Görev ver</button>${h.ozel ? `<button class="link" data-a22="havuzsil:${esc(h.k)}">Sil</button>` : ''}</div></div>`).join('')}</div></div>
+    <div class="card"><h3>Verilen görevler</h3>${gl.length ? `<table class="ytab"><tbody>${gl.map(g => { const d = gorevDurum22(g); return `<tr class="${g.durum !== 'aktif' ? 'pasif21' : ''}"><td><b>${esc(g.baslik)}</b><br><small class="note">${g.grup ? '👥 ' + esc(g.grupAd) + ': ' : '👤 '}${esc((g.uyeAd || []).join(', '))}</small></td><td><small>${tTR16(g.bas)} – ${tTR16(g.bit)}</small></td><td>${d.onay}/${d.ad} aşama · ${d.kazan}/${d.top} puan${d.bek ? ` <span class="gc17 g-t">${d.bek} bekliyor</span>` : ''}${d.bitti ? ' <span class="gc17 g-y">✓ Tamam</span>' : ''}</td><td>${g.durum === 'aktif' ? `<button class="link" data-a22="kapat:${esc(g.id)}">Kapat</button>` : esc(g.durum)}</td></tr>`; }).join('')}</tbody></table>` : '<p class="note">Henüz görev verilmedi.</p>'}</div>`;
+}
+function verForm22() {
+  const V = V22.ver, h = havuz22().find(x => x.k === V.k) || havuz22()[0], l = ogr22(), G = gruplar22();
+  return `<div class="card"><div class="olc11b"><button class="link" data-a22="vervaz">← Görevler</button><b>${esc(h.baslik)}</b></div><p>${esc(h.aciklama)}</p>
+    <ol class="as22">${(h.asamalar || []).map(a => { const A = asama22(a); return `<li><b>${esc(A.ad)}</b> · ${A.puan} puan<br><small class="note">${esc(A.aciklama)} · Kanıt: ${[A.foto ? '📷 fotoğraf' : '', A.alanlar.length ? '📝 form (' + A.alanlar.join(', ') + ')' : '', A.metin ? '✍️ yazı' : ''].filter(Boolean).join(' + ')}</small></li>`; }).join('')}</ol>
+    <div class="frm20"><label>Kime <select data-a22c="tur"><option value="bireysel" ${V.tur === 'bireysel' ? 'selected' : ''}>Öğrencilere (her birine ayrı görev)</option><option value="grup" ${V.tur === 'grup' ? 'selected' : ''}>Bir gruba (ortak görev)</option></select></label>
+      <label>Başlangıç <input type="date" data-a22c="bas" value="${esc(V.bas)}"></label><label>Bitiş <input type="date" data-a22c="bit" value="${esc(V.bit)}"></label>
+      ${V.tur === 'grup' && G.length ? `<label>Aile grubu <select data-a22c="grup"><option value="">Seçin…</option>${G.map((g, i) => `<option value="${i}">${esc(g.ad)} (${g.uyeler.length})</option>`).join('')}</select></label>` : ''}</div>
+    <p class="note">${V.tur === 'grup' ? 'Grup üyelerini işaretleyin (aile grubu seçerseniz kendiliğinden işaretlenir). Kanıtı gruptan biri gönderir, puan tüm üyelere yazılır.' : 'Görev verilecek öğrencileri işaretleyin.'}</p>
+    <div class="chs20">${l.map(o => `<label class="ch20 ${V.sec[o[0]] ? 'on' : ''}"><input type="checkbox" data-a22s="${esc(o[0])}" ${V.sec[o[0]] ? 'checked' : ''}> ${esc(o[2] + ' ' + o[3] + ' ' + o[4])}</label>`).join('')}</div>
+    ${V.tur === 'grup' ? `<label class="s18">Grup adı <input type="text" data-a22c="grupAd" value="${esc(V.grupAd || '')}"></label>` : ''}
+    <div class="bar-row"><button class="btn blue" data-a22="verkaydet">🎯 Görevi ver</button></div></div>`;
+}
+const asama22 = a => Array.isArray(a) ? { ad: a[0], aciklama: a[1], foto: !!(a[2] || {}).foto, alanlar: (a[2] || {}).alanlar || [], metin: !!(a[2] || {}).metin, puan: +a[3] || 0 } : { ad: a.ad, aciklama: a.aciklama, foto: !!a.foto, alanlar: a.alanlar || [], metin: !!a.metin, puan: +a.puan || 0 };
+function havuzForm22() {
+  const F = V22.havuzForm;
+  return `<div class="card"><div class="olc11b"><button class="link" data-a22="havuzvaz">← Görevler</button><b>Kendi görevim</b></div>
+    <div class="frm20"><label>Görevin adı <input type="text" data-a22h="baslik" value="${esc(F.baslik)}"></label><label>Değer <select data-a22h="deger">${DEGERLER22.concat(['Aile bütünlüğü']).map(d => `<option ${F.deger === d ? 'selected' : ''}>${d}</option>`).join('')}</select></label><label>Tür <select data-a22h="tur"><option value="bireysel" ${F.tur === 'bireysel' ? 'selected' : ''}>Bireysel</option><option value="grup" ${F.tur === 'grup' ? 'selected' : ''}>Grup</option></select></label></div>
+    <label class="s18">Öğrenciye açıklama <input type="text" data-a22h="aciklama" value="${esc(F.aciklama)}"></label>
+    ${F.asamalar.map((a, i) => `<div class="hf22"><b>${i + 1}. aşama</b><div class="frm20"><label>Aşamanın adı <input type="text" data-a22a="${i}:ad" value="${esc(a.ad)}"></label><label>Puan <input type="text" inputmode="numeric" data-a22a="${i}:puan" value="${esc(a.puan)}"></label></div>
+      <label class="s18">Ne yapacak? <input type="text" data-a22a="${i}:aciklama" value="${esc(a.aciklama)}"></label>
+      <div class="chs20"><label class="ch20"><input type="checkbox" data-a22a="${i}:foto" ${a.foto ? 'checked' : ''}> 📷 Fotoğraf zorunlu</label><label class="ch20"><input type="checkbox" data-a22a="${i}:metin" ${a.metin ? 'checked' : ''}> ✍️ Yazı</label></div>
+      <label class="s18">Form alanları (virgülle ayırın, isteğe bağlı) <input type="text" data-a22a="${i}:alanlar" value="${esc(a.alanlar.join(', '))}"></label></div>`).join('')}
+    <div class="bar-row"><button class="btn alt sm" data-a22="asamaekle">+ Aşama ekle</button>${F.asamalar.length > 1 ? '<button class="btn alt sm" data-a22="asamasil">− Son aşamayı sil</button>' : ''}<button class="btn blue" data-a22="havuzkaydet">Görevi kaydet</button></div></div>`;
+}
+function kanitEkran22() {
+  const l = bekleyen22(), om = {}; ogr22().forEach(o => om[o[0]] = o);
+  const son = kanitlar22().sort((a, b) => (b.zaman || 0) - (a.zaman || 0)).slice(0, 30);
+  return `<div class="card"><p class="note">Öğrencilerin gönderdiği kanıtlar. Görev istenen şekilde yapıldıysa onaylayın; puan o aşamanın puanıdır. Eksikse nedenini seçip geri gönderin; öğrenci düzeltip yeniden gönderir.</p></div>
+    ${l.length ? l.map(({ g, a, i, h, k }) => { const A = asama22(a), f = V22.foto[k.foto];
+      return `<div class="card kn22"><div class="olc11b"><b>${esc(g.baslik)} · ${i + 1}. aşama: ${esc(A.ad)}</b><small class="note">${g.grup ? '👥 ' + esc(g.grupAd) + ' · gönderen ' : '👤 '}${esc(k.ad || (om[k.kim] ? ad22(om[k.kim]) : k.kim))} · ${new Date(k.zaman || k.z).toLocaleString('tr-TR')}</small></div>
+        <p class="note">İstenen: ${esc(A.aciklama)}</p>
+        ${Object.keys(k.alanlar || {}).length ? `<table class="ytab"><tbody>${Object.entries(k.alanlar).map(([x, y]) => `<tr><th>${esc(x)}</th><td>${esc(y)}</td></tr>`).join('')}</tbody></table>` : ''}
+        ${k.metin ? `<p class="okunan19">${esc(k.metin)}</p>` : ''}
+        ${k.foto ? (f && f !== 1 ? `<img class="kf22" src="${f}" alt="kanıt fotoğrafı">` : `<button class="btn alt sm" data-a22="foto:${esc(k.foto)}">📷 Fotoğrafı göster</button>`) : ''}
+        <div class="bar-row"><button class="btn blue sm" data-a22="onay:${esc(g.id)}|${i}|${esc(h)}:${A.puan}">✓ Onayla (${A.puan} puan)</button>${A.puan > 1 ? `<button class="btn alt sm" data-a22="onay:${esc(g.id)}|${i}|${esc(h)}:${Math.round(A.puan / 2)}">½ Kısmen (${Math.round(A.puan / 2)})</button>` : ''}
+          <select data-a22g="${esc(g.id)}|${i}|${esc(h)}"><option value="">↩ Geri gönder…</option><option>Fotoğraf görevi göstermiyor, yeniden çek.</option><option>Bilgiler eksik, tamamla.</option><option>Görev istenen şekilde yapılmamış, tekrar dene.</option><option>Daha ayrıntılı yaz.</option></select></div></div>`; }).join('') : '<div class="card"><p class="note">Onay bekleyen kanıt yok.</p></div>'}
+    ${son.length ? `<details class="card"><summary><b>Son gönderilen kanıtlar</b></summary><table class="ytab"><tbody>${son.map(k => { const g = gorevler22().find(x => x.id === k.id), d = deg22(k.an); return `<tr><td>${new Date(k.zaman || k.z).toLocaleDateString('tr-TR')}</td><td>${esc(k.ad || k.kim)}</td><td>${esc(g ? g.baslik : k.id)} · ${k.asama + 1}. aşama</td><td>${d ? (d.durum === 'onay' ? '✓ ' + d.puan : '↩ ' + esc(d.not)) : 'bekliyor'}</td></tr>`; }).join('')}</tbody></table></details>` : ''}`;
+}
+function grupEkran22() {
+  const G = gruplar22(), l = ogr22(), om = {}, var_ = new Set(G.flatMap(g => g.uyeler)); l.forEach(o => { om[o[0]] = o; });
+  return `<div class="card"><p class="note">Aile grupları, farklı güçlü yönleri olan öğrencileri bir araya getirir: profil puanına göre dengeli dağıtılır. Bir öğrencinin grubunu değiştirmek için yanındaki listeden seçin.</p>
+    <div class="bar-row"><button class="btn blue sm" data-a22="grupolustur:4">Dörderli grupla</button><button class="btn blue sm" data-a22="grupolustur:5">Beşerli grupla</button>${G.length ? '<button class="btn alt sm" data-a22="grupyaz">🖨️ Yazdır</button>' : ''}</div></div>
+    ${G.length ? `<div class="hv22">${G.map((g, gi) => `<div class="hvk22"><b>👨‍👩‍👧‍👦 <input class="ga22" data-a22n="${gi}" value="${esc(g.ad)}"></b>${g.uyeler.map(k => om[k] ? `<div class="uy22"><span>${esc(ad22(om[k]))}</span><select data-a22m="${esc(k)}">${G.map((x, j) => `<option value="${j}" ${j === gi ? 'selected' : ''}>${esc(x.ad)}</option>`).join('')}</select></div>` : '').join('')}</div>`).join('')}</div>
+      ${l.filter(o => !var_.has(o[0])).length ? `<div class="card"><b>Grubu olmayanlar:</b> ${l.filter(o => !var_.has(o[0])).map(o => `${esc(ad22(o))} <select data-a22m="${esc(o[0])}"><option value="">—</option>${G.map((x, j) => `<option value="${j}">${esc(x.ad)}</option>`).join('')}</select>`).join(' · ')}</div>` : ''}` : ''}`;
+}
+function temaEkran22() {
+  const i0 = temaNo22(), yap = mfGet('adeger', 'tema') || {}, h = haftalar18();
+  return `<div class="card"><p class="note">Yıl boyu iki haftada bir değer. Her temada bir atasözü, sınıfta yapılacak kısa bir etkinlik ve o değere uygun görevler var. Yaptığınız temayı işaretleyin.</p>
+    <div class="bar-row"><button class="btn alt sm" data-a22="degercz">💎 Değer gözlem çizelgesini aç</button></div></div>
+    <div class="card"><table class="ytab tm22"><tbody>${TEMA22.map((t, i) => `<tr class="${i === i0 ? 'simdi' : ''} ${yap[i] ? 'ok' : ''}"><td><small>${h[i * 2] ? tr18(h[i * 2][0]).slice(0, 5) + '–' + (h[i * 2 + 1] ? tr18(h[i * 2 + 1][1]) : '') : ''}</small></td><td><b>${esc(t[0])}</b> <span class="gc17">${esc(t[1])}</span><br><i>“${esc(t[2])}”</i><br><small>${esc(t[3])}</small></td><td>${yap[i] ? `✓ ${tr18(yap[i])}` : `<button class="btn alt sm" data-a22="temayap:${i}">Yapıldı</button>`}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- Olaylar ---------- */
+async function degerCz22() {
+  const s = sube22(); let r = mfRows().find(x => x[1] === 'cz' && x[5] && x[5].sube === s && x[5].sablon === 'deger');
+  if (!r) { const T = CZ15.find(t => t.k === 'deger'), id = 'cz' + Date.now().toString(36), d = { ad: T.ad + ' · ' + s, sube: s, sablon: 'deger', gunluk: 1, cols: T.cols.map(([ad, tip, ek], i) => Object.assign({ id: 'c' + i, ad, tip }, ek && ek.olumlu ? { olumlu: 1 } : {}, ek && ek.karsi != null ? { karsi: 'c' + ek.karsi } : {})), olusturma: Date.now() };
+    await mfKaydet('cz', id, d, 'Değer gözlem çizelgesi oluşturuldu.'); r = [0, 'cz', id]; }
+  S.sinifF = s; V15.cz = r[2]; V15.ozet = false; S.sekme = 'cz'; window.scrollTo(0, 0); mfTazele11();
+}
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-a22]'); if (!b) return; ev.preventDefault();
+  const [a, x, y] = b.dataset.a22.split(/:(.*)/s)[0] === 'ver' ? ['ver', ...b.dataset.a22.slice(4).split(':')] : b.dataset.a22.split(':');
+  const bugun = g18(Date.now());
+  if (a === 'ekr') { V22.ekran = x; V22.kim = null; V22.ver = null; V22.havuzForm = null; V22.msj = ''; V18.ekran = 'aile'; V17.kim = null; }
+  else if (a === 'profil') { V22.ekran = 'profil'; V22.kim = x || null; V18.ekran = 'aile'; V17.kim = null; }
+  else if (a === 'degercz') return degerCz22();
+  else if (a === 'hedef') { const v = prompt('Sınıf ailesi ağacının hedef puanı:', (mfGet('adeger', 'hedef') || {}).puan || ogr22().length * 100); if (!v || isNaN(+v)) return; return mfKaydet('adeger', 'hedef', { puan: +v }, 'Hedef güncellendi.'); }
+  else if (a === 'ver') { const k = x === 'h' ? y : null, kim = x !== 'h' ? x : null, h = havuz22().find(z => z.k === (k || havuz22().find(q => q.tur === 'bireysel').k));
+    V22.ver = { k: k || (V22.ver && V22.ver.k) || h.k, tur: (havuz22().find(z => z.k === k) || {}).tur || 'bireysel', bas: bugun, bit: g18(Date.now() + 7 * 864e5), sec: kim ? { [kim]: true } : {}, grupAd: '' };
+    if (kim && !k) { V22.ver.k = (profil22(ogr22().find(o => o[0] === kim)).oner[0] || havuz22()[0]).k; } V22.ekran = 'gorev'; V18.ekran = 'aile'; V17.kim = null; window.scrollTo(0, 0); }
+  else if (a === 'hizli') { V22.ver = { k: y, tur: 'bireysel', bas: bugun, bit: g18(Date.now() + 7 * 864e5), sec: { [x]: true } }; V22.ekran = 'gorev'; window.scrollTo(0, 0); }
+  else if (a === 'vervaz') V22.ver = null;
+  else if (a === 'verkaydet') {
+    const V = V22.ver, h = havuz22().find(z => z.k === V.k), sec = Object.keys(V.sec).filter(k => V.sec[k]), om = {}; ogr22().forEach(o => om[o[0]] = o);
+    if (!sec.length) { V22.msj = 'Öğrenci seçin.'; return mfTazele11(); } if (V.bit < V.bas) { V22.msj = 'Bitiş tarihi başlangıçtan önce olamaz.'; return mfTazele11(); }
+    const temel = { baslik: h.baslik, aciklama: h.aciklama, deger: h.deger, asamalar: h.asamalar.map(asama22), bas: V.bas, bit: V.bit, durum: 'aktif' };
+    if (V.tur === 'grup') { const id = 'ag' + Date.now().toString(36); await yaz22('agorev', id, Object.assign({}, temel, { grup: true, grupAd: V.grupAd || 'Grup', hedef: sec, uyeAd: sec.map(k => om[k] ? om[k][3] + ' ' + om[k][4] : k) }), 'Grup görevi verildi.'); }
+    else for (const k of sec) { const id = 'ag' + Date.now().toString(36) + k.split('-')[1]; await yaz22('agorev', id, Object.assign({}, temel, { grup: false, hedef: [k], uyeAd: [om[k] ? om[k][3] + ' ' + om[k][4] : k] }), `${sec.length} öğrenciye görev verildi.`); }
+    V22.ver = null;
+  }
+  else if (a === 'kapat') { const g = gorevler22().find(z => z.id === x); if (!g || !confirm('Görev kapatılsın mı? Öğrenci artık kanıt gönderemez.')) return; const v = Object.assign({}, g); delete v.id; v.durum = gorevDurum22(g).bitti ? 'tamamlandı' : 'kapatıldı'; return yaz22('agorev', x, v, 'Görev kapatıldı.'); }
+  else if (a === 'onay') { const an = x, puan = +y, g = gorevler22().find(z => z.id === an.split('|')[0]); await yaz22('akdeg', an, { puan, durum: 'onay', zaman: Date.now() }, `Onaylandı: ${puan} puan.`);
+    if (g && gorevDurum22(g).bitti) { V22.msj += ' Görevin tüm aşamaları tamamlandı.'; for (const k of g.hedef) { const o = ogr16(k); if (o) await mfKaydet('dav', 'd' + Date.now().toString(36) + o[2], { tur: 'odul', tarih: bugun, odul: 'Sorumluluklarını eksiksiz yerine getirme', aciklama: `“${g.baslik}” görevini kanıtlarıyla tamamladı (${g.deger}).`, maddeler: [], kim: o[0], ad: adOf16(o), sube: o[1], no: o[2], olusturma: Date.now() }, 'Ödül kaydı eklendi.'); } V22.msj = '✅ Görev tamamlandı; öğrenci dosyasına ödül kaydı eklendi.'; mfTazele11(); } return; }
+  else if (a === 'foto') { V22.foto[x] = 1; mfTazele11(); try { const g = await api('ekGetir', S.ogrtSifre, x); V22.foto[x] = 'data:' + g.mime + ';base64,' + g.veri; } catch (e) { V22.foto[x] = null; V22.msj = 'Fotoğraf açılamadı: ' + (e.message || e); } }
+  else if (a === 'yenihavuz') V22.havuzForm = { baslik: '', deger: TEMA22[temaNo22()][1], tur: 'bireysel', aciklama: '', asamalar: [{ ad: '', aciklama: '', foto: true, alanlar: [], metin: false, puan: 10 }] };
+  else if (a === 'havuzvaz') V22.havuzForm = null;
+  else if (a === 'asamaekle') V22.havuzForm.asamalar.push({ ad: '', aciklama: '', foto: false, alanlar: [], metin: true, puan: 10 });
+  else if (a === 'asamasil') V22.havuzForm.asamalar.pop();
+  else if (a === 'havuzkaydet') { const F = V22.havuzForm; if (!F.baslik.trim() || F.asamalar.some(s => !s.ad.trim())) { V22.msj = 'Görevin ve her aşamanın adını yazın.'; return mfTazele11(); } if (F.asamalar.some(s => !s.foto && !s.metin && !s.alanlar.length)) { V22.msj = 'Her aşama için en az bir kanıt türü seçin (fotoğraf, yazı ya da form alanı).'; return mfTazele11(); }
+    await mfKaydet('ahavuz', 'h' + Date.now().toString(36), JSON.parse(JSON.stringify(F)), 'Görev havuza eklendi.'); V22.havuzForm = null; }
+  else if (a === 'havuzsil') { if (!confirm('Görev havuzdan silinsin mi?')) return; await api('maarifSil', S.ogrtSifre, 'ahavuz', x, ''); S.maarif = mfRows().filter(r => !(r[1] === 'ahavuz' && r[2] === x)); }
+  else if (a === 'grupolustur') { if (gruplar22().length && !confirm('Gruplar yeniden oluşturulsun mu?')) return; return mfKaydet('agrup', sube22(), { gruplar: grupOlustur22(+x) }, 'Aile grupları oluşturuldu.'); }
+  else if (a === 'grupyaz') { const om = {}; ogr22().forEach(o => om[o[0]] = o); const B = bas18(`${sube22()} SINIFI AİLE GRUPLARI`, [['t', [['Grup', 'Üyeler']].concat(gruplar22().map(g => [g.ad, g.uyeler.map(k => om[k] ? ad22(om[k]) : k).join('\n')]))]]); const d = document.createElement('div'); d.className = 'yaz22'; d.style.display = 'none'; d.innerHTML = html18(B); M.appendChild(d); mfYazdir('.yaz22 .belge16'); setTimeout(() => d.remove(), 3000); return; }
+  else if (a === 'temayap') { const v = Object.assign({}, mfGet('adeger', 'tema') || {}); v[x] = bugun; return mfKaydet('adeger', 'tema', v, 'Tema işaretlendi.'); }
+  mfTazele11();
+});
+document.addEventListener('change', async ev => {
+  const t = ev.target, d = t.dataset || {};
+  if (d.a22c && V22.ver) { V22.ver[d.a22c] = t.value; if (d.a22c === 'grup' && t.value !== '') { const g = gruplar22()[+t.value]; V22.ver.sec = {}; g.uyeler.forEach(k => V22.ver.sec[k] = true); V22.ver.grupAd = g.ad; } return mfTazele11(); }
+  if (d.a22s && V22.ver) { V22.ver.sec[d.a22s] = t.checked; return mfTazele11(); }
+  if (d.a22h && V22.havuzForm) { V22.havuzForm[d.a22h] = t.value; return; }
+  if (d.a22a && V22.havuzForm) { const [i, k] = d.a22a.split(':'), A = V22.havuzForm.asamalar[+i]; A[k] = t.type === 'checkbox' ? t.checked : k === 'alanlar' ? t.value.split(',').map(s => s.trim()).filter(Boolean) : k === 'puan' ? +t.value || 0 : t.value; return; }
+  if (d.a22g && t.value) { const an = d.a22g; return yaz22('akdeg', an, { puan: 0, durum: 'geri', not: t.value, zaman: Date.now() }, 'Kanıt geri gönderildi.'); }
+  if (d.a22m !== undefined) { const G = JSON.parse(JSON.stringify(gruplar22())); G.forEach(g => g.uyeler = g.uyeler.filter(k => k !== d.a22m)); if (t.value !== '') G[+t.value].uyeler.push(d.a22m); return mfKaydet('agrup', sube22(), { gruplar: G }, 'Grup güncellendi.'); }
+  if (d.a22n !== undefined) { const G = JSON.parse(JSON.stringify(gruplar22())); G[+d.a22n].ad = t.value.slice(0, 30) || G[+d.a22n].ad; return mfKaydet('agrup', sube22(), { gruplar: G }, 'Grup adı güncellendi.'); }
+});
 
 
 /* ---------- Olaylar ---------- */

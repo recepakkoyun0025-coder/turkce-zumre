@@ -683,6 +683,19 @@ tr.cik13 td{opacity:.55}
 .oniz15{position:sticky;top:0;z-index:50;background:#fff3d6;border-bottom:2px solid #e8c46a;padding:8px 12px;font:700 14px Nunito,sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .oniz15 select{font:inherit;padding:5px 8px;border-radius:9px;border:1.5px solid #e0b450;max-width:100%}
 
+.nav22{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.nav22 button{border:1.5px solid #cfe3d6;background:#f4fbf6;border-radius:10px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}.nav22 button.on{background:#1f7a4d;border-color:#1f7a4d;color:#fff;font-weight:700}
+.agac22{display:flex;gap:14px;align-items:center}.agacik22{font-size:48px;line-height:1}.agac22>div:last-child{flex:1}
+.hv22{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.hvk22{border:1.5px solid #dde1f0;border-radius:12px;padding:10px 12px;background:#fff}.hvk22.bu{border-color:#1f7a4d;background:#f4fbf6}.hvk22 small{display:block;color:#5b6180}.hvk22 p{font-size:13.5px;margin:6px 0}
+.pr22{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.pr22{grid-template-columns:1fr}}.pr22 ul{margin:0;padding-left:18px}
+.dg22{display:grid;grid-template-columns:150px 1fr 1fr 80px;gap:6px;align-items:center;font-size:13.5px;margin:3px 0}.cb22{height:12px;background:#f3f4f9;border-radius:6px;display:flex;justify-content:flex-end;overflow:hidden}.cb22.p{justify-content:flex-start}.cb22 i{display:block;height:100%;background:#2a9d8f;border-radius:6px}.cb22 i.n{background:#e0703a}
+.as22 li{margin:5px 0}.hf22{border-top:1px dashed #d3d8ec;padding-top:8px;margin-top:8px}
+.kf22{max-width:100%;max-height:420px;border-radius:10px;margin:8px 0;display:block}
+.uy22{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:13.5px;padding:3px 0;border-top:1px solid #eef0f6}.uy22 select{font-size:12px}.ga22{border:0;font:inherit;font-weight:700;width:70%;background:transparent}
+.tm22 tr.simdi{background:#fff6df}.tm22 tr.ok td{opacity:.7}
+.aile22b,.ag22{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #1f7a4d;background:#f4fbf6;cursor:pointer;font:inherit}.aile22b>span:first-child{font-size:30px}.aile22b div,.ag22 div{flex:1}.aile22b small,.ag22 small{display:block;color:#4d5470}
+.ag22{border-color:#cfe3d6;background:#fff}.dg22c{display:inline-block;background:#eef0fb;color:#2d3a8c;border-radius:999px;padding:1px 8px;font-weight:700}
+.as22o{border-left:5px solid #1f7a4d}.as22a{border-left:5px solid #2d3a8c}.pasif22{opacity:.6}
+
 
 </style>
 <script>window.__SNF = '7'; window.__URL = ''; window.__FURL = 'https://ornek-ogrenci-baglantisi';</script><script>
@@ -10797,6 +10810,86 @@ if (window.__ONIZLE) {
     S.ogr = null; S.ozet = { metinler: {}, konular: {} }; girisYap({ sinif: r[1], no: r[2], ad: r[3], soyad: r[4] });
   });
 }
+
+/* ===================== v22 ÖĞRENCİ: Sınıf ailesi görevlerim (yalnızca rehberlik sınıfı; öğrenci yalnızca kendi ve grubunun görevini görür) ===================== */
+const A22 = { d: null, yuk: false, msj: '', gon: false, foto: {} };
+async function aileYukle22() { if (A22.yuk || !S.ogr) return; A22.yuk = true; try { A22.d = (await api('aileGorevlerim')) || { g: [] }; } catch (e) { A22.d = { g: [] }; } A22.yuk = false; mfTazele(); }
+const kanitSon22 = (id, i) => ((A22.d && A22.d.k) || []).filter(k => k.id === id && k.asama === i).sort((a, b) => (b.zaman || 0) - (a.zaman || 0))[0];
+const degSon22 = (id, i) => ((A22.d && A22.d.d) || []).filter(k => k.id === id && k.asama === i)[0];
+function asamaDurum22(g, i) {
+  const k = kanitSon22(g.id, i), d = degSon22(g.id, i);
+  if (d && d.durum === 'onay') return { t: 'onay', puan: d.puan };
+  if (d && d.durum === 'geri' && (!k || (k.zaman || 0) <= (d.zaman || Infinity) || !d.zaman)) return { t: 'geri', not: d.not, k };
+  if (k) return { t: 'bekle', k };
+  return { t: 'acik' };
+}
+function gorevOzet22(g) { let on = 0, p = 0, top = 0; g.asamalar.forEach((a, i) => { top += a.puan; const d = asamaDurum22(g, i); if (d.t === 'onay') { on++; p += d.puan; } }); return { on, p, top }; }
+const _anaEk22 = anaEk13;
+anaEk13 = function () {
+  const h = _anaEk22(); if (!A22.d && !A22.yuk) aileYukle22();
+  const g = (A22.d && A22.d.g || []).filter(x => x.durum === 'aktif'); if (!g.length) return h;
+  const acik = g.reduce((a, x) => a + x.asamalar.filter((s, i) => ['acik', 'geri'].includes(asamaDurum22(x, i).t)).length, 0);
+  return `<button class="card aile22b" data-v13="aile"><span>🏡</span><div><b>Sınıf ailesi görevlerim</b><small>${g.length} görev · ${acik ? acik + ' aşama seni bekliyor' : 'öğretmenin değerlendiriyor'}</small></div><span>›</span></button>` + h;
+};
+const _EKRAN13_22 = EKRAN13;
+EKRAN13 = function (e) {
+  const [k, a] = e.split(':');
+  if (k === 'aile') return a ? aileGorev22(a) : aileListe22();
+  return _EKRAN13_22(e);
+};
+function aileListe22() {
+  if (!A22.d) { aileYukle22(); return geri13() + '<div class="spin">Görevlerin yükleniyor…</div>'; }
+  const g = A22.d.g || [];
+  return geri13() + `<h2>🏡 Sınıf ailesi görevlerim</h2><div class="card"><p>Bu görevler sınıfımızın bir aile gibi birbirine destek olması için. Her aşamayı yapınca kanıtını (fotoğraf, form ya da yazı) gönder; öğretmenin onaylayınca puanını alırsın.</p></div>
+    ${g.length ? g.map(x => { const o = gorevOzet22(x); return `<button class="card ag22" data-v13="aile:${esc(x.id)}"><div><b>${x.grup ? '👥' : '👤'} ${esc(x.baslik)}</b> <small class="dg22c">${esc(x.deger)}</small><br><small>${x.grup ? esc(x.grupAd) + ': ' + esc(x.uyeler.join(', ')) + ' · ' : ''}${x.durum === 'aktif' ? kalanGun13(x.bit) : 'Kapandı'}</small>
+      <span class="hbar12"><i style="width:${o.top ? Math.round(o.p / o.top * 100) : 0}%"></i></span><small>${o.on}/${x.asamalar.length} aşama · ⭐ ${o.p}/${o.top} puan</small></div><span>›</span></button>`; }).join('') : '<div class="card"><p class="note">Şu an görevin yok.</p></div>'}`;
+}
+function aileGorev22(id) {
+  const g = A22.d && (A22.d.g || []).find(x => x.id === id); if (!g) return geri13('aile') + '<p class="note">Görev bulunamadı.</p>';
+  const o = gorevOzet22(g); let kilit = false;
+  return geri13('aile') + `<h2>${g.grup ? '👥' : '👤'} ${esc(g.baslik)}</h2><div class="card"><p>${esc(g.aciklama)}</p><p><small class="dg22c">${esc(g.deger)}</small> ${g.grup ? `<small>Grubun: <b>${esc(g.grupAd)}</b> · ${esc(g.uyeler.join(', '))}</small>` : ''}</p><small>${esc(kalanGun13(g.bit))} · ⭐ ${o.p}/${o.top} puan</small>${g.grup ? '<p class="note">Grup görevi: kanıtı grubundan biri gönderir, puan herkese yazılır.</p>' : ''}</div>
+    ${A22.msj ? `<p class="${/^✅/.test(A22.msj) ? 'ok8' : 'err'}">${esc(A22.msj)}</p>` : ''}
+    ${g.asamalar.map((a, i) => { const d = asamaDurum22(g, i), kapali = kilit; if (d.t === 'acik' || d.t === 'geri') kilit = true; const k = d.k || {};
+      const ust = `<div class="olc11b"><b>${i + 1}. ${esc(a.ad)}</b><small>⭐ ${a.puan}</small></div><p class="note">${esc(a.aciklama)}</p>`;
+      if (d.t === 'onay') return `<div class="card as22o">${ust}<p class="ok8">✅ Öğretmenin onayladı · ⭐ ${d.puan} puan</p></div>`;
+      if (d.t === 'bekle') return `<div class="card">${ust}<p>⏳ Gönderdin, öğretmenin değerlendiriyor.</p></div>`;
+      if (kapali || g.durum !== 'aktif') return `<div class="card pasif22">${ust}<p class="note">🔒 ${g.durum !== 'aktif' ? 'Görev kapandı.' : 'Önce önceki aşamayı gönder.'}</p></div>`;
+      return `<div class="card as22a">${ust}${d.t === 'geri' ? `<p class="err">↩ Öğretmenin geri gönderdi: ${esc(d.not)}</p>` : ''}
+        ${a.alanlar.map((f, j) => `<label class="s18">${esc(f)}<input type="text" maxlength="600" data-a22f="${j}" value="${esc((k.alanlar || {})[f] || '')}"></label>`).join('')}
+        ${a.metin ? `<label class="s18">Yazın<textarea rows="5" maxlength="2500" data-a22t>${esc(k.metin || '')}</textarea></label>` : ''}
+        ${a.foto ? `<label class="btn alt" for="af22">📷 ${A22.foto[g.id + i] ? 'Fotoğrafı değiştir' : 'Fotoğraf çek / seç'}</label><input type="file" id="af22" accept="image/*" capture="environment" data-a22p="${esc(g.id)}|${i}" hidden>${A22.foto[g.id + i] ? `<img class="kf22" src="${A22.foto[g.id + i]}" alt="">` : k.foto ? '<p class="note">Önceki fotoğrafın kayıtlı; istersen yenisini çek.</p>' : ''}` : ''}
+        <div class="bar-row"><button class="btn blue" data-a22o="${esc(g.id)}|${i}" ${A22.gon ? 'disabled' : ''}>${A22.gon ? 'Gönderiliyor…' : 'Kanıtı gönder'}</button></div></div>`; }).join('')}`;
+}
+function kucult22(f) {
+  return new Promise((ok, no) => { const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .8)); };
+    img.onerror = () => no(new Error('Fotoğraf okunamadı.')); img.src = u; });
+}
+document.addEventListener('change', async ev => {
+  const t = ev.target; if (!t.dataset || !t.dataset.a22p || !t.files[0]) return;
+  const [id, i] = t.dataset.a22p.split('|'); try { A22.foto[id + i] = await kucult22(t.files[0]); A22.msj = ''; } catch (e) { A22.msj = e.message; } t.value = ''; mfTazele();
+});
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-a22o]'); if (!b) return; ev.preventDefault();
+  const [id, i] = b.dataset.a22o.split('|'), g = A22.d.g.find(x => x.id === id), a = g.asamalar[+i], kart = b.closest('.card');
+  const alanlar = {}; kart.querySelectorAll('[data-a22f]').forEach(e => { alanlar[a.alanlar[+e.dataset.a22f]] = e.value.trim(); });
+  const metin = (kart.querySelector('[data-a22t]') || {}).value || '', foto = A22.foto[id + i], k = kanitSon22(id, +i);
+  if (a.alanlar.some(f => !alanlar[f])) { A22.msj = 'Lütfen bütün alanları doldur.'; return mfTazele(); }
+  if (a.metin && metin.trim().length < 15) { A22.msj = 'Biraz daha ayrıntılı yaz (en az birkaç cümle).'; return mfTazele(); }
+  if (a.foto && !foto && !(k && k.foto)) { A22.msj = 'Bu aşama için fotoğraf eklemelisin.'; return mfTazele(); }
+  A22.gon = true; A22.msj = ''; mfTazele();
+  try { await api('aileKanit', id, +i, { alanlar, metin, foto: foto ? { veri: foto.split(',')[1], mime: 'image/jpeg' } : null }); delete A22.foto[id + i]; A22.msj = '✅ Gönderildi! Öğretmenin onaylayınca puanını alacaksın.'; A22.d = null; await aileYukle22(); }
+  catch (e) { A22.msj = e.message || String(e); }
+  A22.gon = false; mfTazele();
+});
+if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
+  aileGorevlerim() { const kim = S.ogr.kimlik, mf = this._mf(), g = mf.filter(r => r[1] === 'agorev' && r[5] && (r[5].hedef || []).includes(kim) && r[5].durum !== 'iptal'), ids = new Set(g.map(r => r[2]));
+    return { g: g.map(r => Object.assign({ id: r[2], uyeler: r[5].grup ? r[5].uyeAd : [] }, r[5])), k: mf.filter(r => r[1] === 'akanit' && ids.has(r[2].split('|')[0]) && ['G', kim].includes(r[2].split('|')[2])).map(r => Object.assign({ id: r[2].split('|')[0], asama: +r[2].split('|')[1] }, r[5], { foto: !!r[5].foto })),
+      d: mf.filter(r => r[1] === 'akdeg' && ids.has(r[2].split('|')[0]) && ['G', kim].includes(r[2].split('|')[2])).map(r => Object.assign({ id: r[2].split('|')[0], asama: +r[2].split('|')[1] }, r[5])) }; },
+  aileKanit(id, asama, p) { const kim = S.ogr.kimlik, g = this._mf().find(r => r[1] === 'agorev' && r[2] === id); if (!g) throw new Error('Görev bulunamadı.'); const hk = g[5].grup ? 'G' : kim;
+    return this._yaz('akanit', id + '|' + asama + '|' + hk, kim, S.ogr.sinif, { gorev: id, asama, alanlar: p.alanlar, metin: p.metin, foto: p.foto ? 'demo' + Date.now() : '', ad: S.ogr.ad + ' ' + S.ogr.soyad, zaman: Date.now() }); }
+});
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-v13]'); if (!b) return; const p = b.dataset.v13; if (p === 'aile' || p.startsWith('aile:')) { ev.preventDefault(); A22.msj = ''; if (p === 'aile') A22.d = null; git13(p); } });
 
 
 /* ---------- Olaylar ---------- */
