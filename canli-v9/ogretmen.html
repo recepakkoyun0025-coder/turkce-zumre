@@ -729,6 +729,19 @@ tr.cik13 td{opacity:.55}
 .imza16{display:flex;justify-content:space-around;gap:16px;margin-top:26px;flex-wrap:wrap}.imza16 div{display:grid;text-align:center;min-width:150px}.imza16 small{color:#444}.imza16 i{font-style:normal;color:#999;margin-top:26px;border-top:1px dotted #999;padding-top:2px;font-size:12px}
 .tek16{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed #e8c46a}.tek16:first-of-type{border-top:0}
 
+.link17{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.link17 input{flex:1 1 260px;padding:8px 10px;border:1.5px solid #c9cfe6;border-radius:9px;font:inherit;font-size:13px}
+.grp17{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}.g17{background:#fff;border:1px solid #dde1f0;border-left:5px solid #b9bfd8;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column}
+.g17 b{font-size:22px;line-height:1.1}.g17 span{font-size:12.5px;color:#4d5470}
+.g-k{border-left-color:#c0392b}.g-t{border-left-color:#e67e22}.g-i{border-left-color:#d4ac0d}.g-y{border-left-color:#27ae60}.g-e{border-left-color:#8e95b0}
+.gc17{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#eef0f6;color:#3b4160;vertical-align:middle}
+.gc17.g-k{background:#fbe3e0;color:#9c2416}.gc17.g-t{background:#fdebd9;color:#94500f}.gc17.g-i{background:#fbf3d0;color:#7a6205}.gc17.g-y{background:#e1f4e8;color:#1d6b3e}
+.chip17{display:inline-block;min-width:22px;text-align:center;font-size:11.5px;font-weight:700;padding:1px 5px;margin:1px;border-radius:6px;background:#eef0fb;color:#2d3a8c}
+.kumeler17{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.k17 h4{margin:4px 0 6px;font-size:14px;color:#2d3a8c}
+.m17{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:8px;font-size:14px;cursor:pointer}.m17.on{background:#fff3e6}.m17 input{margin-top:3px}
+.m17 small{display:block;color:#7a5a20;font-size:12px}.uyari17{background:#fff6e0;border-radius:8px;padding:8px 10px;font-size:14px}
+.on17{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #e6e9f4}.on17 small{display:block;color:#5b6180}
+.t17{display:grid;gap:3px;padding:7px 0;border-top:1px solid #e6e9f4}.t17 small{color:#4d5470}.t17 input[type=text]{padding:6px 9px;border:1.5px solid #d0d5ea;border-radius:8px;font:inherit;font-size:14px}
+
 
 </style>
 <script>window.__SNF = '6'; window.__URL = ''; window.__FURL = 'https://ornek-ogrenci-baglantisi';</script><script>
@@ -10747,6 +10760,262 @@ if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
   _foto16: {},
   davFotoYukle(s, kim, ad, b64, mime) { const id = 'f' + Date.now().toString(36); this._foto16[id] = { veri: b64, mime, url: '#' }; return { id, url: '#' }; },
   davFotoGetir(s, id) { const f = this._foto16[id]; if (!f) throw new Error('Tanıtım sürümünde fotoğraf yalnızca bu oturumda tutulur.'); return f; }
+});
+
+/* ===================== v17 ÖĞRETMEN: Sınıf rehberliği – öğrenci bilgi formu (veli bağlantısı), sınıf risk haritası, risk grupları, belgeler + cihazda metin okuma =====================
+   Yalnızca rehberlik sınıfı için. Kayıt türleri: 'obf' (veli formu), 'obfbelge' (Drive belgesi), 'risk' (öğretmen kararı, anahtar = kimlik), 'ayar|rehber'.
+   Dayanak: MEB ÖERHGM Sınıf Risk Haritası (35 madde), Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği. Hassas veriler üçüncü taraf bir yapay zekâya gönderilmez; görüntülerden metin okuma tarayıcıda yapılır. */
+const V17 = { kim: null, ekran: 'pano', link: '', msj: '', ocr: null, yuk: false, belgeAc: {} };
+const RISK17 = [
+  [1, 'Annesi en fazla ilkokul mezunu', 'aile'], [2, 'Babası en fazla ilkokul mezunu', 'aile'], [3, 'Tek çocuk', 'aile'], [4, 'Beş ve üzeri kardeşi olan', 'aile'],
+  [5, 'Anne-babası ayrı yaşayan', 'aile'], [6, 'Anne-babası boşanmış', 'aile'], [7, 'Yalnızca annesiyle yaşayan', 'aile'], [8, 'Yalnızca babasıyla yaşayan', 'aile'],
+  [9, 'Annesi hayatta olmayan', 'aile'], [10, 'Babası hayatta olmayan', 'aile'], [11, 'Anne ve babası hayatta olmayan', 'aile'], [12, 'Şehit çocuğu', 'aile'],
+  [13, 'Yalnızca büyükanne / büyükbabasıyla yaşayan', 'aile'], [14, 'Yalnızca diğer akrabalarıyla yaşayan', 'aile'], [15, 'Koruyucu aile yanında kalan', 'aile'],
+  [16, 'Sevgi evlerinde kalan', 'aile'], [17, 'Kurum bakımında (ASHB) kalan', 'aile'],
+  [18, 'Ailesinde süreğen hastalığı olan birey bulunan', 'cevre'], [19, 'Ailesinde ruhsal hastalığı olan birey bulunan', 'cevre'], [20, 'Ailesinde bağımlı birey bulunan', 'cevre'],
+  [21, 'Ailesinde cezai hüküm almış birey bulunan', 'cevre'], [22, 'Mevsimlik tarım işçisi aile çocuğu', 'cevre'], [23, 'Aile içi şiddete maruz kalan', 'cevre'],
+  [24, 'Özel yetenekli tanısı olan', 'birey'], [25, 'Özel eğitim raporu olan', 'birey'], [26, 'Süreğen hastalığı olan', 'birey'], [27, 'Ruhsal hastalığı olan', 'birey'],
+  [28, 'Hakkında danışmanlık tedbir kararı olan', 'birey'], [29, 'Hakkında eğitim tedbir kararı olan', 'birey'],
+  [30, 'Maddi sıkıntı yaşayan', 'okul'], [31, 'Sürekli devamsızlık yapan', 'okul'], [32, 'Bir işte çalışan', 'okul'], [33, 'Akademik başarısı düşük', 'okul'],
+  [34, 'Riskli akran grubuna dahil olan', 'okul'], [35, 'Diğer', 'okul']];
+const RAD17 = Object.fromEntries(RISK17.map(r => [r[0], r[1]]));
+const KUME17 = { aile: 'Aile yapısı', cevre: 'Aile sağlığı ve çevre', birey: 'Bireysel durum', okul: 'Ekonomik ve okul' };
+const ONCELIK17 = [11, 15, 16, 17, 20, 21, 23, 28, 29], ONEMLI17 = [5, 6, 7, 8, 9, 10, 12, 13, 14, 19, 22, 27, 30, 31, 32, 33, 34];
+const GRUP17 = { k: ['Öncelikli takip', 'Rehberlik servisiyle bu hafta paylaşın; okul rehber öğretmeniyle birlikte plan yapın.'], t: ['Yakın takip', 'Aylık gözlem, veliyle düzenli iletişim; gerekirse rehberlik servisine yönlendirin.'],
+  i: ['İzleme', 'Dönem içinde gözlem; değişiklik olursa yeniden değerlendirin.'], y: ['Belirlenen risk yok', ''], e: ['Bilgi eksik', 'Bilgi formu gelmedi; veliye hatırlatın ya da görüşmede birlikte doldurun.'] };
+const TEDBIR17 = {
+  1: 'Ödev ve çalışma desteği için okulda etüt / DYK kursuna yönlendirme', 2: 'Ödev ve çalışma desteği için okulda etüt / DYK kursuna yönlendirme',
+  4: 'Evde çalışma ortamı ve kaynak ihtiyacını veliyle konuşma', 5: 'Duygusal durumu gözlemleme; gerekirse rehberlik servisine yönlendirme', 6: 'Duygusal durumu gözlemleme; gerekirse rehberlik servisine yönlendirme',
+  7: 'Veli iletişimini tek ebeveyn üzerinden planlama', 8: 'Veli iletişimini tek ebeveyn üzerinden planlama', 9: 'Yas ve uyum sürecini rehberlik servisiyle birlikte izleme', 10: 'Yas ve uyum sürecini rehberlik servisiyle birlikte izleme',
+  11: 'Rehberlik servisine yazılı bildirim; vasi / bakım veren kişiyle iletişim', 12: 'Şehit yakını haklarını (burs, destek) okul yönetimiyle kontrol etme',
+  13: 'Bakım veren büyükle düzenli iletişim; okul duyurularını ona ulaştırma', 14: 'Bakım veren akrabayla düzenli iletişim', 15: 'Rehberlik servisine bildirim; koruyucu aileyle iletişim',
+  16: 'Rehberlik servisine bildirim; kurum sorumlusuyla iletişim', 17: 'Rehberlik servisine bildirim; kurum sorumlusuyla iletişim',
+  18: 'Evdeki bakım yükünün öğrenciye etkisini gözlemleme', 19: 'Rehberlik servisine bildirim; öğrenciyi gözlemleme', 20: 'Rehberlik servisine bildirim; bağımlılıkla mücadele bilgilendirmesi',
+  21: 'Rehberlik servisine gizlilikle bildirim', 22: 'Taşınma dönemlerini öğrenip devamı izleme; nakil durumunda dosyayı aktarma', 23: 'Okul müdürüne ve rehberlik servisine hemen yazılı bildirim (bildirim yükümlülüğü)',
+  24: 'Zenginleştirme etkinlikleri; BİLSEM ile iletişim', 25: 'BEP hazırlanması; RAM raporuna uygun düzenlemeler (oturma yeri, süre, ölçme)', 26: 'Acil durum bilgisini sınıfta ve nöbetçi öğretmenle paylaşma; ilaç saatleri',
+  27: 'Rehberlik servisine bildirim; uzman önerilerini sınıfta uygulama', 28: 'Tedbir kararının gereklerini rehberlik servisiyle planlama', 29: 'Tedbir kararının gereklerini rehberlik servisiyle planlama',
+  30: 'Ücretsiz kitap, kırtasiye, burs ve okul aile birliği desteği; gizliliği koruyarak', 31: 'Devamsızlık takibi ve veli görüşmesi; 10 gün özürsüzde yazılı bildirim', 32: 'Çalışma koşullarını öğrenme; çocuk işçiliği varsa okul yönetimine bildirim',
+  33: 'Destekleme ve yetiştirme kursu; ödev ve okuma takibi; veliyle birlikte çalışma planı', 34: 'Akran ilişkilerini gözlemleme; olumlu grup etkinliklerine yönlendirme', 35: 'Duruma özel plan' };
+const OCR17 = [[/özel eğitim|ram rapor|bep\b|bireyselleştirilmiş|hafif düzeyde|zihinsel yetersizlik|öğrenme güçlüğü|otizm|yaygın gelişimsel/i, 25], [/özel yetenek|üstün yetenek|bilsem/i, 24],
+  [/dikkat eksikliği|hiperaktivite|dehb|depresyon|anksiyete|kaygı bozukluğu|psikiyatri|ruh sağlığı/i, 27], [/astım|epilepsi|diyabet|şeker hastal|kalp hastal|kronik|süreğen|çölyak/i, 26],
+  [/boşan/i, 6], [/ayrı yaşa/i, 5], [/şehit/i, 12], [/koruyucu aile/i, 15], [/sevgi ev/i, 16], [/çocuk evleri|yetiştirme yurdu|kurum bakım/i, 17],
+  [/danışmanlık tedbir/i, 28], [/eğitim tedbir/i, 29], [/mevsimlik/i, 22], [/vefat|ölüm belgesi|hayatını kaybet/i, 35], [/devamsız/i, 31], [/sosyal yardım|yardımlaşma|muhtaçlık/i, 30]];
+const ALAN17 = [['Aile', [['kiminle', 'Kiminle yaşıyor'], ['birliktelik', 'Anne-baba'], ['annehayat', 'Anne'], ['babahayat', 'Baba'], ['anneegitim', 'Annenin öğrenimi'], ['babaegitim', 'Babanın öğrenimi'], ['annemeslek', 'Annenin mesleği'], ['babameslek', 'Babanın mesleği'], ['kardes', 'Kardeş sayısı'], ['kacinci', 'Kaçıncı çocuk'], ['sehit', 'Şehit / gazi yakını']]],
+  ['Ev ve imkânlar', [['oda', 'Odası'], ['calismayeri', 'Çalışma yeri'], ['internet', 'İnternet'], ['cihaz', 'Bilgisayar / tablet'], ['maddi', 'Geçim durumu'], ['mevsimlik', 'Mevsimlik işçilik'], ['calisiyor', 'İşte çalışıyor'], ['ulasim', 'Okula ulaşım']]],
+  ['Sağlık ve özel durumlar', [['surekli', 'Süreğen hastalık'], ['surekliacik', 'Açıklama'], ['ilac', 'Okulda ilaç'], ['ilacacik', 'İlaç / saat'], ['alerji', 'Alerji'], ['duyu', 'Görme / işitme'], ['ozelegitim', 'Özel eğitim raporu'], ['ozelegitimacik', 'Rapor alanı'], ['ozelyetenek', 'Özel yetenek'], ['ruhsal', 'Ruhsal tanı / tedavi'], ['ruhsalacik', 'Açıklama'], ['ailesurekli', 'Ailede süreğen hastalık'], ['aileruhsal', 'Ailede ruhsal hastalık']]],
+  ['Öğrenciyi tanıma', [['ilgi', 'İlgi alanları'], ['sevdigi', 'Sevdiği dersler'], ['zorlandigi', 'Zorlandığı dersler'], ['hedef', 'Hedefi'], ['ekran', 'Ekran süresi'], ['okuma', 'Kitap okuma'], ['ozel', 'Öğretmenin bilmesi gereken'], ['iletisim', 'İletişim zamanı']]]];
+const ZORUNLU17 = [['kiminle', 'kiminle yaşadığı'], ['birliktelik', 'anne-baba birlikteliği'], ['annehayat', 'anne hayatta mı'], ['babahayat', 'baba hayatta mı'], ['anneegitim', 'annenin öğrenimi'], ['babaegitim', 'babanın öğrenimi'], ['kardes', 'kardeş sayısı'], ['maddi', 'geçim durumu'], ['surekli', 'süreğen hastalık'], ['ozelegitim', 'özel eğitim raporu'], ['iletisim', 'iletişim zamanı']];
+
+const rehberSube17 = () => (mfGet('ayar', 'rehber') || {}).sube || (SINIF === '6' ? '6A' : '');
+const obf17 = kim => { const l = mfRows().filter(r => r[1] === 'obf' && r[5] && r[5].kim === kim).sort((a, b) => (a[5].gonderim || 0) - (b[5].gonderim || 0)); return l.length ? l.at(-1)[5] : null; };
+const belgeler17 = kim => mfRows().filter(r => r[1] === 'obfbelge' && r[5] && r[5].kim === kim).map(r => r[5]).sort((a, b) => (a.tarih || 0) - (b.tarih || 0));
+const riskK17 = kim => mfGet('risk', kim) || { m: {}, ted: {}, oner: [], not: '' };
+const ogrler17 = () => { const s = rehberSube17(), c = cikar11(); return (S.ogrt ? S.ogrt.ogrenciler : []).filter(o => o[1] === s && !c.has(o[0])).sort((a, b) => +a[2] - +b[2]); };
+const deger17 = v => Array.isArray(v) ? v.join(', ') : (v == null ? '' : String(v));
+
+/* Formdan otomatik çıkan maddeler: {madde: 'gerekçe'} */
+function oto17(f) {
+  const o = {}; if (!f) return o; const az = /Okuryazar değil|İlkokul/, k = +f.kardes;
+  if (az.test(f.anneegitim || '')) o[1] = 'Annenin öğrenimi: ' + f.anneegitim; if (az.test(f.babaegitim || '')) o[2] = 'Babanın öğrenimi: ' + f.babaegitim;
+  if (f.kardes !== '' && f.kardes != null && k === 0) o[3] = 'Kardeşi yok'; if (k >= 5) o[4] = k + ' kardeş';
+  if (f.birliktelik === 'Ayrı yaşıyorlar') o[5] = 'Form: ayrı yaşıyorlar'; if (f.birliktelik === 'Boşanmışlar') o[6] = 'Form: boşanmışlar';
+  const ki = f.kiminle || '';
+  if (ki === 'Yalnızca annesiyle') o[7] = 'Form'; if (ki === 'Yalnızca babasıyla') o[8] = 'Form'; if (/Büyükanne/.test(ki)) o[13] = 'Form'; if (/Diğer akraba/.test(ki)) o[14] = 'Form';
+  if (/Koruyucu/.test(ki)) o[15] = 'Form'; if (/Sevgi evi|kurum/.test(ki)) o[16] = 'Form: ' + ki + ' (kurum bakımıysa 17. maddeyi işaretleyin)';
+  const an = f.annehayat === 'Hayatta değil', ba = f.babahayat === 'Hayatta değil';
+  if (an && ba) o[11] = 'Form'; else { if (an) o[9] = 'Form'; if (ba) o[10] = 'Form'; }
+  if (f.sehit === 'Şehit çocuğu') o[12] = 'Form';
+  if (f.ailesurekli === 'Var') o[18] = 'Form'; if (f.aileruhsal === 'Var') o[19] = 'Form'; if (f.mevsimlik === 'Evet') o[22] = 'Form';
+  if (f.ozelyetenek === 'Var') o[24] = 'Form'; if (f.ozelegitim === 'Var') o[25] = 'Form' + (f.ozelegitimacik ? ': ' + f.ozelegitimacik : '');
+  if (f.surekli === 'Var') o[26] = 'Form' + (f.surekliacik ? ': ' + f.surekliacik : ''); if (f.ruhsal === 'Var') o[27] = 'Form' + (f.ruhsalacik ? ': ' + f.ruhsalacik : '');
+  if (f.maddi === 'Ciddi maddi sıkıntı yaşıyoruz') o[30] = 'Form: ciddi maddi sıkıntı'; if (f.calisiyor === 'Evet') o[32] = 'Form: okul dışında çalışıyor';
+  return o;
+}
+/* Uygulama verisinden öneriler (öğretmen onaylamadan haritaya girmez) */
+function uygOner17(kim) {
+  const o = {}, d = (S.ogrt && S.ogrt.denemeler || []).filter(x => x[1] === kim && x[3] !== '' && !isNaN(+x[3]));
+  if (d.length >= 3) { const ort = Math.round(d.reduce((t, x) => t + +x[3], 0) / d.length); if (ort < 50) o[33] = `Uygulamadaki ${d.length} alıştırmanın ortalaması %${ort}`; }
+  const dav = typeof davRows16 === 'function' ? davRows16(kim).map(r => r[5]) : [];
+  if (dav.some(v => (v.maddeler || []).includes('a2'))) o[31] = 'Davranış dosyasında özürsüz devamsızlık kaydı';
+  const f = obf17(kim); if (f && f.maddi === 'Zaman zaman zorlanıyoruz') o[30] = 'Form: zaman zaman maddi zorluk';
+  return o;
+}
+function durum17(kim) {
+  const f = obf17(kim), R = riskK17(kim), oto = oto17(f), m = {};
+  RISK17.forEach(([k]) => { const karar = R.m[k]; if (karar === 1 || (karar !== 0 && oto[k])) m[k] = 1; });
+  const ks = Object.keys(m).map(Number), oner = Object.assign({}, uygOner17(kim)); (R.oner || []).forEach(x => { if (!(x.k in R.m)) oner[x.k] = x.g; }); Object.keys(oner).forEach(k => { if (k in R.m || m[k]) delete oner[k]; });
+  const grup = !f && !ks.length ? 'e' : ks.some(k => ONCELIK17.includes(k)) || ks.length >= 5 ? 'k' : ks.some(k => ONEMLI17.includes(k)) || ks.length >= 3 ? 't' : ks.length ? 'i' : 'y';
+  const eksik = f ? ZORUNLU17.filter(([a]) => !deger17(f[a])).map(x => x[1]) : ['bilgi formu'];
+  const belirtmedi = f ? ZORUNLU17.filter(([a]) => /Belirtmek istemiyorum/.test(deger17(f[a]))).map(x => x[1]) : [];
+  return { f, R, oto, m, ks, oner, grup, eksik, belirtmedi };
+}
+
+/* ---------- Sekme ---------- */
+SEKME11.splice(Math.max(SEKME11.findIndex(s => s[0] === 'dav') + 1, 0), 0, ['rehber', '🧭 Rehberlik (' + (rehberSube17() || 'sınıfım') + ')']);
+YENI11.push('rehber');
+EKRAN11.rehber = function () {
+  const sube = rehberSube17();
+  demo17();
+  if (!sube || sube.charAt(0) !== SINIF) return `<div class="card">${konus('dusun', `Rehberlik sınıfınız ${esc(sube || 'seçilmedi')}. Bu bölüm yalnızca rehberlik sınıfınızın düzeyindeki panelde açılır.`)}${subeSecim17()}</div>`;
+  if (V17.kim && ogrler17().some(o => o[0] === V17.kim)) return ogrEkran17();
+  if (V17.ekran === 'harita') return haritaEkran17();
+  return panoEkran17();
+};
+function subeSecim17() {
+  const s = rehberSube17();
+  return `<p class="note">Rehberlik sınıfınız: <select data-r17c="sube">${'ABCDEFGH'.split('').map(h => SINIF + h).map(x => `<option ${x === s ? 'selected' : ''}>${x}</option>`).join('')}</select></p>`;
+}
+function panoEkran17() {
+  const sube = rehberSube17(), l = ogrler17().map(o => [o, durum17(o[0])]), say = k => l.filter(x => x[1].grup === k).length, gelen = l.filter(x => x[1].f).length;
+  const msjVeli = V17.link ? `Sayın velimiz, ${sube} sınıfının rehber öğretmeni olarak çocuğunuzu daha iyi tanıyabilmek için öğrenci bilgi formunu doldurmanızı rica ederim. Form telefonda yaklaşık 5 dakika sürer: ${V17.link}` : '';
+  return `<div class="card">${konus('dusun', `Bu bölüm yalnızca <b>${esc(sube)}</b> içindir ve yalnızca sizde görünür. Veliler bağlantıdan bilgi formunu doldurur; risk maddeleri ve gruplar kendiliğinden çıkar, siz onaylarsınız.`)}
+    <div class="bar-row"><button class="btn blue sm" data-r17="link">🔗 Veli bağlantısı${V17.link ? 'nı yenile' : ''}</button><button class="btn alt sm" data-r17="harita">🗺️ Sınıf risk haritası</button>${subeSecim17()}</div>
+    ${V17.link ? `<div class="link17"><input readonly value="${esc(V17.link)}" onclick="this.select()"><button class="btn alt sm" data-r17="kopya:${esc(V17.link)}">Bağlantıyı kopyala</button><button class="btn alt sm" data-r17="kopya:${esc(msjVeli)}">Veli mesajını kopyala</button><button class="link" data-r17="yenilink">Yeni bağlantı üret</button> · <button class="link" data-r17="kapat">Bağlantıyı kapat</button></div>
+      <p class="note">Bağlantıyı yalnızca ${esc(sube)} velilerine (sınıf WhatsApp grubu ya da tek tek) gönderin. Form, öğrenci numarası ile adı soyadı sınıf listesiyle eşleşmezse kaydedilmez. Yeni bağlantı üretirseniz eskisi çalışmaz.</p>` : ''}
+    ${V17.msj ? `<p class="note">${esc(V17.msj)}</p>` : ''}</div>
+    <div class="grp17">${['k', 't', 'i', 'y', 'e'].map(g => `<div class="g17 g-${g}"><b>${say(g)}</b><span>${GRUP17[g][0]}</span></div>`).join('')}<div class="g17"><b>${gelen}/${l.length}</b><span>Form geldi</span></div></div>
+    <div class="card tw15"><table class="ytab t15"><thead><tr><th>No</th><th>Öğrenci</th><th>Form</th><th>Risk maddeleri</th><th>Grup</th><th>Eksik / öneri</th></tr></thead><tbody>
+    ${l.map(([o, d]) => `<tr><td>${esc(o[2])}</td><td class="ad15"><button class="link" data-r17="ac:${esc(o[0])}">${esc(o[3] + ' ' + o[4])}</button></td>
+      <td>${d.f ? '✓ ' + new Date(d.f.gonderim).toLocaleDateString('tr-TR') : '<span class="note">—</span>'}</td>
+      <td>${d.ks.map(k => `<span class="chip17" title="${esc(RAD17[k])}">${k}</span>`).join('')}</td><td><span class="gc17 g-${d.grup}">${GRUP17[d.grup][0]}</span></td>
+      <td><small>${d.f && d.eksik.length ? 'Eksik: ' + esc(d.eksik.join(', ')) : ''}${Object.keys(d.oner).length ? `${d.f && d.eksik.length ? '<br>' : ''}🔎 ${Object.keys(d.oner).length} öneri bekliyor` : ''}</small></td></tr>`).join('') || '<tr><td colspan="6">Bu şubenin listesi yok. Çizelgeler → Sınıf listeleri bölümünden ekleyin.</td></tr>'}</tbody></table></div>
+    <p class="note">Gruplar: <b>Öncelikli takip</b> koruyucu tedbir, aile içi şiddet, kurum bakımı gibi maddelerden biri ya da 5+ madde; <b>Yakın takip</b> önemli maddelerden biri ya da 3+ madde; <b>İzleme</b> 1–2 madde. Son karar sizindir: öğrencinin sayfasında her maddeyi açıp kapatabilirsiniz.</p>`;
+}
+function ogrEkran17() {
+  const o = ogrler17().find(x => x[0] === V17.kim), d = durum17(o[0]), R = d.R, bl = belgeler17(o[0]);
+  const madde = RISK17.map(([k, ad, kume]) => { const on = !!d.m[k], kay = R.m[k] === 1 ? 'Öğretmen' : R.m[k] === 0 ? (d.oto[k] ? 'Öğretmen kapattı' : '') : d.oto[k] ? d.oto[k] : '';
+    return `<label class="m17 ${on ? 'on' : ''}"><input type="checkbox" data-r17c="m:${k}" ${on ? 'checked' : ''}><span><b>${k}.</b> ${esc(ad)}${kay ? `<small>${esc(kay)}</small>` : ''}</span></label>`; });
+  const kumeler = Object.keys(KUME17).map(km => `<div class="k17"><h4>${KUME17[km]}</h4>${RISK17.map((r, i) => r[2] === km ? madde[i] : '').join('')}</div>`).join('');
+  const oner = Object.entries(d.oner);
+  return `<div class="card"><div class="olc11b"><button class="link" data-r17="geri">← ${esc(o[1])} listesi</button><small>${esc(o[1])} · No ${esc(o[2])}</small></div>
+    <h2 style="margin:6px 0">${esc(o[3] + ' ' + o[4])} <span class="gc17 g-${d.grup}">${GRUP17[d.grup][0]}</span></h2>${GRUP17[d.grup][1] ? `<p class="note">${GRUP17[d.grup][1]}</p>` : ''}
+    ${d.eksik.length ? `<p class="uyari17">Eksik bilgi: ${esc(d.eksik.join(', '))}. Veli görüşmesinde tamamlayabilir ya da belge ekleyebilirsiniz.</p>` : ''}${d.belirtmedi.length ? `<p class="note">Velinin belirtmek istemediği: ${esc(d.belirtmedi.join(', '))}</p>` : ''}
+    ${V17.msj ? `<p class="note">${esc(V17.msj)}</p>` : ''}</div>
+    ${oner.length ? `<div class="card oneri16"><b>🔎 Onay bekleyen öneriler</b>${oner.map(([k, g]) => `<div class="on17"><span><b>${k}. ${esc(RAD17[k])}</b><small>${esc(g)}</small></span><span><button class="btn blue sm" data-r17="kabul:${k}">Haritaya ekle</button><button class="btn alt sm" data-r17="red:${k}">Uygun değil</button></span></div>`).join('')}</div>` : ''}
+    <div class="card"><h3>Sınıf risk haritası maddeleri</h3><p class="note">Formdan gelenler kendiliğinden işaretlenir. Aile içi şiddet, bağımlılık, cezai hüküm, tedbir kararı, devamsızlık ve akran grubu gibi maddeleri veli formunda sormuyoruz; bunları siz, gözleminize ve resmî bilgiye göre işaretleyin.</p><div class="kumeler17">${kumeler}</div></div>
+    ${d.ks.length ? `<div class="card"><h3>Tedbirler</h3>${d.ks.map(k => { const t = (R.ted || {})[k] || {}; return `<div class="t17"><label><input type="checkbox" data-r17c="ted:${k}" ${t.ok ? 'checked' : ''}> <b>${k}. ${esc(RAD17[k])}</b></label><small>${esc(TEDBIR17[k] || '')}</small><input type="text" data-r17c="tnot:${k}" value="${esc(t.not || '')}" placeholder="Yapılan / planlanan, tarih"></div>`; }).join('')}</div>` : ''}
+    <div class="card"><h3>Belgeler</h3><p class="note">Sağlık raporu, RAM raporu, mahkeme kararı ya da kâğıt bilgi formunun fotoğrafını ekleyin. Fotoğraftaki yazı bu cihazda okunur (internete gönderilmez) ve ilgili risk maddeleri öneri olarak gelir. Belge sizin Drive'ınızda öğrencinin klasörüne kaydedilir.</p>
+      <div class="bar-row"><label class="btn blue sm" for="belge17">📷 Belge / fotoğraf ekle</label><input type="file" id="belge17" accept="image/*,application/pdf" capture="environment" hidden></div>
+      ${V17.yuk ? `<p class="note">${esc(V17.yuk)}</p>` : ''}
+      ${bl.length ? `<table class="ytab"><tbody>${bl.map(b => `<tr><td>${b.kaynak === 'veli' ? '👪 Veli' : '🧑‍🏫 Siz'}</td><td>${esc(b.ad)}</td><td>${new Date(b.tarih).toLocaleDateString('tr-TR')}</td><td><button class="link" data-r17="bac:${esc(b.id)}">Aç</button>${/^image/.test(b.mime) ? ` · <button class="link" data-r17="boku:${esc(b.id)}">🔎 Yazıyı oku</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="note">Belge yok.</p>'}
+      ${(R.ocr || []).length ? `<details><summary>Okunan metinler (${R.ocr.length})</summary>${R.ocr.map(x => `<p><b>${esc(x.ad)}</b><br><small>${esc(x.metin)}</small></p>`).join('')}</details>` : ''}</div>
+    <div class="card"><h3>Öğretmen notu</h3><textarea data-r17c="not" rows="3" style="width:100%">${esc(R.not || '')}</textarea><div class="bar-row"><button class="btn blue sm" data-r17="kaydet">Kaydet</button></div></div>
+    <div class="card"><div class="olc11b"><h3>Öğrenci bilgi formu</h3><span>${d.f ? `<button class="btn alt sm" data-r17="obfword">📄 Word</button> <button class="btn alt sm" data-r17="obfyaz">🖨️ Yazdır</button>` : ''}</span></div>
+      ${d.f ? obfHtml17(o, d.f) : '<p class="note">Veli henüz formu doldurmadı. Veli görüşmesinde bağlantıyı birlikte açıp doldurabilirsiniz.</p>'}</div>`;
+}
+function obfB17(o, f) {
+  const a = mfAyar(), P = [['t', [['Öğrencinin adı soyadı', o[3] + ' ' + o[4]], ['Sınıfı / No', o[1] + ' / ' + o[2]], ['Formu dolduran', deger17(f.veliad) + ' (' + deger17(f.yakinlik) + ')'], ['Gönderim tarihi', new Date(f.gonderim).toLocaleDateString('tr-TR')]]]];
+  ALAN17.forEach(([bas, al]) => { const r = al.filter(([k]) => deger17(f[k])).map(([k, ad]) => [ad, deger17(f[k])]); if (r.length) { P.push(['p', bas, { b: 1 }]); P.push(['t', r]); } });
+  P.push(['p', 'Veli, aydınlatma metnini okuyup açık rıza vererek formu elektronik ortamda göndermiştir.', {}]);
+  return { okul: a.okul || '................................ Ortaokulu', baslik: 'ÖĞRENCİ BİLGİ FORMU', P };
+}
+const obfHtml17 = (o, f) => belgeHtml16(obfB17(o, f));
+function haritaB17() {
+  const a = mfAyar(), sube = rehberSube17(), l = ogrler17().map(o => [o, durum17(o[0])]);
+  const rows = [['No', 'Risk etkeni', 'Sayı', 'Öğrenciler (okul no)']].concat(RISK17.map(([k, ad]) => { const ol = l.filter(x => x[1].m[k]); return [String(k), ad, String(ol.length || ''), ol.map(x => x[0][2]).join(', ')]; }));
+  const P = [['t', [['Okul', a.okul || ''], ['Sınıf / Şube', sube], ['Öğrenci sayısı', String(l.length)], ['Formu gelen', String(l.filter(x => x[1].f).length)], ['Eğitim öğretim yılı', egitimYili()]]], ['t', rows]];
+  P.push(['p', 'Risk grupları', { b: 1 }]); P.push(['t', [['Grup', 'Öğrenciler (okul no)']].concat(['k', 't', 'i', 'e'].map(g => [GRUP17[g][0], l.filter(x => x[1].grup === g).map(x => x[0][2]).join(', ')]))]);
+  P.push(['p', 'Not: Harita gizlidir; yalnızca okul rehberlik servisine teslim edilir. Öğrenciler okul numarasıyla belirtilmiştir.', {}]);
+  P.push(['imza', [[a.ogretmen || '........................', sube + ' Sınıf Rehber Öğretmeni'], ['........................', 'Okul Rehber Öğretmeni']]]);
+  return { okul: a.okul || '................................ Ortaokulu', baslik: 'SINIF RİSK HARİTASI', P };
+}
+function haritaEkran17() {
+  return `<div class="card yazma8"><div class="olc11b"><button class="link" data-r17="pano">← Rehberlik</button></div><div class="bar-row"><button class="btn blue" data-r17="hyaz">🖨️ Yazdır</button><button class="btn alt" data-r17="hword">📄 Word olarak indir</button></div>
+    <p class="note">Resmî formdaki 35 madde. Öğrenciler okul numarasıyla yazılır; adlı liste gerekiyorsa her öğrencinin sayfasından Word alabilirsiniz.</p></div>${belgeHtml16(haritaB17())}`;
+}
+
+/* ---------- Kaydetme ---------- */
+function formOku17() {
+  const R = JSON.parse(JSON.stringify(riskK17(V17.kim))); R.ted = R.ted || {};
+  M.querySelectorAll('[data-r17c^="ted:"]').forEach(i => { const k = i.dataset.r17c.slice(4); (R.ted[k] = R.ted[k] || {}).ok = i.checked; });
+  M.querySelectorAll('[data-r17c^="tnot:"]').forEach(i => { const k = i.dataset.r17c.slice(5); (R.ted[k] = R.ted[k] || {}).not = i.value.slice(0, 300); });
+  const n = M.querySelector('[data-r17c="not"]'); if (n) R.not = n.value.slice(0, 3000);
+  return R;
+}
+async function kaydet17(R, msj) { V17.msj = ''; await mfKaydet('risk', V17.kim, R, msj || 'Kaydedildi.'); V17.msj = MF.msj; mfTazele11(); }
+
+/* ---------- Belge yükleme + cihazda metin okuma ---------- */
+let tess17 = null;
+function tesseract17() {
+  if (tess17) return tess17;
+  return tess17 = new Promise((ok, no) => { if (window.Tesseract) return ok(window.Tesseract); const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload = () => ok(window.Tesseract); s.onerror = () => { tess17 = null; no(new Error('Metin okuma aracı yüklenemedi.')); }; document.head.appendChild(s); });
+}
+async function oku17(dataUrl, ad) {
+  V17.yuk = 'Yazı okunuyor (ilk seferde dil dosyası indirilir, 20–40 sn sürebilir)…'; mfTazele11();
+  try {
+    const T = await tesseract17(), r = await T.recognize(dataUrl, 'tur'), metin = (r.data.text || '').replace(/\s+/g, ' ').trim();
+    const bul = [...new Set(OCR17.filter(([re]) => re.test(metin)).map(x => x[1]))];
+    const R = JSON.parse(JSON.stringify(riskK17(V17.kim))); R.oner = (R.oner || []).filter(x => !bul.includes(x.k)).concat(bul.map(k => ({ k, g: 'Belgeden: ' + ad })));
+    R.ocr = (R.ocr || []).filter(x => x.ad !== ad).concat([{ ad, tarih: Date.now(), metin: metin.slice(0, 1500) }]).slice(-8);
+    V17.yuk = metin ? (bul.length ? `Belge okundu: ${bul.length} madde öneri olarak eklendi.` : 'Belge okundu; risk maddesiyle eşleşen ifade bulunmadı. Gerekirse maddeleri elle işaretleyin.') : 'Belgede okunabilir yazı bulunamadı.';
+    await kaydet17(R, 'Belge okundu.');
+  } catch (e) { V17.yuk = (e.message || String(e)) + ' Maddeleri elle işaretleyebilirsiniz.'; mfTazele11(); }
+}
+async function belgeYukle17(f) {
+  const o = ogrler17().find(x => x[0] === V17.kim); if (!o) return;
+  V17.yuk = 'Belge hazırlanıyor…'; mfTazele11();
+  try {
+    const { veri, mime } = await kucult16(f), ad = `${o[1]}-${o[2]} ${o[3]} ${o[4]} - rehberlik - ${bugun16()} - ${f.name}`.slice(0, 120);
+    V17.yuk = 'Drive\'a kaydediliyor…'; mfTazele11();
+    const r = await api('rehberBelgeYukle', S.ogrtSifre, o[0], ad, veri.split(',')[1], mime);
+    (S.maarif = mfRows()).push([Date.now(), 'obfbelge', o[0] + '|' + r.id, '', o[1], { kim: o[0], id: r.id, ad, mime, kaynak: 'ogretmen', tarih: Date.now() }]);
+    if (/^image/.test(mime)) { V17.belgeAc[r.id] = veri; return oku17(veri, ad); }
+    V17.yuk = 'Belge eklendi. (PDF içindeki yazı okunmaz; maddeleri elle işaretleyin.)'; mfTazele11();
+  } catch (e) { V17.yuk = 'Yüklenemedi: ' + (e.message || e); mfTazele11(); }
+}
+async function belgeGetir17(id) {
+  if (V17.belgeAc[id]) return V17.belgeAc[id];
+  const r = await api('davFotoGetir', S.ogrtSifre, id); if (!r.mime.startsWith('image/')) { window.open(r.url, '_blank'); return null; }
+  return V17.belgeAc[id] = 'data:' + r.mime + ';base64,' + r.veri;
+}
+
+/* ---------- Olaylar ---------- */
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-r17]'); if (!b) return; ev.preventDefault();
+  const [a, x] = b.dataset.r17.split(/:(.*)/s);
+  if (a === 'ac') { V17.kim = x; V17.msj = ''; V17.yuk = ''; }
+  else if (a === 'geri' || a === 'pano') { V17.kim = null; V17.ekran = 'pano'; V17.msj = ''; }
+  else if (a === 'harita') { V17.ekran = 'harita'; V17.kim = null; }
+  else if (a === 'link' || a === 'yenilink' || a === 'kapat') {
+    if (a === 'yenilink' && !confirm('Yeni bağlantı üretilsin mi? Velilere gönderdiğiniz eski bağlantı çalışmayı bırakır.')) return;
+    if (a === 'kapat' && !confirm('Bağlantı kapatılsın mı? Veliler formu dolduramaz; istediğinizde yeniden açabilirsiniz.')) return;
+    try { const r = await api('veliLinki', S.ogrtSifre, rehberSube17(), a === 'yenilink' ? true : a === 'kapat' ? 'kapat' : false); V17.link = r.url; V17.msj = a === 'kapat' ? 'Bağlantı kapatıldı.' : ''; }
+    catch (e) { V17.msj = 'Bağlantı alınamadı: ' + (e.message || e); }
+  }
+  else if (a === 'kopya') { try { await navigator.clipboard.writeText(x); V17.msj = 'Kopyalandı.'; } catch (e) { V17.msj = 'Kopyalanamadı; metni seçip kopyalayın.'; } }
+  else if (a === 'kabul' || a === 'red') { const R = formOku17(); R.m = Object.assign({}, R.m, { [x]: a === 'kabul' ? 1 : 0 }); R.oner = (R.oner || []).filter(y => String(y.k) !== x); return kaydet17(R, a === 'kabul' ? 'Madde haritaya eklendi.' : 'Öneri kapatıldı.'); }
+  else if (a === 'kaydet') return kaydet17(formOku17());
+  else if (a === 'bac') { try { const u = await belgeGetir17(x); if (u) { const w = window.open(); if (w) w.document.write(`<img src="${u}" style="max-width:100%">`); } } catch (e) { V17.yuk = 'Belge açılamadı: ' + (e.message || e); } }
+  else if (a === 'boku') { try { const u = await belgeGetir17(x); const bl = belgeler17(V17.kim).find(y => y.id === x); if (u) return oku17(u, bl ? bl.ad : x); } catch (e) { V17.yuk = 'Belge açılamadı: ' + (e.message || e); } }
+  else if (a === 'obfyaz' || a === 'hyaz') return mfYazdir('.belge16');
+  else if (a === 'obfword') { const o = ogrler17().find(y => y[0] === V17.kim); indir(belgeDocx16([obfB17(o, obf17(o[0]))]), dosyaAdi(`${o[1]}-${o[2]} ${o[3]} ${o[4]} - öğrenci bilgi formu`) + '.docx'); return; }
+  else if (a === 'hword') { indir(belgeDocx16([haritaB17()]), dosyaAdi(`${rehberSube17()} sınıf risk haritası`) + '.docx'); return; }
+  mfTazele11();
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'belge17' && t.files[0]) { const f = t.files[0]; t.value = ''; return belgeYukle17(f); }
+  const c = t.dataset && t.dataset.r17c; if (!c) return;
+  if (c === 'sube') return mfKaydet('ayar', 'rehber', { sube: t.value }, 'Rehberlik sınıfı kaydedildi.');
+  if (c.startsWith('m:')) { const k = c.slice(2), R = formOku17(), d = durum17(V17.kim); R.m = Object.assign({}, R.m); if (t.checked === !!d.oto[k]) delete R.m[k]; else R.m[k] = t.checked ? 1 : 0; R.oner = (R.oner || []).filter(y => String(y.k) !== k); return kaydet17(R, 'Madde güncellendi.'); }
+  if (c.startsWith('ted:')) return kaydet17(formOku17(), 'Tedbir kaydedildi.');
+});
+
+/* ---------- Tanıtım sürümü ---------- */
+function demo17() {
+  if (typeof MOCK === 'undefined' || V17.demo || !S.maarif) return; V17.demo = 1;
+  const l = ogrler17(); if (!l.length || mfRows().some(r => r[1] === 'obf')) return;
+  const ornek = [
+    { kiminle: 'Anne ve babasıyla', birliktelik: 'Birlikte yaşıyorlar', annehayat: 'Hayatta', babahayat: 'Hayatta', anneegitim: 'Lise', babaegitim: 'Önlisans / Lisans', kardes: '1', maddi: 'Geçimimizi rahat sağlıyoruz', surekli: 'Yok', ozelegitim: 'Yok', iletisim: 'Hafta içi akşam', ilgi: 'Futbol, resim' },
+    { kiminle: 'Yalnızca annesiyle', birliktelik: 'Boşanmışlar', annehayat: 'Hayatta', babahayat: 'Hayatta', anneegitim: 'İlkokul', babaegitim: 'Ortaokul', kardes: '2', maddi: 'Zaman zaman zorlanıyoruz', surekli: 'Yok', ozelegitim: 'Yok', iletisim: 'Cumartesi' },
+    { kiminle: 'Anne ve babasıyla', birliktelik: 'Birlikte yaşıyorlar', annehayat: 'Hayatta', babahayat: 'Hayatta', anneegitim: 'İlkokul', babaegitim: 'İlkokul', kardes: '5', maddi: 'Ciddi maddi sıkıntı yaşıyoruz', mevsimlik: 'Evet', surekli: 'Var', surekliacik: 'Astım (spreyi çantasında)', ozelegitim: 'Yok', iletisim: '' },
+    { kiminle: 'Anne ve babasıyla', birliktelik: 'Birlikte yaşıyorlar', annehayat: 'Hayatta', babahayat: 'Hayatta', anneegitim: 'Önlisans / Lisans', babaegitim: 'Lise', kardes: '0', maddi: 'Geçimimizi rahat sağlıyoruz', surekli: 'Yok', ozelegitim: 'Var', ozelegitimacik: 'Öğrenme güçlüğü', iletisim: 'Her gün 18.00 sonrası' },
+    { kiminle: 'Büyükanne / büyükbabasıyla', birliktelik: 'Ayrı yaşıyorlar', annehayat: 'Hayatta', babahayat: 'Hayatta değil', anneegitim: 'Ortaokul', babaegitim: '', kardes: '1', maddi: 'Belirtmek istemiyorum', surekli: 'Yok', ozelegitim: 'Yok' }];
+  ornek.forEach((v, i) => { const o = l[i]; if (o) S.maarif.push([Date.now(), 'obf', o[0] + '|' + i, '', o[1], Object.assign({ no: o[2], ograd: o[3] + ' ' + o[4], veliad: 'Örnek Veli', yakinlik: i % 2 ? 'Babası' : 'Annesi', kim: o[0], sube: o[1], gonderim: Date.now() - i * 864e5 }, v)]); });
+}
+if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
+  veliLinki(s, sube, y) { return { url: y === 'kapat' ? '' : 'https://script.google.com/macros/s/ORNEK/exec?s=' + String(sube).charAt(0) + '&veli=ornekbaglanti' }; },
+  rehberBelgeYukle(s, kim, ad, b64, mime) { return this.davFotoYukle(s, kim, ad, b64, mime); }
 });
 
 

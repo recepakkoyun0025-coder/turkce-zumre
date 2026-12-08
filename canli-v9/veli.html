@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Öğrenci Bilgi Formu</title>
+<style>
+:root{--lac:#2d3a8c;--zemin:#f4f6fb;--kenar:#d5d9ef;--yazi:#1d2340;--ok:#1f7a4d;--hata:#a3271a}
+*{box-sizing:border-box}body{margin:0;background:var(--zemin);font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif;color:var(--yazi)}
+header{background:var(--lac);color:#fff;padding:18px 16px 22px}header h1{margin:0;font-size:21px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+main{max-width:720px;margin:-12px auto 40px;padding:0 12px}
+section{background:#fff;border:1px solid var(--kenar);border-radius:14px;padding:16px;margin:12px 0}
+section h2{margin:0 0 4px;font-size:17px;color:var(--lac)}section>p.n{margin:0 0 10px;color:#5b6180;font-size:14px}
+label.s{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;padding:9px 11px;border:1.5px solid #c9cfe6;border-radius:10px;background:#fff}
+textarea{min-height:64px}
+.sec{display:flex;flex-wrap:wrap;gap:6px}.sec label{display:flex;align-items:center;gap:6px;border:1.5px solid #c9cfe6;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14.5px;background:#fff}
+.sec input{margin:0}.sec label:has(input:checked){border-color:var(--lac);background:#eef0fb;font-weight:700}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.iki{grid-template-columns:1fr}}
+.kvkk{font-size:14px;background:#f8f9fd;border-radius:10px;padding:10px 12px;max-height:260px;overflow:auto;border:1px solid #e2e5f2}
+.onay{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:700}.onay input{width:22px;height:22px;flex:none;margin-top:2px}
+button.ana{width:100%;padding:14px;border:0;border-radius:12px;background:var(--lac);color:#fff;font:700 17px inherit;cursor:pointer;margin-top:8px}
+button.ana:disabled{opacity:.6}
+.msj{padding:12px 14px;border-radius:10px;margin:10px 0;font-weight:700}.msj.ok{background:#e4f5ec;color:var(--ok)}.msj.h{background:#fde4e1;color:var(--hata)}
+.gizli{display:none}small.n{color:#5b6180}
+</style></head><body>
+<header><h1>Öğrenci Bilgi Formu</h1><p id="ust">Sınıf rehber öğretmeni için · yükleniyor…</p></header>
+<main>
+<div id="sonuc"></div>
+<form id="f" autocomplete="off">
+<section><h2>1. Öğrenci</h2><p class="n">Formun doğru öğrenciye kaydedilmesi için okul numarasını ve adı soyadını e-Okul'daki gibi yazın.</p>
+ <div class="iki"><div><label class="s">Öğrencinin okul numarası *</label><input type="number" name="no" required inputmode="numeric"></div>
+ <div><label class="s">Öğrencinin adı soyadı *</label><input type="text" name="ograd" required></div></div>
+ <div class="iki"><div><label class="s">Formu dolduran *</label><input type="text" name="veliad" required placeholder="Adınız soyadınız"></div>
+ <div><label class="s">Öğrenciye yakınlığınız *</label><select name="yakinlik" required><option value="">Seçin</option><option>Annesi</option><option>Babası</option><option>Vasisi</option><option>Diğer yakını</option></select></div></div>
+</section>
+<section><h2>2. Aile</h2>
+ <label class="s">Öğrenci kiminle yaşıyor? *</label><div class="sec" data-r="kiminle" data-z="1">Anne ve babasıyla|Yalnızca annesiyle|Yalnızca babasıyla|Annesi ve babası dönüşümlü|Büyükanne / büyükbabasıyla|Diğer akrabalarıyla|Koruyucu aile yanında|Sevgi evi / kurum bakımında</div>
+ <label class="s">Anne ve babanın birliktelik durumu</label><div class="sec" data-r="birliktelik">Birlikte yaşıyorlar|Ayrı yaşıyorlar|Boşanmışlar|Belirtmek istemiyorum</div>
+ <div class="iki"><div><label class="s">Anne</label><div class="sec" data-r="annehayat">Hayatta|Hayatta değil</div></div><div><label class="s">Baba</label><div class="sec" data-r="babahayat">Hayatta|Hayatta değil</div></div></div>
+ <div class="iki"><div><label class="s">Annenin öğrenim durumu</label><select name="anneegitim"><option value="">Seçin</option><option>Okuryazar değil</option><option>İlkokul</option><option>Ortaokul</option><option>Lise</option><option>Önlisans / Lisans</option><option>Lisansüstü</option></select></div>
+ <div><label class="s">Babanın öğrenim durumu</label><select name="babaegitim"><option value="">Seçin</option><option>Okuryazar değil</option><option>İlkokul</option><option>Ortaokul</option><option>Lise</option><option>Önlisans / Lisans</option><option>Lisansüstü</option></select></div></div>
+ <div class="iki"><div><label class="s">Annenin mesleği</label><input type="text" name="annemeslek"></div><div><label class="s">Babanın mesleği</label><input type="text" name="babameslek"></div></div>
+ <div class="iki"><div><label class="s">Kardeş sayısı (kendisi hariç)</label><input type="number" name="kardes" min="0" max="20"></div><div><label class="s">Kaçıncı çocuk?</label><input type="number" name="kacinci" min="1" max="20"></div></div>
+ <label class="s">Şehit / gazi yakını</label><div class="sec" data-r="sehit">Hayır|Şehit çocuğu|Gazi çocuğu</div>
+</section>
+<section><h2>3. Ev ve imkânlar</h2>
+ <label class="s">Öğrencinin odası</label><div class="sec" data-r="oda">Kendi odası var|Kardeşiyle paylaşıyor|Ayrı odası yok</div>
+ <label class="s">Evde ders çalışabileceği sessiz bir yer var mı?</label><div class="sec" data-r="calismayeri">Var|Yok</div>
+ <div class="iki"><div><label class="s">Evde internet</label><div class="sec" data-r="internet">Var|Yok</div></div><div><label class="s">Bilgisayar / tablet</label><div class="sec" data-r="cihaz">Var|Yok</div></div></div>
+ <label class="s">Ailenin geçim durumu</label><div class="sec" data-r="maddi">Geçimimizi rahat sağlıyoruz|Zaman zaman zorlanıyoruz|Ciddi maddi sıkıntı yaşıyoruz|Belirtmek istemiyorum</div>
+ <label class="s">Aile mevsimlik tarım işçiliği yapıyor mu?</label><div class="sec" data-r="mevsimlik">Hayır|Evet</div>
+ <label class="s">Öğrenci okul dışında bir işte çalışıyor mu?</label><div class="sec" data-r="calisiyor">Hayır|Evet</div>
+ <label class="s">Okula nasıl geliyor?</label><div class="sec" data-r="ulasim">Yürüyerek|Servisle|Toplu taşımayla|Ailesi getiriyor</div>
+</section>
+<section><h2>4. Sağlık ve özel durumlar</h2><p class="n">Bu bilgiler yalnızca öğretmenin acil durumda doğru davranabilmesi ve öğrencinize uygun destek planlanabilmesi içindir.</p>
+ <label class="s">Sürekli (süreğen) bir hastalığı var mı?</label><div class="sec" data-r="surekli">Yok|Var</div><input type="text" name="surekliacik" class="gizli" data-g="surekli" placeholder="Hastalığın adı ve dikkat edilmesi gerekenler">
+ <label class="s">Okulda kullanması gereken ilaç</label><div class="sec" data-r="ilac">Yok|Var</div><input type="text" name="ilacacik" class="gizli" data-g="ilac" placeholder="İlaç ve kullanım saati">
+ <label class="s">Alerjisi (besin, ilaç vb.)</label><input type="text" name="alerji" placeholder="Yoksa boş bırakın">
+ <label class="s">Görme / işitme</label><div class="sec" data-c="duyu">Gözlük kullanıyor|İşitme cihazı kullanıyor|Ön sırada oturması gerekiyor</div>
+ <label class="s">Özel eğitim (RAM) raporu var mı?</label><div class="sec" data-r="ozelegitim">Yok|Var|Değerlendirme sürecinde</div><input type="text" name="ozelegitimacik" class="gizli" data-g="ozelegitim" placeholder="Raporun alanı (isteğe bağlı)">
+ <label class="s">Özel yetenek tanısı (BİLSEM vb.)</label><div class="sec" data-r="ozelyetenek">Yok|Var</div>
+ <label class="s">Psikolojik / ruhsal bir tanı ya da tedavi süreci</label><div class="sec" data-r="ruhsal">Yok|Var|Belirtmek istemiyorum</div><input type="text" name="ruhsalacik" class="gizli" data-g="ruhsal" placeholder="Öğretmenin bilmesi gereken kadarıyla (isteğe bağlı)">
+ <label class="s">Ailede sürekli hastalığı olan biri var mı?</label><div class="sec" data-r="ailesurekli">Yok|Var|Belirtmek istemiyorum</div>
+ <label class="s">Ailede ruhsal hastalığı olan biri var mı?</label><div class="sec" data-r="aileruhsal">Yok|Var|Belirtmek istemiyorum</div>
+</section>
+<section><h2>5. Öğrencimizi tanıyalım</h2>
+ <label class="s">İlgi alanları, hobileri</label><input type="text" name="ilgi">
+ <div class="iki"><div><label class="s">En sevdiği dersler</label><input type="text" name="sevdigi"></div><div><label class="s">Zorlandığı dersler</label><input type="text" name="zorlandigi"></div></div>
+ <label class="s">Gelecekle ilgili hayali, hedefi</label><input type="text" name="hedef">
+ <div class="iki"><div><label class="s">Günlük ekran süresi (telefon, tablet, TV)</label><select name="ekran"><option value="">Seçin</option><option>1 saatten az</option><option>1–2 saat</option><option>2–4 saat</option><option>4 saatten fazla</option></select></div>
+ <div><label class="s">Kitap okuma alışkanlığı</label><select name="okuma"><option value="">Seçin</option><option>Her gün okur</option><option>Haftada birkaç gün</option><option>Nadiren</option><option>Okumaz</option></select></div></div>
+ <label class="s">Öğretmenin bilmesini istediğiniz başka bir durum</label><textarea name="ozel"></textarea>
+ <label class="s">Sizinle iletişim için uygun gün / saat</label><input type="text" name="iletisim" placeholder="Örn. hafta içi 18.00'den sonra">
+</section>
+<section><h2>6. Belgeler (isteğe bağlı)</h2><p class="n">Sağlık raporu, RAM raporu gibi öğretmenin bilmesi gereken bir belge varsa fotoğrafını ya da PDF'ini ekleyebilirsiniz (en fazla 3 dosya).</p>
+ <input type="file" id="belge" accept="image/*,application/pdf" multiple>
+</section>
+<section><h2>7. Kişisel verilerin korunması</h2>
+ <div class="kvkk" id="kvkk"></div>
+ <label class="onay"><input type="checkbox" id="onay" required> Aydınlatma metnini okudum; yukarıda verdiğim bilgilerin, sağlık bilgileri dahil, belirtilen amaçla işlenmesine açık rıza veriyorum.</label>
+ <button class="ana" type="submit" id="gonder">Formu gönder</button>
+ <p><small class="n">Gönderdiğiniz bilgiler bu sayfada yeniden gösterilmez. Değişiklik olursa formu yeniden doldurabilirsiniz; en son gönderilen form geçerli olur.</small></p>
+</section>
+</form>
+</main>
+<script>window.google={script:{run:(function(){const mk=(ok,no)=>new Proxy({},{get:(t,k)=>k==='withSuccessHandler'?f=>mk(f,no):k==='withFailureHandler'?f=>mk(ok,f):(fn,a)=>setTimeout(()=>{try{const r=({veliBilgi:()=>({sube:'6A',okul:'Örnek Ortaokulu',ogretmen:'Örnek Öğretmen'}),veliKaydet:(t,v)=>{if(!v.no||!v.ograd)throw new Error('Öğrenci numarasını ve adını soyadını yazın.');return{ok:true,ad:String(v.ograd).toLocaleUpperCase('tr')}},veliBelge:()=>({ok:true})})[fn](...a);ok&&ok(r)}catch(e){no&&no(e)}},400)});return mk()})()}};</script><script>
+const G = '6', T = 'ornek';
+const cagir = (fn, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e)))).veliCagir(fn, a, G));
+document.querySelectorAll('[data-r],[data-c]').forEach(d => { const r = d.dataset.r, c = d.dataset.c; d.innerHTML = d.textContent.trim().split('|').map(v => `<label><input type="${r ? 'radio' : 'checkbox'}" name="${r || c}" value="${v}" ${r && d.dataset.z ? 'required' : ''}> ${v}</label>`).join(''); });
+document.addEventListener('change', e => { const n = e.target.name; document.querySelectorAll(`[data-g="${n}"]`).forEach(i => i.classList.toggle('gizli', !/^Var|Değerlendirme/.test(e.target.value))); });
+const msj = (t, ok) => { document.getElementById('sonuc').innerHTML = `<div class="msj ${ok ? 'ok' : 'h'}">${t}</div>`; window.scrollTo(0, 0); };
+cagir('veliBilgi', T).then(b => {
+  document.getElementById('ust').textContent = `${b.okul || 'Okulumuz'} · ${b.sube} sınıfı · sınıf rehber öğretmeni ${b.ogretmen || ''}`;
+  document.getElementById('kvkk').innerHTML = `<b>Aydınlatma metni</b><p>Bu form, ${b.okul || 'okulumuz'} ${b.sube} sınıfının sınıf rehber öğretmeni ${b.ogretmen || ''} tarafından, Millî Eğitim Bakanlığı Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği kapsamındaki sınıf rehberliği çalışmaları (öğrenciyi tanıma, öğrenci bilgi formu, sınıf risk haritası ve gerekli destek ile tedbirlerin planlanması) için hazırlanmıştır.</p>
+  <p>Toplanan bilgiler: öğrencinin ve ailenin kimlik ve aile bilgileri, ev ve imkân bilgileri, sağlık ve özel eğitim bilgileri ile isteğe bağlı olarak eklenen belgeler. Sağlık bilgileri özel nitelikli kişisel veridir ve yalnızca açık rızanızla işlenir.</p>
+  <p>Bilgiler, sınıf rehber öğretmeninin okul çalışmaları için kullandığı ve yalnızca kendisinin erişebildiği Google hesabındaki dosyalarda saklanır; üçüncü kişilerle paylaşılmaz. Gerektiğinde yalnızca okul rehberlik servisine ve okul yönetimine, mevzuatın gerektirdiği ölçüde aktarılır. Bilgiler eğitim öğretim yılı boyunca ve sınıf rehberlik dosyasının saklanması gereken süre kadar tutulur.</p>
+  <p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesindeki haklarınızı (bilgi isteme, düzeltme, silinmesini isteme vb.) kullanmak için sınıf rehber öğretmenine ya da okul müdürlüğüne başvurabilirsiniz. Soruları yanıtlamak zorunlu değildir; yanıtlamak istemediğiniz soruları boş bırakabilir ya da "Belirtmek istemiyorum" seçeneğini işaretleyebilirsiniz.</p>`;
+}).catch(e => { msj('Bu bağlantı geçerli değil ya da süresi dolmuş. Lütfen sınıf rehber öğretmeninizden yeni bağlantı isteyin.'); document.getElementById('f').style.display = 'none'; });
+function kucult(f) {
+  return new Promise((ok, no) => {
+    if (f.type === 'application/pdf') { if (f.size > 5e6) return no(new Error('PDF 5 MB\'tan büyük olamaz.')); const r = new FileReader(); r.onload = () => ok({ veri: r.result.split(',')[1], mime: f.type }); r.onerror = no; return r.readAsDataURL(f); }
+    const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => { const k = Math.min(1, 1800 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok({ veri: c.toDataURL('image/jpeg', .82).split(',')[1], mime: 'image/jpeg' }); };
+    img.onerror = () => no(new Error('Görüntü okunamadı.')); img.src = u;
+  });
+}
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, b = document.getElementById('gonder'), v = {};
+  if (!document.getElementById('onay').checked) return msj('Formu göndermek için aydınlatma metnini onaylamanız gerekir.');
+  new FormData(f).forEach((x, k) => { if (k in v) v[k] = [].concat(v[k], x); else v[k] = x; });
+  b.disabled = true; b.textContent = 'Gönderiliyor…';
+  try {
+    const r = await cagir('veliKaydet', T, v);
+    const dosyalar = [...document.getElementById('belge').files].slice(0, 3); let n = 0;
+    for (const d of dosyalar) { b.textContent = `Belge yükleniyor (${++n}/${dosyalar.length})…`; const k = await kucult(d); await cagir('veliBelge', T, { no: v.no, ograd: v.ograd, ad: d.name, veri: k.veri, mime: k.mime }); }
+    f.style.display = 'none'; msj(`Teşekkür ederiz. ${r.ad} için bilgi formu öğretmene ulaştı.${dosyalar.length ? ' Belgeler de eklendi.' : ''}`, true);
+  } catch (er) { msj(er.message || String(er)); b.disabled = false; b.textContent = 'Formu gönder'; }
+});
+</script></body></html>
