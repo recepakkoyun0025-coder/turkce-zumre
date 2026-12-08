@@ -680,6 +680,8 @@ tr.cik13 td{opacity:.55}
 .dur14.ok{background:#dff5e8;color:#0d6b47}.dur14.no{background:#fde4e1;color:#a3271a}
 .yolnot14{margin:4px 2px 10px}
 .inc14h p{max-width:62ch}
+.oniz15{position:sticky;top:0;z-index:50;background:#fff3d6;border-bottom:2px solid #e8c46a;padding:8px 12px;font:700 14px Nunito,sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oniz15 select{font:inherit;padding:5px 8px;border-radius:9px;border:1.5px solid #e0b450;max-width:100%}
 
 /* v15: sınıf listeleri ve çizelgeler */
 .lk15 summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline}.lk15 summary::-webkit-details-marker{display:none}
@@ -701,6 +703,30 @@ tr.cik13 td{opacity:.55}
 .link.on{text-decoration:underline;font-weight:900}
 @media print{.nav11,.olc11b,.gun15,.lk15{display:none}}
 .gun15 input{width:auto!important;margin:0!important}.gun15 .btn{width:auto;flex:none;margin:0}.say15 b.iyi{color:#0d6b47;font-size:17px}
+
+/* v16: davranış dosyası */
+.chip16{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#eef0fb;color:#3a46b0;border:0;cursor:pointer;margin:2px}
+.chip16.g{background:#eef6ef;color:#2b6a3d}.chip16.k{background:#fde4e1;color:#a3271a}
+.uyari16{border-left:5px solid #e09100;background:#fff8e8}.uyari16.k{border-left-color:#c0392b;background:#fdeceb}
+.oneri16{border-left:5px solid #3a46b0;background:#f2f3fd}
+.adimlar16{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.adim16{border:1.5px solid #d5d9ef;border-radius:12px;padding:8px 10px;display:grid;gap:2px;background:#fff}
+.adim16 b{font-size:13.5px}.adim16 small{color:#667;font-weight:700}.adim16.ok{background:#e9f7ef;border-color:#7cc9a0}.adim16.sira{border-color:#3a46b0;box-shadow:0 0 0 2px #3a46b022}
+@media(max-width:640px){.adimlar16{grid-template-columns:1fr 1fr}}
+.kayit16{border-left:5px solid #b9c0e6}.kayit16.t-olay{border-left-color:#e09100}.kayit16.t-sevk{border-left-color:#c0392b}.kayit16.t-odul{border-left-color:#1f9d55}.kayit16.t-foto{border-left-color:#6b7280}
+.md16{margin:6px 0;padding-left:20px}.fotolar16{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.foto16{border:1.5px solid #d5d9ef;border-radius:10px;background:#fff;padding:4px 8px;cursor:pointer;font:700 13px Nunito,sans-serif}.foto16 img{max-height:120px;display:block;border-radius:6px}
+.grup16{border:1.5px solid #e1e4f2;border-radius:12px;padding:8px 12px;margin:8px 0;background:#fff}.grup16 summary{cursor:pointer}.grup16 summary small{color:#667;margin-left:6px}
+.grup16.g-b{border-color:#f0c4a0}.grup16.g-c{border-color:#eaa39c}
+.md16s{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 14px;margin-top:8px}.md16s label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.35;cursor:pointer}
+.md16s input{width:18px;height:18px;margin-top:1px;flex:none}
+.satir16{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.satir16 label,.tam16{display:grid;gap:4px;font-weight:700;font-size:13.5px}
+.satir16 input,.satir16 select,.tam16 input,.tam16 textarea{font:15px Nunito,sans-serif;padding:7px 9px;border-radius:10px;border:1.5px solid #cfd5ea}.tam16{margin:8px 0}.tam16 textarea{width:100%;box-sizing:border-box}
+.hazir16{margin:-2px 0 8px}
+.belge16{background:#fff;border:1px solid #d9dce8;border-radius:6px;padding:28px 34px;max-width:760px;margin:0 auto;font:15px/1.55 Georgia,serif;color:#111}
+.belge16 .bb16{text-align:center;margin-bottom:14px}.belge16 h2{font:700 17px Georgia,serif;margin:10px 0 4px;letter-spacing:.3px}.belge16 p{margin:6px 0}
+.belge16 table{width:100%;border-collapse:collapse;margin:8px 0}.belge16 th,.belge16 td{border:1px solid #888;padding:5px 7px;text-align:left;vertical-align:top;font-size:14px}.belge16 th{background:#f1f3f1;width:34%}
+.imza16{display:flex;justify-content:space-around;gap:16px;margin-top:26px;flex-wrap:wrap}.imza16 div{display:grid;text-align:center;min-width:150px}.imza16 small{color:#444}.imza16 i{font-style:normal;color:#999;margin-top:26px;border-top:1px dotted #999;padding-top:2px;font-size:12px}
 
 
 </style>
@@ -8837,6 +8863,7 @@ Object.assign(MF_EKRAN, {
     const tl = TEMALAR.filter(t => t.metinler.some(m => tAcik(m.id))).map(t => ({ t, h: tsHesap(t, V, tAcik), r: tsKayit(kim, t.no) }));
     const km = {}; V.kon.forEach(r => { const din = dinMetin(MBUL(bazId(r[0]))), k = km[r[1]] || (km[r[1]] = { k: r[1], din, d: 0, t: 0 }); k.d += +r[2] || 0; k.t += +r[3] || 0; });
     const kl = Object.values(km).filter(k => k.t).map(k => Object.assign(k, { p: Math.round(k.d / k.t * 100) })).sort((a, b) => a.p - b.p);
+    const okl16 = rows.filter(r => r[1] === 'okhiz').sort((a, b) => a[0] - b[0]), rt16 = rows.find(r => r[1] === 'rota' && r[2] === 'durum'), lg16 = rt16 && rt16[5] ? rt16[5].log || [] : [], rd16 = lg16.reduce((a, q) => a + (+q.d || 0), 0), rq16 = lg16.reduce((a, q) => a + (+q.t || 0), 0);
     const fl = rows.filter(r => FORM_ALAN[r[1]] || r[1] === 'tani'), FA = { okuma: '📖 Kitap', izleme: '🎬 Film', oz: '🪞 Öz değ.', akran: '🤝 Akran değ.', tani: '🩺 Tanılayıcı' };
     return sec + `<div class="card yaz8">${mfBaslik('ÖĞRENCİ GELİŞİM DOSYASI', o[3] + ' ' + o[4])}
      <table class="ytab"><tbody><tr><th>Adı Soyadı</th><td>${esc(o[3] + ' ' + o[4])}</td><th>Sınıfı / No</th><td>${esc(o[1] + ' / ' + o[2])}</td></tr>
@@ -8850,6 +8877,8 @@ Object.assign(MF_EKRAN, {
      <h3>Metin ve aşama kayıtları</h3><table class="ytab"><thead><tr><th>Tarih</th><th>Metin · aşama</th><th>Puan</th><th>Süre</th></tr></thead><tbody>
       ${V.den.slice().sort((a, b) => b[0] - a[0]).map(r => `<tr><td>${tarihTR(r[0])}</td><td>${esc(MAD(r[1]))}</td><td class="n">%${esc(r[2])}</td><td class="n">${Math.round((+r[3] || 0) / 60)} dk</td></tr>`).join('') || '<tr><td colspan="4" class="note">Kayıt yok.</td></tr>'}</tbody></table>
      <h3>Açık uçlu cevaplar</h3>${V.acik.slice().sort((a, b) => b[0] - a[0]).map(r => `<div class="ac9"><small>${tarihTR(r[0])} · ${esc(MAD(r[1]))} · ${esc(r[4])}/${esc(r[5])} puan</small><div><b>${esc(r[2])}</b></div><div class="ans">${esc(r[3])}</div></div>`).join('') || '<p class="note">Açık uçlu cevap yok.</p>'}
+     <h3>📖 Okuma (hız ve anlama)</h3><table class="ytab"><thead><tr><th>Tarih</th><th>Okuma metni</th><th>Kelime / dakika</th><th>Anlama</th></tr></thead><tbody>${okl16.map(r => `<tr><td>${tarihTR(r[0])}</td><td>${esc((r[5] || {}).ad || (okumaBul12(r[2]) || {}).ad || r[2])}</td><td class="n"><b>${esc((r[5] || {}).wcpm)}</b></td><td class="n">${esc((r[5] || {}).anlama)}/${esc((r[5] || {}).toplam)}</td></tr>`).join('') || '<tr><td colspan="4" class="note">Henüz okuma ölçümü yok.</td></tr>'}</tbody></table>
+     <h3>🚀 Günün görevi</h3><p>${lg16.length ? `${lg16.length} gün çalıştı · ${rq16} soru · doğru oranı <b>%${rq16 ? Math.round(rd16 / rq16 * 100) : 0}</b> · son: ${esc(lg16[lg16.length - 1].g.split('-').reverse().join('.'))}` : '<span class="note">Henüz günün görevi yapılmadı.</span>'}</p>
      <h3>Formlar</h3><table class="ytab"><thead><tr><th>Tür</th><th>Başlık</th><th>Tarih</th><th>Öğretmen puanı</th></tr></thead><tbody>
       ${fl.map(r => `<tr><td>${FA[r[1]] || esc(r[1])}</td><td>${esc((r[5] || {}).eser || (r[1] === 'tani' ? 'Genel %' + ((r[5] || {}).genel ?? '') : r[2]))}</td><td>${tarihTR(r[0])}</td><td class="n">${r[1] === 'okuma' || r[1] === 'izleme' ? (formPuan(r[5]) ?? '–') : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="note">Form yok.</td></tr>'}</tbody></table>
      ${mfImza()}</div><div class="bar-row yazma8"><button class="btn blue sm" data-v9t="odword">📄 Öğrenci dosyasını Word olarak indir</button><button class="btn alt sm" data-v8="yazdir">🖨️ Yazdır / PDF</button></div>`;
@@ -8876,6 +8905,8 @@ function ogrDocx(kim) {
     wTablo([[{ t: 'Konu', b: 1, g: 1 }, { t: 'Doğru/soru', b: 1, g: 1 }, { t: 'Başarı', b: 1, g: 1 }]].concat(Object.values(km).filter(k => k.t).map(k => [(KONULAR[k.k] || {}).a || k.k, k.d + '/' + k.t, '%' + Math.round(k.d / k.t * 100)])), [6000, 1600, 2038]),
     wP('Açık uçlu cevaplar', { b: 1, sz: 24, after: 60 }),
     wTablo([[{ t: 'Soru', b: 1, g: 1 }, { t: 'Cevap', b: 1, g: 1 }, { t: 'Puan', b: 1, g: 1 }]].concat(V.acik.map(r => [MAD(r[1]) + '\n' + r[2], r[3], r[4] + '/' + r[5]])), [3600, 5000, 1038]),
+    wP('Okuma (hız ve anlama)', { b: 1, sz: 24, after: 60 }),
+    wTablo([[{ t: 'Tarih', b: 1, g: 1 }, { t: 'Okuma metni', b: 1, g: 1 }, { t: 'Kelime/dk', b: 1, g: 1 }, { t: 'Anlama', b: 1, g: 1 }]].concat(rows.filter(r => r[1] === 'okhiz').sort((x, y) => x[0] - y[0]).map(r => [tarihTR(r[0]), (r[5] || {}).ad || r[2], String((r[5] || {}).wcpm ?? ''), (r[5] || {}).anlama + '/' + (r[5] || {}).toplam])), [1800, 4600, 1600, 1638]),
     wP('Formlar', { b: 1, sz: 24, after: 60 }),
     wTablo([[{ t: 'Tür', b: 1, g: 1 }, { t: 'Başlık', b: 1, g: 1 }, { t: 'Tarih', b: 1, g: 1 }]].concat(rows.map(r => [r[1], (r[5] || {}).eser || r[2], tarihTR(r[0])])), [2400, 5200, 2038])];
   return docx(g.join(''));
@@ -10401,6 +10432,282 @@ EKRAN11.ogrencilerim = function () {
       <td><button class="btn ${cik ? 'blue' : 'alt'} sm" data-t13="cikar:${esc(o[0])}">${cik ? '↩ Geri al' : 'Sınıftan çıkar'}</button></td></tr>`; }).join('')}</tbody></table>
     ${V13T.msj ? `<p class="err">${esc(V13T.msj)}</p>` : ''}<p class="note">Bu şubede ${tum.length - [...c].filter(k => tum.some(o => o[0] === k)).length} öğrenci değerlendiriliyor${girmeyen ? ` · ${girmeyen} öğrenci uygulamaya hiç girmedi` : ''}. Bir öğrencinin bütün çalışmaları için “📊 Alıştırma raporları” sekmesine bakın.</p></div>`;
 };
+
+/* ===================== v16 ÖĞRETMEN: Öğrenci davranış dosyası (olay, uyarma süreci, belgeler, fotoğraf, ödül) =====================
+   Dayanak: MEB Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği md. 54–55 (28.07.2026 değişikliğiyle). Kayıt türü: 'dav' (öğretmen kaydı; öğrenci linkinden görünmez). */
+const V16 = { kim: null, form: null, belge: null, msj: '', fotoYuk: false, fotolar: {} };
+const MADDE16 = [
+  ['s', 'Sınıf ve ders kuralları', 'Uyarma sürecinde izlenir', [
+    ['s1', 'Ders sırasında izinsiz konuşma'], ['s2', 'Arkadaşlarını rahatsız etme, dikkatini dağıtma'], ['s3', 'Ödevini yapmama'], ['s4', 'Ders araç-gerecini (kitap, defter) getirmeme'],
+    ['s5', 'Öğretmenin uyarılarına uymama'], ['s6', 'Yerinden izinsiz kalkma, sınıfta dolaşma'], ['s7', 'Derse hazırlıksız gelme, etkinliğe katılmama'], ['s8', 'Sınıf eşyasını özensiz kullanma']]],
+  ['a', 'Uyarma gerektiren davranışlar', 'Yönetmelik md. 55/1-a', [
+    ['a1', 'Derse ve etkinliklere geç gelmeyi tekrarlamak'], ['a2', 'Özürsüz devamsızlık yapmak'], ['a4', 'Okula yasaklanmış araç-gereç getirmek, kullanmak'], ['a5', 'Yalan söylemek'],
+    ['a6', 'Okulu, sıraları, duvarları kirletmek'], ['a7', 'Okulun ve sınıfın görgü kurallarına uymamak'], ['a8', 'Kitap, araç-gereci zamanında teslim etmemek'], ['a10', 'Kılık-kıyafet kurallarına uymamak']]],
+  ['b', 'Kınama gerektiren davranışlar', 'Yönetmelik md. 55/1-b', [
+    ['b1', 'Yöneticilere, öğretmenlere, arkadaşlarına kaba ve saygısız davranmak'], ['b2', 'Kuralları bozmak, ders ortamını ve etkinlikleri engellemek'], ['b3', 'Yalan söylemeyi alışkanlık hâline getirmek'],
+    ['b4', 'Törenlere özürsüz katılmamak, törende uygunsuz davranmak'], ['b5', 'Sigara içmek'], ['b6', 'Resmî belgelerde değişiklik yapmak'], ['b7', 'Okulda kavga etmek'], ['b8', 'Sınıfta cep telefonu kullanmak'],
+    ['b9', 'Başkasının eşyasını izinsiz almak'], ['b10', 'Okul ve öğrenci eşyasına kasıtlı zarar vermek'], ['b11', 'Kılık-kıyafet kurallarına uymamakta ısrar etmek'], ['b12', 'Okul mekânını, malzemesini izinsiz kullanmak'],
+    ['b14', 'Sınavda kopya çekmek, kopya vermek'], ['b15', 'Akran ilişkilerini olumsuz etkileyen davranışları alışkanlık hâline getirmek'], ['b16', 'Bilişim araçlarını okulun belirlediği kurallara aykırı kullanmak']]],
+  ['c', 'Okul değiştirme gerektirebilecek davranışlar', 'Yönetmelik md. 55/1-c · doğrudan okul yönetimine bildirilir', [
+    ['c2', 'Sarkıntılık, hakaret, iftira, tehdit, taciz'], ['c3', 'Yaralayıcı, öldürücü alet getirmek, bulundurmak'], ['c4', 'Kasıtlı yangın çıkarmak'], ['c8', 'Dil, ırk, cinsiyet vb. sebeplerle ayrımcılık, kötüleme'],
+    ['c9', 'Başkasının malına zarar vermeyi, almayı alışkanlık hâline getirmek'], ['c10', 'Okul binasını, eşyasını tahrip etmeyi alışkanlık hâline getirmek'], ['c11', 'Okulun, derslerin, sınavların işleyişini engellemek'],
+    ['c12', 'Personele, öğretmenlere, arkadaşlarına şiddet uygulamak, saldırmak'], ['c15', 'Başkasının yerine sınava girmek, girdirmek'], ['c16', 'Alkol, bağımlılık yapan madde kullanmak, özendirmek'],
+    ['c18', 'Kişilik haklarını ihlal eden ses, görüntü kaydetmek, yaymak']]]
+];
+const MAD16 = Object.fromEntries(MADDE16.flatMap(g => g[3].map(m => [m[0], { ad: m[1], g: g[0] }])));
+const ODUL16 = ['Derse etkin ve istekli katılım', 'Arkadaşlarına yardım etme', 'Sorumluluklarını eksiksiz yerine getirme', 'Örnek davranış, nezaket', 'Kitap okuma gayreti', 'Yarışma / etkinlikte başarı', 'Olumlu davranış değişikliği'];
+const ADIM16 = [['uyari', '①', 'Sözlü uyarı', 'Öğrenciyle görüşülür, beklenen davranış ve sürerse uygulanacak yaptırımlar anlatılır.'],
+  ['sozlesme', '②', 'Öğrenci sözleşmesi (EK-9)', 'Davranış sürerse öğrenci, davranışını değiştireceğine dair sözleşmeyi imzalar.'],
+  ['veli', '③', 'Veli görüşmesi', 'Veli okula çağrılır; okul yöneticisi ve rehber öğretmenle görüşülür. Veli gelmezse tutanak tutulur.'],
+  ['sevk', '④', 'ÖDDK\'ya sevk', 'Davranış sürerse belgeler raporla birlikte Öğrenci Davranışlarını Değerlendirme Kuruluna verilir.']];
+const TURAD16 = { olay: 'Olay kaydı', uyari: 'Sözlü uyarı', sozlesme: 'Öğrenci sözleşmesi', velidavet: 'Veli davet yazısı', veli: 'Veli görüşmesi', veligelmedi: 'Veli gelmedi tutanağı', sevk: 'ÖDDK\'ya sevk', odul: 'Ödül / olumlu davranış', foto: 'Belge fotoğrafı', not: 'Not' };
+const IK16 = { olay: '📝', uyari: '🗣️', sozlesme: '✍️', velidavet: '📨', veli: '👪', veligelmedi: '🚫', sevk: '⚖️', odul: '🏅', foto: '📷', not: '🗒️' };
+
+const davRows16 = kim => mfRows().filter(r => r[1] === 'dav' && r[5] && (!kim || r[5].kim === kim)).sort((a, b) => String(a[5].tarih).localeCompare(String(b[5].tarih)) || a[0] - b[0]);
+const in16 = s => { const v = (String(s).toLocaleLowerCase('tr').match(/[aeıioöuü]/g) || ['e']).pop(), x = { a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[v]; return s + (/[aeıioöuü]$/i.test(s) ? "'n" + x + 'n' : "'" + x + 'n'); };
+const tTR16 = t => t ? String(t).split('-').reverse().join('.') : '';
+const bugun16 = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const ogr16 = kim => (S.ogrt ? S.ogrt.ogrenciler : []).find(o => o[0] === kim);
+const adOf16 = o => o ? o[3] + ' ' + o[4] : '';
+function durum16(kim) {
+  const l = davRows16(kim).map(r => r[5]), son = t => l.filter(v => v.tur === t).at(-1);
+  const yap = { uyari: son('uyari'), sozlesme: son('sozlesme'), veli: son('veli') || son('veligelmedi'), sevk: son('sevk') };
+  const olaylar = l.filter(v => v.tur === 'olay'), agir = olaylar.flatMap(v => v.maddeler || []).map(m => (MAD16[m] || {}).g);
+  const sonraki = ADIM16.find(a => !yap[a[0]]);
+  return { yap, olay: olaylar.length, odul: l.filter(v => v.tur === 'odul').length, sonraki: sonraki && olaylar.length ? sonraki[0] : null, c: agir.includes('c'), b: agir.includes('b') };
+}
+function cizelgeSayi16(sube) {
+  const sinir = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10), say = {};
+  mfRows().filter(r => r[1] === 'cz' && r[5] && r[5].sube === sube && r[5].sablon === 'davranis').forEach(cz => {
+    const cols = (cz[5].cols || []).filter(c => !/olumlu/i.test(c.ad)).map(c => c.id);
+    mfRows().filter(r => r[1] === 'czg' && r[2].startsWith(cz[2] + '|') && r[2].slice(cz[2].length + 1) >= sinir).forEach(r => Object.entries(r[5] || {}).forEach(([no, e]) => { cols.forEach(c => { say[no] = (say[no] || 0) + (+e[c] || 0); }); }));
+  });
+  return say;
+}
+function cizelgeOzet16(o) {
+  const out = []; mfRows().filter(r => r[1] === 'cz' && r[5] && r[5].sube === o[1] && ['davranis', 'odev', 'defter'].includes(r[5].sablon)).forEach(cz => {
+    const cols = cz[5].cols || []; mfRows().filter(r => r[1] === 'czg' && r[2].startsWith(cz[2] + '|')).forEach(r => { const g = r[2].slice(cz[2].length + 1), e = (r[5] || {})[o[2]]; if (!e) return;
+      const p = cols.map(c => { const v = e[c.id]; if (!v || /olumlu/i.test(c.ad)) return ''; if (c.tip === 'sayac') return +v ? c.ad + ' (' + v + ')' : ''; if (v === 'y') return c.ad + ': getirmedi/yapmadı'; if (v === 'h') return c.ad + ': kısmen'; return ''; }).filter(Boolean);
+      if (p.length) out.push([g, p.join(', ')]); }); });
+  return out.sort((a, b) => a[0].localeCompare(b[0]));
+}
+
+/* ---------- Sekme ---------- */
+SEKME11.splice(Math.max(SEKME11.findIndex(s => s[0] === 'cz') + 1, 0), 0, ['dav', '⚖️ Davranış dosyası']);
+YENI11.push('dav');
+EKRAN11.dav = function () {
+  if (!S.sinifF) return subeSec11();
+  if (V16.belge) return belgeEkran16();
+  if (V16.kim && ogr16(V16.kim)) return V16.form ? formEkran16() : dosyaEkran16();
+  V16.kim = null;
+  const cs = cizelgeSayi16(S.sinifF), ogr = _ogrs11x().filter(o => !cikar11().has(o[0])).sort((a, b) => +a[2] - +b[2]);
+  const oneri = ogr.filter(o => (cs[o[2]] || 0) >= 5 && !durum16(o[0]).olay);
+  return `<div class="card">${konus('dusun', 'Bir öğrencinin adına dokunun: olay kaydı, uyarma süreci, belgeler, fotoğraflar ve ödüller onun dosyasında toplanır. Kayıtlar yalnızca sizde görünür.')}</div>
+    ${oneri.length ? `<div class="card uyari16"><b>🔔 Davranış çizelgesinden öneri</b><p class="note">Son iki haftada 5 ya da daha fazla olumsuz işaret alan öğrenciler. Önce öğrenciyle konuşmak çoğu zaman yeterlidir.</p>${oneri.map(o => `<button class="btn alt sm" data-d16="ac:${esc(o[0])}">${esc(o[2] + ' ' + adOf16(o))} · ${cs[o[2]]} işaret</button>`).join(' ')}</div>` : ''}
+    <div class="card tw15"><table class="ytab t15"><thead><tr><th>No</th><th>Öğrenci</th><th>Olay</th><th>Süreç</th><th>🏅</th><th>Çizelge (14 gün)</th></tr></thead><tbody>
+    ${ogr.map(o => { const d = durum16(o[0]), adim = ADIM16.filter(a => d.yap[a[0]]).at(-1);
+      return `<tr><td>${esc(o[2])}</td><td class="ad15"><button class="link" data-d16="ac:${esc(o[0])}">${esc(adOf16(o))}</button></td><td>${d.olay || ''}</td><td>${adim ? `<span class="chip16">${adim[1]} ${esc(adim[2])}</span>` : d.olay ? '<span class="chip16 g">Kayıt var</span>' : ''}${d.c ? ' <span class="chip16 k">Ağır</span>' : ''}</td><td>${d.odul || ''}</td><td>${cs[o[2]] || ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+};
+
+function dosyaEkran16() {
+  const o = ogr16(V16.kim), d = durum16(o[0]), l = davRows16(o[0]);
+  const adimlar = ADIM16.map(a => { const v = d.yap[a[0]]; return `<div class="adim16 ${v ? 'ok' : a[0] === d.sonraki ? 'sira' : ''}"><b>${a[1]} ${esc(a[2])}</b><small>${v ? '✓ ' + tTR16(v.tarih) : a[0] === d.sonraki ? 'Sıradaki adım' : ''}</small></div>`; }).join('');
+  let oneri = '';
+  if (d.c) oneri = `<div class="card uyari16 k"><b>⚠️ Ağır davranış kaydı var</b><p>Okul değiştirme gerektirebilecek davranışlar uyarma sürecini beklemeden okul yönetimine yazılı olarak bildirilir. Olay tutanağı ile sevk dilekçesini hazırlayıp müdür yardımcısına teslim edin.</p><button class="btn blue sm" data-d16="yeni:sevk">⚖️ Sevk dilekçesi ve raporu hazırla</button></div>`;
+  else if (d.sonraki) { const a = ADIM16.find(x => x[0] === d.sonraki); oneri = `<div class="card oneri16"><b>Önerilen sonraki adım: ${a[1]} ${esc(a[2])}</b><p>${esc(a[3])}${d.b ? ' Kınama gerektirebilecek bir davranış da kayıtlı; okulunuzun uygulamasına göre doğrudan ÖDDK\'ya sevk de edebilirsiniz.' : ''}</p>
+    <div class="bar-row">${d.sonraki === 'veli' ? '<button class="btn alt sm" data-d16="yeni:velidavet">📨 Önce veli davet yazısı</button>' : ''}<button class="btn blue sm" data-d16="yeni:${d.sonraki}">${a[1]} ${esc(a[2])} kaydını oluştur</button></div></div>`; }
+  const cz = cizelgeOzet16(o);
+  return `<div class="card"><div class="olc11b"><button class="link" data-d16="geri">← ${esc(S.sinifF)} listesi</button><small>${esc(o[1])} · No ${esc(o[2])}</small></div><h2 style="margin:6px 0">${esc(adOf16(o))}</h2>
+    <div class="adimlar16">${adimlar}</div></div>${oneri}
+    <div class="card"><div class="bar-row"><button class="btn blue sm" data-d16="yeni:olay">📝 Olay kaydet</button><button class="btn alt sm" data-d16="yeni:odul">🏅 Ödül / olumlu davranış</button>
+      <label class="btn alt sm" for="foto16" data-d16="hedef:">📷 Tutanak fotoğrafı ekle</label><input type="file" id="foto16" accept="image/*,application/pdf" capture="environment" hidden>
+      <button class="btn alt sm" data-d16="yeni:not">🗒️ Not</button><button class="btn alt sm" data-d16="tumword">📄 Bütün dosya (Word)</button></div>
+      ${V16.fotoYuk ? '<p class="note">Fotoğraf yükleniyor…</p>' : ''}${V16.msj ? `<p class="note">${esc(V16.msj)}</p>` : ''}</div>
+    <h3>Dosya</h3>${l.length ? l.slice().reverse().map(r => kayitKart16(r)).join('') : '<div class="card"><p class="note">Bu öğrencinin dosyası boş.</p></div>'}
+    ${cz.length ? `<details class="card"><summary><b>📋 Çizelgelerdeki işaretler</b> <small class="note">${cz.length} gün</small></summary><table class="ytab"><tbody>${cz.slice(-30).reverse().map(([g, t]) => `<tr><td>${tTR16(g)}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table></details>` : ''}`;
+}
+function kayitKart16(r) {
+  const v = r[5], md = (v.maddeler || []).map(m => MAD16[m] ? MAD16[m].ad : m), belgeli = !['foto', 'not'].includes(v.tur);
+  const foto = (v.fotolar || []).map(f => `<button class="foto16" data-d16="foto:${esc(f.id)}" title="${esc(f.ad || '')}">${V16.fotolar[f.id] && V16.fotolar[f.id] !== 1 ? `<img src="${V16.fotolar[f.id]}" alt="">` : '📷 ' + esc(f.ad || 'fotoğraf')}</button>`).join('');
+  return `<div class="card kayit16 t-${esc(v.tur)}"><div class="olc11b"><b>${IK16[v.tur] || '•'} ${esc(TURAD16[v.tur] || v.tur)} · ${tTR16(v.tarih)}${v.saat ? ' · ' + esc(v.saat) + '. ders' : ''}</b>
+    <span>${belgeli ? `<button class="link" data-d16="belge:${esc(r[2])}">🖨️ Belge</button> · ` : ''}<label class="link" for="foto16" data-d16="hedef:${esc(r[2])}">📷 Fotoğraf ekle</label> · <button class="link" data-d16="sil:${esc(r[2])}">Sil</button></span></div>
+    ${md.length ? `<ul class="md16">${md.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}${v.odul ? `<p><b>${esc(v.odul)}</b></p>` : ''}${v.aciklama ? `<p>${esc(v.aciklama)}</p>` : ''}
+    ${v.kararlar ? `<p><small>Kararlar:</small> ${esc(v.kararlar)}</p>` : ''}${foto ? `<div class="fotolar16">${foto}</div>` : ''}</div>`;
+}
+
+/* ---------- Form ---------- */
+function formEkran16() {
+  const F = V16.form, o = ogr16(V16.kim), t = F.tur, ac = F.aciklama || '';
+  const ust = `<div class="card"><div class="olc11b"><button class="link" data-d16="iptal">← ${esc(adOf16(o))} dosyası</button></div><h3>${IK16[t]} ${esc(TURAD16[t])}</h3>
+    <div class="satir16"><label>Tarih <input type="date" data-f16="tarih" value="${esc(F.tarih)}"></label>${['olay', 'uyari'].includes(t) ? `<label>Ders saati <select data-f16="saat"><option value="">–</option>${[1, 2, 3, 4, 5, 6, 7, 8].map(i => `<option ${F.saat == i ? 'selected' : ''}>${i}</option>`).join('')}</select></label>` : ''}
+    ${t === 'olay' ? `<label>Yer <select data-f16="yer">${['Sınıf', 'Koridor', 'Bahçe', 'Kantin', 'Laboratuvar / atölye', 'Spor salonu', 'Okul dışı etkinlik'].map(y => `<option ${F.yer === y ? 'selected' : ''}>${y}</option>`).join('')}</select></label>` : ''}</div>`;
+  let ic = '';
+  if (t === 'olay' || t === 'uyari' || t === 'sozlesme') {
+    const onceki = davRows16(V16.kim).filter(r => r[5].tur === 'olay').flatMap(r => r[5].maddeler || []);
+    ic = `<p class="note">${t === 'olay' ? 'Olayda görülen davranışları işaretleyin; birden fazla seçebilirsiniz.' : 'Görüşmenin konusu olan davranışlar (önceki olay kayıtlarından işaretlendi).'}</p>
+      ${MADDE16.map(g => `<details class="grup16 g-${g[0]}" ${g[0] === 's' || g[3].some(m => (F.maddeler || []).includes(m[0])) ? 'open' : ''}><summary><b>${esc(g[1])}</b> <small>${esc(g[2])}</small></summary>
+        <div class="md16s">${g[3].map(m => `<label><input type="checkbox" data-m16="${m[0]}" ${(F.maddeler || (t === 'olay' ? [] : onceki)).includes(m[0]) ? 'checked' : ''}> ${esc(m[1])}</label>`).join('')}</div></details>`).join('')}`;
+  }
+  if (t === 'odul') ic = `<div class="md16s">${ODUL16.map(x => `<label><input type="radio" name="odul16" value="${esc(x)}" ${F.odul === x ? 'checked' : ''}> ${esc(x)}</label>`).join('')}</div>`;
+  const hazir = { olay: ['Uyarılarıma rağmen davranışını sürdürdü.', 'Dersin akışı bu nedenle kesintiye uğradı.', 'Arkadaşları rahatsız olduklarını belirtti.', 'Öğrenciye davranışının neden yanlış olduğu açıklandı.'],
+    uyari: ['Öğrenciyle sınıf dışında, sakin bir ortamda görüşüldü.', 'Beklenen olumlu davranış açıkça anlatıldı.', 'Davranış sürerse sözleşme ve veli görüşmesi yapılacağı bildirildi.', 'Öğrenci davranışını düzelteceğini söyledi.'],
+    veli: ['Veliye öğrencinin davranışları ve önceki görüşmeler anlatıldı.', 'Veli, evde de takip edeceğini belirtti.', 'Rehberlik servisiyle birlikte izlenmesine karar verildi.'],
+    odul: ['Sınıf içinde arkadaşlarının önünde takdir edildi.', 'Veliye olumlu geri bildirim verildi.'] }[t] || [];
+  const metin = `<label class="tam16">${t === 'odul' ? 'Açıklama' : t === 'veli' ? 'Görüşülen konular' : t === 'sevk' ? 'Rapor için ek açıklama (isteğe bağlı)' : 'Açıklama'}<textarea data-f16="aciklama" rows="4">${esc(ac)}</textarea></label>
+    ${hazir.length ? `<div class="hazir16">${hazir.map(h => `<button class="chip16" data-d16="ekle:${esc(h)}">+ ${esc(h)}</button>`).join('')}</div>` : ''}`;
+  const ek = t === 'olay' ? `<label class="tam16">Tanıklar (isteğe bağlı)<input data-f16="tanik" value="${esc(F.tanik || '')}" placeholder="Örn. nöbetçi öğretmen, sınıf başkanı"></label>`
+    : t === 'veli' ? `<div class="satir16"><label>Veli adı soyadı <input data-f16="veli" value="${esc(F.veli || '')}"></label><label>Katılanlar <input data-f16="katilan" value="${esc(F.katilan || 'Müdür yardımcısı, rehber öğretmen')}"></label></div><label class="tam16">Alınan kararlar<textarea data-f16="kararlar" rows="2">${esc(F.kararlar || '')}</textarea></label>`
+    : t === 'velidavet' ? `<div class="satir16"><label>Görüşme tarihi <input type="date" data-f16="randevu" value="${esc(F.randevu || '')}"></label><label>Saat <input data-f16="rsaat" value="${esc(F.rsaat || '')}" placeholder="14.30"></label><label>Veli adı soyadı <input data-f16="veli" value="${esc(F.veli || '')}"></label></div>`
+    : t === 'veligelmedi' ? `<label class="tam16">Davet tarihi<input type="date" data-f16="randevu" value="${esc(F.randevu || '')}"></label>` : '';
+  return ust + ic + (['sozlesme', 'velidavet', 'veligelmedi'].includes(t) ? '' : metin) + ek
+    + `<div class="bar-row"><button class="btn blue" data-d16="kaydet">✅ Kaydet${['foto', 'not'].includes(t) ? '' : ' ve belgeyi hazırla'}</button><button class="btn alt" data-d16="iptal">Vazgeç</button></div>${V16.msj ? `<p class="err">${esc(V16.msj)}</p>` : ''}</div>`;
+}
+function formOku16() {
+  const F = V16.form; document.querySelectorAll('[data-f16]').forEach(e => { F[e.dataset.f16] = e.value.trim(); });
+  if (document.querySelector('[data-m16]')) F.maddeler = [...document.querySelectorAll('[data-m16]')].filter(e => e.checked).map(e => e.dataset.m16);
+  const od = document.querySelector('input[name=odul16]:checked'); if (od) F.odul = od.value;
+}
+async function kaydet16() {
+  formOku16(); const F = V16.form, o = ogr16(V16.kim);
+  if (F.tur === 'olay' && !(F.maddeler || []).length) { V16.msj = 'En az bir davranış seçin.'; return mfTazele11(); }
+  if (F.tur === 'odul' && !F.odul && !F.aciklama) { V16.msj = 'Bir ödül nedeni seçin ya da açıklama yazın.'; return mfTazele11(); }
+  const id = 'd' + Date.now().toString(36), v = Object.assign({}, F, { kim: o[0], ad: adOf16(o), sube: o[1], no: o[2], olusturma: Date.now() });
+  yerelYaz15('dav', id, v); V16.form = null; V16.msj = 'Kaydediliyor…'; if (!['foto', 'not'].includes(v.tur)) V16.belge = id; mfTazele11();
+  try { await api('maarifKaydet', S.ogrtSifre, 'dav', id, v); V16.msj = '✅ Kaydedildi.'; } catch (e) { V16.msj = 'Kaydedilemedi: ' + (e.message || e); }
+  mfTazele11();
+}
+
+/* ---------- Belgeler ---------- */
+function bel16(r) {
+  const v = r[5], a = mfAyar(), o = ogr16(v.kim) || [v.kim, v.sube, v.no, v.ad, ''], ad = v.ad || adOf16(o), okul = a.okul || '................................ Ortaokulu';
+  const md = (v.maddeler || []).map(m => MAD16[m] ? MAD16[m].ad : m), ogrt = a.ogretmen || '........................', mud = a.mudur || '........................';
+  const kim = [['Öğrencinin adı soyadı', ad], ['Sınıfı / No', v.sube + ' / ' + v.no]];
+  const P = [], T = (rows) => P.push(['t', rows]), Y = (t, o2) => P.push(['p', t, o2 || {}]);
+  const imza = (l) => P.push(['imza', l]);
+  const gecmis = davRows16(v.kim).filter(x => x[5].tarih <= v.tarih && x[2] !== r[2]);
+  let baslik = '';
+  if (v.tur === 'olay') { baslik = 'OLAY TESPİT TUTANAĞI';
+    T(kim.concat([['Tarih / ders saati', tTR16(v.tarih) + (v.saat ? ' · ' + v.saat + '. ders' : '')], ['Yer', v.yer || 'Sınıf']]));
+    Y('Tespit edilen davranışlar:', { b: 1 }); md.forEach(m => Y('• ' + m)); if (v.aciklama) { Y('Olayın açıklaması:', { b: 1 }); Y(v.aciklama); }
+    Y(`Yukarıda belirtilen davranışlar tarafımızdan tespit edilmiş olup işbu tutanak ${tTR16(v.tarih)} tarihinde düzenlenerek imza altına alınmıştır.`);
+    imza([[ogrt, 'Türkçe Öğretmeni']].concat(v.tanik ? v.tanik.split(',').map(t => [t.trim(), 'Tanık']) : [['........................', 'Tanık']])); }
+  if (v.tur === 'uyari') { baslik = 'ÖĞRENCİ GÖRÜŞME (SÖZLÜ UYARI) TUTANAĞI';
+    T(kim.concat([['Görüşme tarihi', tTR16(v.tarih)], ['Görüşmeyi yapan', ogrt + ' (Türkçe Öğretmeni)']]));
+    Y('Görüşmenin konusu olan davranışlar:', { b: 1 }); (md.length ? md : ['........................']).forEach(m => Y('• ' + m));
+    Y('Öğrenciyle yapılan görüşmede beklenen olumlu davranışlar açıklanmış, olumsuz davranışlarının sürmesi hâlinde Millî Eğitim Bakanlığı Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliğinin 54. maddesi gereğince öğrenci sözleşmesi, veli görüşmesi ve Öğrenci Davranışlarını Değerlendirme Kuruluna sevk aşamalarının uygulanacağı bildirilmiştir.');
+    if (v.aciklama) Y(v.aciklama); imza([[ad, 'Öğrenci'], [ogrt, 'Türkçe Öğretmeni']]); }
+  if (v.tur === 'sozlesme') { baslik = 'ÖĞRENCİ SÖZLEŞMESİ';
+    T(kim.concat([['Tarih', tTR16(v.tarih)]]));
+    Y(`Ben, ${v.sube} sınıfı ${v.no} numaralı öğrencisi ${ad}, aşağıda belirtilen davranışlarımın okulumun ve sınıfımın kurallarına aykırı olduğunu, arkadaşlarımın ve öğretmenlerimin haklarını olumsuz etkilediğini anladım.`);
+    (md.length ? md : ['........................']).forEach(m => Y('• ' + m));
+    Y('Bu davranışlarımı değiştireceğime, ders ve okul kurallarına uyacağıma, öğretmenlerime ve arkadaşlarıma saygılı davranacağıma söz veriyorum. Sözümü tutmamam hâlinde velimin okula çağrılacağını ve hakkımda Öğrenci Davranışlarını Değerlendirme Kuruluna başvurulabileceğini biliyorum.');
+    Y('Öğretmenimden beklediklerim: ................................................................................................');
+    imza([[ad, 'Öğrenci'], [ogrt, 'Türkçe Öğretmeni']]); Y('Not: Bu sözleşme Yönetmeliğin EK-9 Öğrenci Sözleşme Örneği esas alınarak hazırlanmıştır.', { sz: 18 }); }
+  if (v.tur === 'velidavet') { baslik = 'VELİ DAVET YAZISI';
+    Y(`Sayın ${v.veli || 'Veli'},`); Y(`Velisi bulunduğunuz ${v.sube} sınıfı ${v.no} numaralı öğrencimiz ${ad} hakkında görüşmek üzere ${v.randevu ? tTR16(v.randevu) : '..../..../........'} tarihinde saat ${v.rsaat || '........'}'da okulumuza gelmenizi rica ederim.`);
+    Y('Gereğini bilgilerinize sunarım.'); imza([[ogrt, 'Türkçe Öğretmeni'], [mud, 'Okul Müdürü']]);
+    Y('- - - - - - - - - - - - - - - - - - - - (kesip öğretmene geri gönderiniz) - - - - - - - - - - - - - - - - - - - -', { c: 1, sz: 16 });
+    Y(`Yukarıda belirtilen tarih ve saatte okula geleceğim. / Gelemeyeceğim, uygun zamanım: ....................`); imza([['........................', 'Veli adı soyadı / imza']]); }
+  if (v.tur === 'veli') { baslik = 'VELİ GÖRÜŞME TUTANAĞI';
+    T(kim.concat([['Veli adı soyadı', v.veli || ''], ['Görüşme tarihi', tTR16(v.tarih)], ['Katılanlar', ogrt + ' (Türkçe Öğretmeni)' + (v.katilan ? ', ' + v.katilan : '')]]));
+    if (gecmis.length) { Y('Daha önce yapılan işlemler:', { b: 1 }); gecmis.filter(x => x[5].tur !== 'foto').forEach(x => Y(`• ${tTR16(x[5].tarih)} – ${TURAD16[x[5].tur] || x[5].tur}`)); }
+    Y('Görüşülen konular:', { b: 1 }); Y(v.aciklama || '................................................................................................');
+    Y('Alınan kararlar:', { b: 1 }); Y(v.kararlar || '................................................................................................');
+    imza([[v.veli || '........................', 'Veli'], [ogrt, 'Türkçe Öğretmeni'], ['........................', 'Müdür Yardımcısı'], ['........................', 'Rehber Öğretmen']]); }
+  if (v.tur === 'veligelmedi') { baslik = 'TUTANAK';
+    Y(`${v.sube} sınıfı ${v.no} numaralı öğrenci ${in16(ad)} velisi, ${v.randevu ? tTR16(v.randevu) : '..../..../........'} tarihli görüşme için okula davet edilmiş; ancak belirtilen tarihte görüşmeye gelmemiştir. İşbu tutanak ${tTR16(v.tarih)} tarihinde tarafımızdan düzenlenmiştir.`);
+    imza([[ogrt, 'Türkçe Öğretmeni'], ['........................', 'Müdür Yardımcısı'], ['........................', 'Rehber Öğretmen']]); }
+  if (v.tur === 'sevk') { baslik = `${okul.toLocaleUpperCase('tr')} MÜDÜRLÜĞÜNE`;
+    const olaylar = davRows16(v.kim).filter(x => x[5].tur === 'olay'), tumMd = [...new Set(olaylar.flatMap(x => x[5].maddeler || []))].map(m => MAD16[m] ? MAD16[m].ad : m);
+    Y(`Okulumuz ${v.sube} sınıfı ${v.no} numaralı öğrencisi ${in16(ad)} aşağıda belirtilen olumsuz davranışları, Millî Eğitim Bakanlığı Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliğinin 54. maddesinde belirtilen uyarma sürecine rağmen devam etmektedir. Öğrencinin durumunun Öğrenci Davranışlarını Değerlendirme Kurulunda görüşülmesi için gereğini arz ederim.`);
+    Y(tTR16(v.tarih), { r: 1 }); imza([[ogrt, 'Türkçe Öğretmeni']]);
+    Y('ÖĞRETMEN RAPORU', { b: 1, c: 1, sz: 24 }); T(kim);
+    Y('Tekrarlanan olumsuz davranışlar:', { b: 1 }); tumMd.forEach(m => Y('• ' + m));
+    Y('Süreç kronolojisi:', { b: 1 }); T([['Tarih', 'İşlem', 'Açıklama']].concat(davRows16(v.kim).filter(x => x[2] !== r[2] && x[5].tur !== 'odul').map(x => [tTR16(x[5].tarih), TURAD16[x[5].tur] || x[5].tur, ((x[5].maddeler || []).map(m => MAD16[m] ? MAD16[m].ad : m).join('; ') + (x[5].aciklama ? ' – ' + x[5].aciklama : '')).slice(0, 300)])));
+    const cz = cizelgeOzet16(o); if (cz.length) { Y('Ders çizelgelerindeki işaretler:', { b: 1 }); T([['Tarih', 'Kayıt']].concat(cz.slice(-25).map(([g, t]) => [tTR16(g), t]))); }
+    if (v.aciklama) { Y('Değerlendirme:', { b: 1 }); Y(v.aciklama); }
+    Y('Ekler:', { b: 1 }); davRows16(v.kim).filter(x => x[2] !== r[2] && !['odul', 'not'].includes(x[5].tur)).forEach((x, i) => Y(`${i + 1}. ${TURAD16[x[5].tur] || x[5].tur} (${tTR16(x[5].tarih)})${(x[5].fotolar || []).length ? ' – taranmış/fotoğraflı kopya' : ''}`));
+    imza([[ogrt, 'Türkçe Öğretmeni']]); }
+  if (v.tur === 'odul') { baslik = 'TEBRİK BELGESİ';
+    Y(`Sevgili ${ad},`, { b: 1, sz: 26 }); Y(`${v.odul ? v.odul.toLocaleLowerCase('tr') + ' konusundaki' : 'Gösterdiğin'} örnek tutumun ve gayretin için seni tebrik ediyor, başarılarının devamını diliyorum.`, { sz: 24 });
+    if (v.aciklama) Y(v.aciklama); Y(tTR16(v.tarih), { r: 1 }); imza([[ogrt, 'Türkçe Öğretmeni']]); }
+  return { baslik, P, okul };
+}
+function belgeHtml16(B) {
+  return `<div class="belge16 yaz8"><div class="bb16"><div>T.C.<br>${esc(B.okul)}</div><h2>${esc(B.baslik)}</h2></div>${B.P.map(p => p[0] === 't' ? `<table class="ytab"><tbody>${p[1].map((s, i) => `<tr>${s.map((c, j) => (p[1][0].length > 2 && i === 0) || (p[1][0].length === 2 && j === 0) ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+    : p[0] === 'imza' ? `<div class="imza16">${p[1].map(([a, b]) => `<div><span>${esc(a)}</span><small>${esc(b)}</small><i>İmza</i></div>`).join('')}</div>`
+    : `<p style="${p[2].b ? 'font-weight:700;' : ''}${p[2].c ? 'text-align:center;' : ''}${p[2].r ? 'text-align:right;' : ''}">${esc(p[1])}</p>`).join('')}</div>`;
+}
+function belgeDocx16(Bs) {
+  return docx(Bs.map((B, k) => (k ? '\x3cw:p>\x3cw:r>\x3cw:br w:type="page"/>\x3c/w:r>\x3c/w:p>' : '') + wP('T.C.', { c: 1, after: 0 }) + wP(B.okul, { c: 1, after: 200 }) + wP(B.baslik, { c: 1, b: 1, sz: 26, after: 200 })
+    + B.P.map(p => p[0] === 't' ? wTablo(p[1].map((s, i) => s.map((c, j) => ({ t: c, b: (p[1][0].length > 2 && i === 0) || (p[1][0].length === 2 && j === 0) ? 1 : 0, g: (p[1][0].length > 2 && i === 0) || (p[1][0].length === 2 && j === 0) ? 1 : 0 }))), p[1][0].length > 2 ? [1600, 2400, 5638] : [3200, 6438]) + wP('', { after: 60 })
+      : p[0] === 'imza' ? wTablo([p[1].map(([a]) => ({ t: a, b: 1 })), p[1].map(([, b]) => b), p[1].map(() => '\n\nİmza')], p[1].map(() => Math.floor(9638 / p[1].length)))
+      : wP(p[1], { b: p[2].b, c: p[2].c, sz: p[2].sz, after: 100 })).join('')).join(''));
+}
+function belgeEkran16() {
+  const r = mfRows().find(x => x[1] === 'dav' && x[2] === V16.belge); if (!r) { V16.belge = null; return EKRAN11.dav(); }
+  const B = bel16(r);
+  return `<div class="card yazma8"><div class="olc11b"><button class="link" data-d16="belgekapat">← Dosyaya dön</button><span>${V16.msj ? esc(V16.msj) : ''}</span></div>
+    <div class="bar-row"><button class="btn blue" data-d16="yazdir">🖨️ Yazdır</button><button class="btn alt" data-d16="word:${esc(r[2])}">📄 Word olarak indir</button>${r[5].tur === 'veli' || r[5].tur === 'sozlesme' || r[5].tur === 'olay' ? `<label class="btn alt" for="foto16" data-d16="hedef:${esc(r[2])}">📷 İmzalı kopyanın fotoğrafını ekle</label>` : ''}</div>
+    <input type="file" id="foto16" accept="image/*,application/pdf" capture="environment" hidden><p class="note">Okul, öğretmen ve müdür adları Maarif dosyası → Ayarlar bölümünden gelir. İmzalattıktan sonra fotoğrafını çekip dosyaya ekleyebilirsiniz.</p></div>${belgeHtml16(B)}`;
+}
+
+/* ---------- Fotoğraf (Drive'a, öğrencinin klasörüne) ---------- */
+function kucult16(f) {
+  return new Promise((ok, no) => {
+    if (f.type === 'application/pdf') { if (f.size > 8e6) return no(new Error('PDF 8 MB\'tan büyük olamaz.')); const fr = new FileReader(); fr.onload = () => ok({ veri: fr.result, mime: f.type }); fr.onerror = no; return fr.readAsDataURL(f); }
+    const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => { const k = Math.min(1, 1800 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok({ veri: c.toDataURL('image/jpeg', 0.82), mime: 'image/jpeg' }); };
+    img.onerror = () => no(new Error('Görüntü okunamadı.')); img.src = u;
+  });
+}
+async function fotoYukle16(f) {
+  const kim = V16.kim; if (!kim) return; V16.fotoYuk = true; V16.msj = ''; mfTazele11();
+  try {
+    const { veri, mime } = await kucult16(f), o = ogr16(kim);
+    const sonuc = await api('davFotoYukle', S.ogrtSifre, kim, `${o[1]}-${o[2]} ${adOf16(o)} - ${bugun16()} - ${f.name}`.slice(0, 120), veri.split(',')[1], mime);
+    const hedef = V16.hedef && mfRows().find(x => x[1] === 'dav' && x[2] === V16.hedef);
+    if (hedef) { const v = Object.assign({}, hedef[5], { fotolar: (hedef[5].fotolar || []).concat([{ id: sonuc.id, ad: f.name }]) }); yerelYaz15('dav', hedef[2], v); await api('maarifKaydet', S.ogrtSifre, 'dav', hedef[2], v); }
+    else { const id = 'd' + Date.now().toString(36), v = { tur: 'foto', tarih: bugun16(), kim, ad: adOf16(o), sube: o[1], no: o[2], fotolar: [{ id: sonuc.id, ad: f.name }], olusturma: Date.now() }; yerelYaz15('dav', id, v); await api('maarifKaydet', S.ogrtSifre, 'dav', id, v); }
+    V16.fotolar[sonuc.id] = veri.startsWith('data:image') ? veri : 1; V16.msj = '✅ Fotoğraf öğrencinin dosyasına eklendi (Google Drive\'ınızda saklanır).';
+  } catch (e) { V16.msj = 'Fotoğraf yüklenemedi: ' + (e.message || e); }
+  V16.fotoYuk = false; V16.hedef = null; mfTazele11();
+}
+async function fotoAc16(id) {
+  if (V16.fotolar[id] && V16.fotolar[id] !== 1) { const w = window.open(); if (w) w.document.write(`<img src="${V16.fotolar[id]}" style="max-width:100%">`); return; }
+  try { const r = await api('davFotoGetir', S.ogrtSifre, id); if (r.mime.startsWith('image/')) { V16.fotolar[id] = 'data:' + r.mime + ';base64,' + r.veri; mfTazele11(); } else window.open(r.url, '_blank'); }
+  catch (e) { V16.msj = 'Fotoğraf açılamadı: ' + (e.message || e); mfTazele11(); }
+}
+
+/* ---------- Olaylar ---------- */
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-d16]'); if (!b) return;
+  const [a, x] = b.dataset.d16.split(/:(.*)/s);
+  if (a === 'hedef') { V16.hedef = x || null; return; }
+  ev.preventDefault();
+  if (a === 'ac') { V16.kim = x; V16.form = null; V16.belge = null; V16.msj = ''; }
+  else if (a === 'geri') { V16.kim = null; V16.msj = ''; }
+  else if (a === 'yeni') { const d = durum16(V16.kim), son = davRows16(V16.kim).filter(r => r[5].tur === 'olay').at(-1); V16.form = { tur: x, tarih: bugun16(), maddeler: x === 'olay' ? [] : son ? son[5].maddeler : [] }; V16.msj = ''; if (x !== 'olay' && x !== 'odul' && x !== 'not' && !son && x !== 'sevk') V16.msj = d.olay ? '' : 'İpucu: önce bir olay kaydı oluşturursanız belgede davranışlar kendiliğinden yer alır.'; }
+  else if (a === 'iptal') { V16.form = null; V16.msj = ''; }
+  else if (a === 'ekle') { formOku16(); V16.form.aciklama = (V16.form.aciklama ? V16.form.aciklama + ' ' : '') + x; }
+  else if (a === 'kaydet') return kaydet16();
+  else if (a === 'belge') { V16.belge = x; V16.msj = ''; }
+  else if (a === 'belgekapat') { V16.belge = null; V16.msj = ''; }
+  else if (a === 'yazdir') return mfYazdir('.belge16');
+  else if (a === 'word') { const r = mfRows().find(y => y[2] === x && y[1] === 'dav'); if (r) indir(belgeDocx16([bel16(r)]), dosyaAdi(`${r[5].sube}-${r[5].no} ${r[5].ad} - ${TURAD16[r[5].tur]} - ${tTR16(r[5].tarih)}`) + '.docx'); return; }
+  else if (a === 'tumword') { const l = davRows16(V16.kim).filter(r => !['foto', 'not'].includes(r[5].tur)); if (!l.length) { V16.msj = 'Dosyada belge yok.'; } else { const o = ogr16(V16.kim); indir(belgeDocx16(l.map(bel16)), dosyaAdi(`${o[1]}-${o[2]} ${adOf16(o)} - davranış dosyası`) + '.docx'); return; } }
+  else if (a === 'foto') return fotoAc16(x);
+  else if (a === 'sil') { if (!confirm('Bu kayıt silinsin mi? (Drive\'daki fotoğraflar silinmez.)')) return; try { await api('maarifSil', S.ogrtSifre, 'dav', x, ''); S.maarif = mfRows().filter(r => !(r[1] === 'dav' && r[2] === x)); V16.msj = 'Kayıt silindi.'; } catch (e) { V16.msj = 'Silinemedi: ' + (e.message || e); } }
+  mfTazele11();
+});
+document.addEventListener('change', ev => { if (ev.target.id === 'foto16' && ev.target.files[0]) { const f = ev.target.files[0]; ev.target.value = ''; fotoYukle16(f); } });
+
+if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
+  _foto16: {},
+  davFotoYukle(s, kim, ad, b64, mime) { const id = 'f' + Date.now().toString(36); this._foto16[id] = { veri: b64, mime, url: '#' }; return { id, url: '#' }; },
+  davFotoGetir(s, id) { const f = this._foto16[id]; if (!f) throw new Error('Tanıtım sürümünde fotoğraf yalnızca bu oturumda tutulur.'); return f; }
+});
 
 
 /* ---------- Olaylar ---------- */
