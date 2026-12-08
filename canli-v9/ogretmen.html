@@ -745,6 +745,21 @@ tr.cik13 td{opacity:.55}
 .ozet17{margin:0;padding-left:18px}.ozet17 li{margin:4px 0}.ozet17 small{display:block;color:#4d5470}
 .belge16 td{white-space:pre-line}
 
+.nav18{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.nav18 button{border:1.5px solid #d3d8ec;background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer;color:#2b3256}
+.nav18 button.on{background:#2d3a8c;border-color:#2d3a8c;color:#fff;font-weight:700}
+.is18 tr.ok td{color:#5d6a5f}.is18 tr.gec td:first-child{color:#b03a2e}.is18 td:first-child{width:32px;font-size:18px;text-align:center}.is18 td:last-child{white-space:nowrap;text-align:right}
+.plan18 tr.ok{background:#eef8f1}.plan18 tr.simdi{background:#fff6df;outline:2px solid #e3b23c}.plan18 td{vertical-align:top;font-size:14px}.n18{display:block;margin-top:4px;width:100%;min-width:140px;padding:5px 7px;border:1.5px solid #e0b7b0;border-radius:7px;font:inherit;font-size:13px}
+.tahta18{text-align:center;background:#2f4a3a;color:#fff;border-radius:8px;padding:6px;margin:8px auto 12px;max-width:520px;font-weight:700;font-size:14px}
+.sinif18{display:grid;gap:10px;overflow-x:auto}.sira18{display:flex;gap:14px;justify-content:center}.masa18{display:flex;gap:3px;background:#efe4d2;border:2px solid #c9b18c;border-radius:8px;padding:5px}
+.kol18{width:128px;font:inherit;font-size:12.5px;padding:6px 4px;border:1.5px solid #cfd4e8;border-radius:6px;background:#fff}.kol18.k{border-color:#d77fa1;background:#fff3f7}.kol18.e{border-color:#6d95d6;background:#f2f6ff}
+.sayi18{width:58px;padding:5px;border:1.5px solid #cfd4e8;border-radius:7px;font:inherit;margin-left:4px}
+.cins18{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.cins18 button{border:1.5px solid #cfd4e8;background:#fff;border-radius:6px;padding:2px 8px;margin-left:3px;cursor:pointer;font:inherit;font-size:13px}.cins18 button.on{background:#2d3a8c;color:#fff;border-color:#2d3a8c}
+.s18{display:block;margin:10px 0;font-weight:700;font-size:14.5px}.s18 input:not([type=checkbox]),.s18 select,.s18 textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1.5px solid #cfd4e8;border-radius:9px;font:inherit;font-weight:400}
+.cb18{display:flex;gap:8px;align-items:center}.sec18{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;font-weight:400}.sec18 label{border:1.5px solid #cfd4e8;border-radius:999px;padding:4px 10px;font-size:13.5px}
+.aday18{display:flex;gap:6px;margin-top:5px}.aday18 select{flex:1}.aday18 input{width:90px}
+.belge16 p{white-space:pre-line}.b18 td,.b18 th{white-space:pre-line}
+@media(max-width:640px){.kol18{width:96px;font-size:11.5px}.sira18{gap:6px}}
+
 
 </style>
 <script>window.__SNF = '6'; window.__URL = ''; window.__FURL = 'https://ornek-ogrenci-baglantisi';</script><script>
@@ -10803,7 +10818,7 @@ const OCR17 = [[/özel eğitim|ram rapor|bep\b|bireyselleştirilmiş|hafif düze
   [/dikkat eksikliği|hiperaktivite|dehb|depresyon|anksiyete|kaygı bozukluğu|psikiyatri|ruh sağlığı/i, 27], [/astım|epilepsi|diyabet|şeker hastal|kalp hastal|kronik|süreğen|çölyak/i, 26],
   [/boşan/i, 6], [/ayrı yaşa/i, 5], [/şehit/i, 12], [/koruyucu aile/i, 15], [/sevgi ev/i, 16], [/çocuk evleri|yetiştirme yurdu|kurum bakım/i, 17],
   [/danışmanlık tedbir/i, 28], [/eğitim tedbir/i, 29], [/mevsimlik/i, 22], [/vefat|ölüm belgesi|hayatını kaybet/i, 35], [/devamsız/i, 31], [/sosyal yardım|yardımlaşma|muhtaçlık/i, 30]];
-const ALAN17 = [['Aile', [['kiminle', 'Kiminle yaşıyor'], ['birliktelik', 'Anne-baba'], ['annehayat', 'Anne'], ['babahayat', 'Baba'], ['anneegitim', 'Annenin öğrenimi'], ['babaegitim', 'Babanın öğrenimi'], ['annemeslek', 'Annenin mesleği'], ['babameslek', 'Babanın mesleği'], ['kardes', 'Kardeş sayısı'], ['kacinci', 'Kaçıncı çocuk'], ['sehit', 'Şehit / gazi yakını']]],
+const ALAN17 = [['Aile', [['cinsiyet', 'Cinsiyet'], ['kiminle', 'Kiminle yaşıyor'], ['birliktelik', 'Anne-baba'], ['annehayat', 'Anne'], ['babahayat', 'Baba'], ['anneegitim', 'Annenin öğrenimi'], ['babaegitim', 'Babanın öğrenimi'], ['annemeslek', 'Annenin mesleği'], ['babameslek', 'Babanın mesleği'], ['kardes', 'Kardeş sayısı'], ['kacinci', 'Kaçıncı çocuk'], ['sehit', 'Şehit / gazi yakını']]],
   ['Ev ve imkânlar', [['oda', 'Odası'], ['calismayeri', 'Çalışma yeri'], ['internet', 'İnternet'], ['cihaz', 'Bilgisayar / tablet'], ['maddi', 'Geçim durumu'], ['mevsimlik', 'Mevsimlik işçilik'], ['calisiyor', 'İşte çalışıyor'], ['ulasim', 'Okula ulaşım']]],
   ['Sağlık ve özel durumlar', [['surekli', 'Süreğen hastalık'], ['surekliacik', 'Açıklama'], ['ilac', 'Okulda ilaç'], ['ilacacik', 'İlaç / saat'], ['alerji', 'Alerji'], ['duyu', 'Görme / işitme'], ['ozelegitim', 'Özel eğitim raporu'], ['ozelegitimacik', 'Rapor alanı'], ['ozelyetenek', 'Özel yetenek'], ['ruhsal', 'Ruhsal tanı / tedavi'], ['ruhsalacik', 'Açıklama'], ['ailesurekli', 'Ailede süreğen hastalık'], ['aileruhsal', 'Ailede ruhsal hastalık']]],
   ['Öğrenciyi tanıma', [['ilgi', 'İlgi alanları'], ['sevdigi', 'Sevdiği dersler'], ['zorlandigi', 'Zorlandığı dersler'], ['hedef', 'Hedefi'], ['ekran', 'Ekran süresi'], ['okuma', 'Kitap okuma'], ['ozel', 'Öğretmenin bilmesi gereken'], ['iletisim', 'İletişim zamanı']]]];
@@ -11028,6 +11043,343 @@ if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
   veliLinki(s, sube, y) { return { url: y === 'kapat' ? '' : 'https://script.google.com/macros/s/ORNEK/exec?s=' + String(sube).charAt(0) + '&veli=ornekbaglanti' }; },
   rehberBelgeYukle(s, kim, ad, b64, mime) { return this.davFotoYukle(s, kim, ad, b64, mime); }
 });
+
+/* ===================== v18 ÖĞRETMEN: Sınıf rehber öğretmeni dosyası =====================
+   Dayanak: MEB Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği (14.08.2020) md. 23 – sınıf rehber öğretmeninin görevleri;
+   TTK 09.07.2020/17 Sınıf Rehberlik Programı (6. sınıf, 36 hafta); 2026-2027 çalışma takvimi (14.09.2026–25.06.2027; ara tatiller 16–20.11, 25.01–05.02, 08–12.03).
+   Kayıt türleri (yalnızca öğretmen): 'rhk' (görüşme, veli toplantısı, sınıf başkanı, sınıf kuralları, ev ziyareti), 'rhplan', 'rhoturma', 'rhcins', 'rhrapor', 'rhteslim'. */
+const V18 = { ekran: 'ozet', form: null, belge: null, msj: '', sec: null, raporD: 1 };
+const KAZ18 = [[[1], 'İyilik hâlini destekleyen davranışları yaşamında uygular.', 'Sosyal Duygusal', 'Kişisel Güvenliğini Sağlama'],
+  [[2], 'Zamanını ihtiyaçları ve sorumlulukları çerçevesinde planlar.', 'Akademik', 'Eğitsel Planlama ve Başarı'],
+  [[3], 'Okula hazırlıklı gelme ile akademik gelişimi arasında bağ kurar.', 'Akademik', 'Akademik Anlayış ve Sorumluluk'],
+  [[4], 'Başarmak için çalışmanın gerekliliğini fark eder.', 'Akademik', 'Akademik Anlayış ve Sorumluluk'],
+  [[5], 'Karakter güçleriyle kendi yaşamı arasında bağ kurar.', 'Sosyal Duygusal', 'Benlik Farkındalığı'],
+  [[6], 'Takım çalışmalarının kişisel gelişimine etkilerini fark eder.', 'Sosyal Duygusal', 'Kişiler Arası Beceriler'],
+  [[7], 'Öğrenme etkinliklerine katılmasını engelleyen düşünce ve davranışlarını fark eder.', 'Akademik', 'Akademik Anlayış ve Sorumluluk'],
+  [[8], 'Duyguların insan yaşamı için önemini kabul eder.', 'Sosyal Duygusal', 'Duyguları Anlama ve Yönetme'],
+  [[9], 'Duygularını uygun biçimde ifade etme alışkanlığı kazanır.', 'Sosyal Duygusal', 'Duyguları Anlama ve Yönetme'],
+  [[10, 11], 'Çatışma çözme becerilerini kullanır.', 'Sosyal Duygusal', 'Karar Verme'],
+  [[12], 'Durum ve olayların bireylerin duygusuna etkisini fark eder.', 'Sosyal Duygusal', 'Duyguları Anlama ve Yönetme'],
+  [[13], 'Sınıf tartışmalarında dinleyici ve katılımcı rolü üstlenir.', 'Sosyal Duygusal', 'Kişiler Arası Beceriler'],
+  [[14], 'Hoşlandığı etkinliklerin ilgilerinin bir göstergesi olabileceğini fark eder.', 'Kariyer', 'Kariyer Farkındalığı'],
+  [[15], 'İlgileri ile dersleri ilişkilendirir.', 'Kariyer', 'Kariyer Hazırlığı'],
+  [[16], 'Yaşam amaçlarına ulaşmak için bir eylem planı hazırlar.', 'Sosyal Duygusal', 'Karar Verme'],
+  [[17], 'Yaşadığı yoğun duyguları yönetir.', 'Sosyal Duygusal', 'Duyguları Anlama ve Yönetme'],
+  [[18], 'İyi oluşunu destekleyen duyguların yaşamındaki önemini fark eder.', 'Sosyal Duygusal', 'Duyguları Anlama ve Yönetme'],
+  [[19], 'Okul içindeki ve dışındaki eğitsel ve sosyal etkinliklere katılmanın gelişimine katkılarını değerlendirir.', 'Akademik', 'Akademik Anlayış ve Sorumluluk'],
+  [[20], 'Eğitsel etkinliklerdeki başarısızlıkların öğrenme sürecinin bir parçası olduğunu kabul eder.', 'Akademik', 'Eğitsel Planlama ve Başarı'],
+  [[21], 'Öğrenme sürecinde deneyimlediği başarısızlıkların üstesinden gelmek için farklı çözüm yolları dener.', 'Akademik', 'Eğitsel Planlama ve Başarı'],
+  [[22], 'Kişisel hakların korunması ve kişisel güvenliğin sağlanması için yönergeleri izler.', 'Sosyal Duygusal', 'Kişisel Güvenliğini Sağlama'],
+  [[23], 'Kişisel güvenliği için “Hayır!” demenin önemine inanır.', 'Sosyal Duygusal', 'Kişisel Güvenliğini Sağlama'],
+  [[24], 'Fiziksel ve duygusal değişimini fark eder.', 'Sosyal Duygusal', 'Benlik Farkındalığı'],
+  [[25], 'Karar verme sürecinde alternatif düşünceler geliştirmenin önemini açıklar.', 'Sosyal Duygusal', 'Karar Verme'],
+  [[26], 'Başarılı olduğu durumlar için kendini takdir eder.', 'Sosyal Duygusal', 'Benlik Farkındalığı'],
+  [[27], 'Yapabildiği etkinliklerin, yeteneklerinin bir göstergesi olabileceğini fark eder.', 'Kariyer', 'Kariyer Farkındalığı'],
+  [[28, 29], 'Derslerin etkinliklerini yetenekleriyle ilişkilendirir.', 'Kariyer', 'Kariyer Hazırlığı'],
+  [[30], 'Davranışlarının kendisine ve çevresine etkilerini fark eder.', 'Sosyal Duygusal', 'Benlik Farkındalığı'],
+  [[31], 'Kendini tanımlayan özelliklerin değişebilir olduğunu fark eder.', 'Sosyal Duygusal', 'Benlik Farkındalığı'],
+  [[32], 'İnsanların farklı karakter güçlerine sahip olmasının kişiler arası ilişkilere zenginlik katacağını bilir.', 'Sosyal Duygusal', 'Kişiler Arası Beceriler'],
+  [[33], 'Çalışarak bir şey üretmenin sorumluluğunu alır.', 'Kariyer', 'Kariyer Farkındalığı'],
+  [[34], 'Kendi ilgileri ile mesleklerin özelliklerini ilişkilendirir.', 'Kariyer', 'Kariyer Farkındalığı'],
+  [[35], 'Derslerin mesleklerle ilişkisini açıklar.', 'Kariyer', 'Kariyer Hazırlığı'],
+  [[36], 'Sınıf rehberlik programı etkinliklerine/yaşantılarına ilişkin duygu ve düşüncelerini yansıtır.', 'Tüm Alanlar', 'Yansıtma']];
+const GOREV18 = [['a', 'Sınıf rehberlik planını hazırlar; ekim ayının ikinci haftası sonuna kadar müdür onayına sunar, bir örneğini rehberlik servisine verir ve uygular.', 'plan'],
+  ['b', 'Sınıf rehberlik programındaki etkinlikleri sınıfında uygular.', 'plan'], ['c', 'Öğrencilerin rehberlik ihtiyaçlarını belirler, rehberlik servisine iletir.', 'ogr'],
+  ['ç', 'Okul rehberlik programının hedefleri doğrultusundaki çalışmalarda rehberlik servisiyle iş birliği yapar.', 'gorusme'], ['d', 'Her yıl kasım ayında risk altındaki öğrencilere ilişkin bilgileri rehberlik servisine iletir.', 'ogr'],
+  ['e', 'Uzmanlık gerektirmeyen bireyi tanıma tekniklerini rehber öğretmenle iş birliği içinde uygular, sonuçları paylaşır.', 'ogr'], ['f', 'Sınıfa yeni gelen ya da uyum güçlüğü yaşayan öğrencilerin uyumu için rehber öğretmenle çalışır.', 'gorusme'],
+  ['g', 'Öğrencileri ilgi ve yeteneklerine göre kulüp, seçmeli ders ve sosyal etkinliklere yönlendirir.', 'ogr'], ['ğ', 'Risk altında olduğunu fark ettiği öğrencileri rehberlik servisine bildirir.', 'ogr'],
+  ['h', 'Öğrencilerin öğrenme stillerini tanımalarına ve başarılarını artırmalarına destek olur.', 'plan'], ['ı', 'Sınıf rehberlik çalışmalarına ilişkin raporu her dönem sonunda müdüre sunar.', 'rapor'],
+  ['i', 'Sosyal-duygusal, akademik ve kariyer desteğine ihtiyaç duyan öğrencileri rehberlik servisine yönlendirir.', 'gorusme'], ['j', 'Müdürün verdiği diğer rehberlik görevlerini yapar.', '']];
+const KONU18 = ['Akademik başarı', 'Ders çalışma', 'Davranış', 'Devamsızlık', 'Okula uyum', 'Akran ilişkileri', 'Aile', 'Sağlık', 'Duygusal durum', 'Kariyer / ilgi', 'Kulüp / etkinlik', 'Diğer'];
+const TURAD18 = { gorusme: 'Görüşme', veli: 'Veli toplantısı', baskan: 'Sınıf başkanı seçimi', kural: 'Sınıf kuralları', ev: 'Ev ziyareti' };
+const EKR18 = [['ozet', '📋 Görevler ve takvim'], ['ogr', '👨‍👩‍👧 Öğrenciler ve risk'], ['plan', '🗓️ Rehberlik planı'], ['oturma', '🪑 Oturma planı'], ['gorusme', '💬 Görüşmeler'], ['veli', '👪 Veli toplantıları'], ['tutanak', '📝 Tutanaklar'], ['rapor', '📊 Raporlar ve dosya']];
+
+/* ---------- Yardımcılar ---------- */
+const g18 = d => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+const tr18 = t => t ? String(t).slice(0, 10).split('-').reverse().join('.') : '';
+const rhk18 = tur => mfRows().filter(r => r[1] === 'rhk' && r[5] && (!tur || r[5].tur === tur)).sort((a, b) => String(b[5].tarih).localeCompare(String(a[5].tarih)));
+const sube18 = () => rehberSube17();
+const ogrAd18 = o => o ? o[3] + ' ' + o[4] : '';
+const ogrBul18 = kim => ogrler17().find(o => o[0] === kim);
+const cins18 = kim => { const c = (mfGet('rhcins', sube18()) || {})[kim]; if (c) return c; const f = obf17(kim); return f && f.cinsiyet ? (f.cinsiyet === 'Kız' ? 'K' : 'E') : ''; };
+const teslim18 = () => mfGet('rhteslim', sube18()) || {};
+/* Ders haftaları: 2026-2027 takvimine göre (tatil haftaları atlanır) */
+function haftalar18() {
+  const bas = new Date(2026, 8, 14), son = new Date(2027, 5, 25), tatil = ['2026-11-16', '2027-01-25', '2027-02-01', '2027-03-08'], l = [];
+  for (let d = new Date(bas); d <= son; d.setDate(d.getDate() + 7)) { const k = g18(d); if (!tatil.includes(k)) { const c = new Date(d); c.setDate(c.getDate() + 4); l.push([k, g18(c)]); } }
+  return l;
+}
+const haftaAd18 = n => { const h = haftalar18()[n - 1]; return h ? tr18(h[0]).slice(0, 5) + '–' + tr18(h[1]) : ''; };
+const buHafta18 = () => { const b = g18(Date.now()), l = haftalar18(); const i = l.findIndex(h => b <= h[1]); return i < 0 ? l.length : i + 1; };
+const planK18 = () => mfGet('rhplan', sube18()) || {};
+
+/* ---------- Belge (HTML + Word) ---------- */
+function bas18(baslik, P) { const a = mfAyar(); return { okul: a.okul || '................................ Ortaokulu', baslik, P }; }
+function html18(B) {
+  return `<div class="belge16 yaz8"><div class="bb16"><div>T.C.<br>${esc(B.okul)}</div><h2>${esc(B.baslik)}</h2></div>${B.P.map(p => {
+    if (p[0] === 't') { const o = p[2] || {}, bas = o.bas !== false && p[1][0].length > 2; return `<table class="ytab b18"><tbody>${p[1].map((s, i) => `<tr>${s.map((c, j) => (bas && i === 0) || (!bas && p[1][0].length === 2 && j === 0) ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; }
+    if (p[0] === 'imza') return `<div class="imza16">${p[1].map(([a, b]) => `<div><span>${esc(a)}</span><small>${esc(b)}</small><i>İmza</i></div>`).join('')}</div>`;
+    return `<p style="${p[2] && p[2].b ? 'font-weight:700;' : ''}${p[2] && p[2].c ? 'text-align:center;' : ''}${p[2] && p[2].r ? 'text-align:right;' : ''}">${esc(p[1])}</p>`; }).join('')}</div>`;
+}
+function docx18(Bs) {
+  return docx(Bs.map((B, k) => (k ? '\x3cw:p>\x3cw:r>\x3cw:br w:type="page"/>\x3c/w:r>\x3c/w:p>' : '') + wP('T.C.', { c: 1, after: 0 }) + wP(B.okul, { c: 1, after: 200 }) + wP(B.baslik, { c: 1, b: 1, sz: 26, after: 200 })
+    + B.P.map(p => {
+      if (p[0] === 't') { const o = p[2] || {}, n = p[1][0].length, bas = o.bas !== false && n > 2, w = o.w || (n === 2 ? [3200, 6438] : Array(n).fill(Math.floor(9638 / n)));
+        return wTablo(p[1].map((s, i) => s.map((c, j) => { const h = (bas && i === 0) || (!bas && n === 2 && j === 0); return { t: c, b: h ? 1 : 0, g: h ? 1 : 0 }; })), w) + wP('', { after: 60 }); }
+      if (p[0] === 'imza') return wTablo([p[1].map(([a]) => ({ t: a, b: 1 })), p[1].map(([, b]) => b), p[1].map(() => '\n\nİmza')], p[1].map(() => Math.floor(9638 / p[1].length)));
+      return wP(p[1], { b: p[2] && p[2].b, c: p[2] && p[2].c, after: 100 }); }).join('')).join(''));
+}
+const imzaRehber18 = (ek) => { const a = mfAyar(); return ['imza', [[a.ogretmen || '........................', sube18() + ' Sınıf Rehber Öğretmeni']].concat(ek || [])]; };
+const imzaMudur18 = () => { const a = mfAyar(); return [a.mudur || '........................', 'Okul Müdürü']; };
+
+/* ---------- Belgeler ---------- */
+function planB18() {
+  const pk = planK18(), rows = [['Hafta', 'Tarih', 'Gelişim / yeterlik alanı', 'Kazanım', 'Uygulayan']];
+  KAZ18.forEach(([hf, k, g, y], i) => rows.push([hf.join('–'), hf.map(haftaAd18).join('\n'), g + ' / ' + y, k, (pk[i] || {}).rehber ? 'Okul rehber öğretmeni' : 'Sınıf rehber öğretmeni']));
+  rows.push(['37', haftaAd18(37), '—', 'Yıl sonu değerlendirmesi, sınıf rehberlik çalışmaları raporu', 'Sınıf rehber öğretmeni']);
+  return bas18(`${egitimYili()} EĞİTİM ÖĞRETİM YILI ${sube18()} SINIFI SINIF REHBERLİK PLANI`, [['t', [['Sınıf / şube', sube18()], ['Sınıf rehber öğretmeni', mfAyar().ogretmen || ''], ['Dayanak', 'Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği md. 23; Sınıf Rehberlik Programı (TTK 09.07.2020/17)']]],
+    ['t', rows, { w: [700, 1500, 2000, 4038, 1400] }],
+    ['p', 'Etkinlikler MEB "Ortaokul Sınıf Rehberlik Etkinlikleri" kitabındaki ilgili hafta etkinliğiyle, sınıfın ihtiyaçları dikkate alınarak uygulanır. Planın bir örneği okul rehberlik ve psikolojik danışma servisine verilir.', {}],
+    ['p', 'UYGUNDUR\n..../10/2026', { c: 1, b: 1 }], ['imza', [[mfAyar().ogretmen || '........................', sube18() + ' Sınıf Rehber Öğretmeni'], imzaMudur18()]]]);
+}
+function oturmaB18() {
+  const O = oturma18(), rows = [];
+  for (let r = 0; r < O.sira; r++) rows.push(Array.from({ length: O.sutun }, (_, c) => Array.from({ length: O.kisi }, (_, k) => { const kim = O.yer[`${r}-${c}-${k}`]; const o = kim && ogrBul18(kim); return o ? o[2] + ' ' + ogrAd18(o) : '—'; }).join('\n')));
+  return bas18(`${sube18()} SINIFI OTURMA PLANI`, [['p', 'TAHTA / ÖĞRETMEN MASASI', { c: 1, b: 1 }], ['t', [Array.from({ length: O.sutun }, (_, c) => (c + 1) + '. sıra dizisi')].concat(rows)], ['p', 'Düzenleme tarihi: ' + tr18(O.tarih || g18(Date.now())), { r: 1 }], imzaRehber18()]);
+}
+function kayitB18(r) {
+  const v = r[5], o = v.kim && ogrBul18(v.kim), a = mfAyar();
+  if (v.tur === 'gorusme') return bas18(v.kimle === 'Öğrenci' ? 'ÖĞRENCİ GÖRÜŞME FORMU' : 'VELİ GÖRÜŞME FORMU', [['t', [['Öğrencinin adı soyadı', ogrAd18(o) || v.ad || ''], ['Sınıfı / No', (o ? o[1] + ' / ' + o[2] : '')], ['Görüşme tarihi', tr18(v.tarih)], ['Görüşülen', v.kimle + (v.yakin ? ' (' + v.yakin + ')' : '') + (v.veliad ? ' – ' + v.veliad : '')], ['Görüşmeyi yapan', (a.ogretmen || '........................') + ', sınıf rehber öğretmeni'], ['Görüşme konusu', (v.konular || []).join(', ')]]],
+    ['p', 'Görüşmenin özeti:', { b: 1 }], ['p', v.ozet || '', {}], ['p', 'Alınan kararlar / yapılacaklar:', { b: 1 }], ['p', v.karar || '', {}],
+    ['t', [['Takip tarihi', tr18(v.takip)], ['Rehberlik servisine yönlendirme', v.yonlendir ? 'Yapıldı' : 'Yapılmadı']]], imzaRehber18(v.kimle !== 'Öğrenci' ? [[v.veliad || '........................', 'Veli']] : [[ogrAd18(o) || '', 'Öğrenci']])]);
+  if (v.tur === 'veli') { const k = v.katilim || {}, l = ogrler17();
+    return bas18('SINIF VELİ TOPLANTISI TUTANAĞI', [['t', [['Sınıf / şube', sube18()], ['Tarih / saat', tr18(v.tarih) + (v.saat ? ' · ' + v.saat : '')], ['Yer', v.yer || sube18() + ' sınıfı'], ['Katılan veli sayısı', String(Object.values(k).filter(Boolean).length) + ' / ' + l.length]]],
+      ['p', 'Gündem:', { b: 1 }], ...String(v.gundem || '').split('\n').filter(Boolean).map((g, i) => ['p', (i + 1) + '. ' + g.replace(/^\d+[.)]\s*/, ''), {}]),
+      ['p', 'Görüşülen konular:', { b: 1 }], ['p', v.konusulan || '', {}], ['p', 'Alınan kararlar:', { b: 1 }], ['p', v.karar || '', {}], imzaRehber18(),
+      ['p', 'VELİ KATILIM LİSTESİ', { c: 1, b: 1 }], ['t', [['No', 'Öğrenci', 'Katılan veli', 'İmza']].concat(l.map(o => [o[2], ogrAd18(o), k[o[0]] || '', ''])), { w: [800, 3400, 2400, 3038] }]]); }
+  if (v.tur === 'baskan') { const ad = (v.adaylar || []).filter(x => x.ad);
+    return bas18('SINIF BAŞKANI VE BAŞKAN YARDIMCISI SEÇİM TUTANAĞI', [['p', `${egitimYili()} eğitim öğretim yılında ${sube18()} sınıfında ${tr18(v.tarih)} tarihinde, sınıf rehber öğretmeni gözetiminde gizli oy ve açık sayım ile seçim yapılmıştır. Sınıf mevcudu ${ogrler17().length}, oy kullanan öğrenci sayısı ${v.oy || '....'}'dir.`, {}],
+      ['t', [['Sıra', 'Aday', 'Aldığı oy']].concat(ad.map((x, i) => [String(i + 1), x.ad, String(x.oy || 0)]))],
+      ['t', [['Sınıf başkanı', v.baskan || ''], ['Başkan yardımcısı', v.yardimci || '']]], ['p', 'Seçim sonucu sınıfa duyurulmuş, işbu tutanak düzenlenmiştir.', {}],
+      ['imza', [[a.ogretmen || '........................', 'Sınıf Rehber Öğretmeni'], [v.gorevli1 || '........................', 'Sayım görevlisi öğrenci'], [v.gorevli2 || '........................', 'Sayım görevlisi öğrenci']]]]); }
+  if (v.tur === 'kural') return bas18(`${sube18()} SINIFI SINIF KURALLARIMIZ`, [['p', `Aşağıdaki kurallar ${tr18(v.tarih)} tarihinde sınıfımızda birlikte belirlenmiştir. Kurallara uymayı kabul ediyoruz.`, {}],
+    ...String(v.kurallar || '').split('\n').filter(Boolean).map((k, i) => ['p', (i + 1) + '. ' + k.replace(/^\d+[.)]\s*/, ''), { b: 1 }]), imzaRehber18(),
+    ['p', 'ÖĞRENCİ İMZA LİSTESİ', { c: 1, b: 1 }], ['t', [['No', 'Öğrenci', 'İmza']].concat(ogrler17().map(o => [o[2], ogrAd18(o), ''])), { w: [900, 5000, 3738] }]]);
+  if (v.tur === 'ev') return bas18('EV ZİYARETİ FORMU', [['t', [['Öğrencinin adı soyadı', ogrAd18(o)], ['Sınıfı / No', o ? o[1] + ' / ' + o[2] : ''], ['Ziyaret tarihi', tr18(v.tarih)], ['Ziyaret edenler', v.edenler || (a.ogretmen || '')], ['Görüşülen aile bireyleri', v.gorusulen || '']]],
+    ['p', 'Ziyaretin amacı:', { b: 1 }], ['p', v.amac || '', {}], ['p', 'Gözlemler:', { b: 1 }], ['p', v.gozlem || '', {}], ['p', 'Sonuç ve öneriler:', { b: 1 }], ['p', v.karar || '', {}], imzaRehber18([[v.gorusulen || '........................', 'Veli']])]);
+  return bas18(TURAD18[v.tur] || 'KAYIT', [['p', JSON.stringify(v), {}]]);
+}
+function raporHesap18(d) {
+  const l = ogrler17(), bas = d === 1 ? '2026-09-01' : '2027-01-25', son = d === 1 ? '2027-01-24' : '2027-07-01', ic = t => t >= bas && t <= son;
+  const pk = planK18(), hf = buHafta18(), haf = KAZ18.map((k, i) => [i, k]).filter(([i, k]) => (d === 1 ? k[0][0] <= 18 : k[0][0] > 18) && ((pk[i] || {}).ok || k[0].at(-1) < hf));
+  const yapilmadi = haf.filter(([i]) => !(pk[i] || {}).ok).map(([i, k]) => [k[0].join('–'), (pk[i] || {}).neden || '']);
+  const say = fn => { const s = { K: 0, E: 0 }; l.forEach(o => { if (fn(o)) { const c = cins18(o[0]); if (c) s[c]++; else s.E += 0, s.B = (s.B || 0) + 1; } }); return s; };
+  const obf = say(o => { const f = obf17(o[0]); return f && ic(g18(f.gonderim)); }), gor = rhk18('gorusme').filter(r => ic(r[5].tarih));
+  const gorO = say(o => gor.some(r => r[5].kim === o[0] && r[5].kimle !== 'Veli'));
+  const yon = gor.filter(r => r[5].yonlendir).map(r => [r[5].kim, (r[5].konular || []).join(', ') || 'Görüşme']).concat(typeof davRows16 === 'function' ? mfRows().filter(r => r[1] === 'dav' && r[5] && r[5].tur === 'rehber' && r[5].sube === sube18() && ic(r[5].tarih)).map(r => [r[5].kim, 'Davranış']) : []);
+  const vt = rhk18('veli').filter(r => ic(r[5].tarih)), vtS = { Anne: 0, Baba: 0, Diğer: 0 }; vt.forEach(r => Object.values(r[5].katilim || {}).forEach(x => { if (x) vtS[x] = (vtS[x] || 0) + 1; }));
+  const vgS = { Anne: 0, Baba: 0, Diğer: 0 }; gor.filter(r => r[5].kimle !== 'Öğrenci').forEach(r => { vgS[r[5].yakin || 'Diğer'] = (vgS[r[5].yakin || 'Diğer'] || 0) + 1; });
+  const fa = []; rhk18().filter(r => ic(r[5].tarih)).forEach(r => { const v = r[5]; if (v.tur === 'baskan') fa.push(`Sınıf başkanı seçimi yapıldı (${tr18(v.tarih)}).`); if (v.tur === 'kural') fa.push(`Sınıf kuralları öğrencilerle birlikte belirlendi (${tr18(v.tarih)}).`); if (v.tur === 'ev') fa.push(`Ev ziyareti yapıldı (${tr18(v.tarih)}).`); });
+  if (gor.length) fa.push(`${gor.length} öğrenci/veli görüşmesi yapıldı.`); if (obf.K + obf.E + (obf.B || 0)) fa.push(`Öğrenci bilgi formları velilerden toplandı (${obf.K + obf.E + (obf.B || 0)} öğrenci).`);
+  const ot = mfGet('rhoturma', sube18()); if (ot && ot.tarih && ic(ot.tarih)) fa.push('Oturma planı öğrenci özellikleri dikkate alınarak düzenlendi.');
+  if (d === 1 && teslim18().risk) fa.push(`Sınıf risk haritası rehberlik servisine teslim edildi (${tr18(teslim18().risk)}).`);
+  const islenen = haf.filter(([i]) => (pk[i] || {}).ok).length;
+  return { haf, yapilmadi, obf, gorO, yon, vt, vtS, vgS, fa, islenen };
+}
+function raporB18(d) {
+  const H = raporHesap18(d), R = mfGet('rhrapor', sube18() + '|' + d) || {}, f = obf => [String(obf.K), String(obf.E), String(obf.K + obf.E + (obf.B || 0))];
+  const tumu = !H.yapilmadi.length ? 'Evet' : H.islenen ? 'Kısmen' : 'Hayır';
+  return bas18(`${egitimYili()} EĞİTİM ÖĞRETİM YILI ${d === 1 ? '1. DÖNEM SONU' : 'YIL SONU'} SINIF REHBERLİK HİZMETLERİ FAALİYET RAPORU`, [['t', [['Sınıf / şube', sube18()], ['Sınıf rehber öğretmeni', mfAyar().ogretmen || '']]],
+    ['p', '1. Sınıf rehberlik planında yer alan kazanımlar', { b: 1 }], ['p', `Tüm kazanımlar gerçekleştirilebildi mi? ${tumu} (rapor tarihine kadar ${H.haf.length} kazanımdan ${H.islenen}'${H.islenen === 1 ? 'i' : 'si'} işlendi)`, {}],
+    ...(H.yapilmadi.length ? [['t', [['Hafta', 'Gerçekleştirilemeyen kazanımın nedeni']].concat(H.yapilmadi.map(([h, n]) => [h, n || R.neden || '']))]] : []),
+    ['p', '2. Uygulanan teknikler', { b: 1 }], ['t', [['Etkinlik / teknik', 'Kız', 'Erkek', 'Toplam'], ['Öğrenci bilgi formu', ...f(H.obf)], ['Bireysel öğrenci görüşmesi', ...f(H.gorO)]].concat(String(R.teknik || '').split('\n').filter(Boolean).map(s => { const p = s.split(/[;,]/).map(x => x.trim()); return [p[0], p[1] || '', p[2] || '', String((+p[1] || 0) + (+p[2] || 0) || '')]; })), { w: [4838, 1600, 1600, 1600] }],
+    ['p', '3. Yapılan rehberlik faaliyetleri', { b: 1 }], ['p', (R.faaliyet || H.fa.join(' ')) || '—', {}],
+    ['p', '4. Rehberlik servisine yönlendirilen öğrenci ve veliler', { b: 1 }], ['t', [['Öğrenci', 'No', 'Veli', 'Yönlendirme nedeni']].concat(H.yon.map(([kim, n]) => { const o = ogrBul18(kim), fo = obf17(kim); return [ogrAd18(o), o ? o[2] : '', fo ? fo.veliad || '' : '', n]; })).concat(H.yon.length ? [] : [['—', '', '', '']]), { w: [3000, 900, 2600, 3138] }],
+    ['p', '5. Velilere yönelik yapılan faaliyetler', { b: 1 }], ['t', [['Faaliyet', 'Anne', 'Baba', 'Diğer'], [`Veli toplantısı (${H.vt.length})`, String(H.vtS.Anne), String(H.vtS.Baba), String(H.vtS['Diğer'])], ['Bireysel veli görüşmesi', String(H.vgS.Anne), String(H.vgS.Baba), String(H.vgS['Diğer'])]], { w: [4838, 1600, 1600, 1600] }],
+    ['p', '6. Karşılaşılan güçlükler ve çözüm önerileri', { b: 1 }], ['t', [['Güçlükler ve nedenleri', R.gucluk || ''], ['Çözüm önerileri', R.cozum || '']]],
+    ['p', '7. Okul rehberlik servisi ile iş birliği', { b: 1 }], ['t', [['İş birliği nasıl güçlendirilebilir?', R.isbirligi || ''], ['Rehberlik servisinden beklentiler', R.beklenti || '']]],
+    ['p', `..../${d === 1 ? '01/2027' : '06/2027'}`, { r: 1 }], ['imza', [[mfAyar().ogretmen || '........................', sube18() + ' Sınıf Rehber Öğretmeni'], imzaMudur18()]],
+    ['p', 'Bu rapor sınıf rehberlik dosyasında saklanır; bir örneği okul rehberlik servisine verilir.', {}]]);
+}
+function kapakB18(gizli) {
+  const a = mfAyar(), ic = ['Sınıf rehber öğretmeninin görevleri (Yönetmelik md. 23)', 'Sınıf rehberlik planı', 'Oturma planı', 'Sınıf kuralları', 'Sınıf başkanı seçim tutanağı', 'Veli toplantısı tutanakları', 'Öğrenci ve veli görüşme formları', 'Ev ziyareti formları', '1. dönem ve yıl sonu faaliyet raporları'].concat(gizli ? ['Sınıf risk haritası (GİZLİ)', 'Öğrenci bilgi formları (GİZLİ)'] : []);
+  return bas18('SINIF REHBERLİK DOSYASI', [['t', [['Eğitim öğretim yılı', egitimYili()], ['Sınıf / şube', sube18()], ['Sınıf rehber öğretmeni', a.ogretmen || ''], ['Okul müdürü', a.mudur || ''], ['Öğrenci sayısı', String(ogrler17().length)]]], ['p', 'İÇİNDEKİLER', { b: 1, c: 1 }], ...ic.map((x, i) => ['p', (i + 1) + '. ' + x, {}]),
+    ['p', 'SINIF REHBER ÖĞRETMENİNİN GÖREVLERİ (Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği md. 23, özet)', { b: 1 }], ...GOREV18.map(([h, t]) => ['p', h + ') ' + t, {}])]);
+}
+function tumDosya18(gizli) {
+  const B = [kapakB18(gizli), planB18(), oturmaB18()]; ['kural', 'baskan', 'veli', 'gorusme', 'ev'].forEach(t => rhk18(t).slice().reverse().forEach(r => B.push(kayitB18(r))));
+  B.push(raporB18(1)); if (g18(Date.now()) >= '2027-05-01') B.push(raporB18(2));
+  if (gizli) { B.push(haritaB17()); ogrler17().forEach(o => { const f = obf17(o[0]); if (f) B.push(obfB17(o, f)); }); }
+  return B;
+}
+
+/* ---------- Oturma ---------- */
+function oturma18() { const v = mfGet('rhoturma', sube18()); return Object.assign({ sira: 5, sutun: 3, kisi: 2, yer: {} }, v ? JSON.parse(JSON.stringify(v)) : {}); }
+const onSira18 = kim => { const f = obf17(kim); return !!f && (/Ön sıra|Gözlük|İşitme/i.test(deger17(f.duyu)) || f.ozelegitim === 'Var'); };
+function otoYerlestir18(O) {
+  const l = ogrler17().slice(), on = l.filter(o => onSira18(o[0])), dig = l.filter(o => !onSira18(o[0]));
+  for (let i = dig.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [dig[i], dig[j]] = [dig[j], dig[i]]; }
+  const K = dig.filter(o => cins18(o[0]) === 'K'), E = dig.filter(o => cins18(o[0]) !== 'K'), sira = on.slice(); while (K.length || E.length) { if (E.length) sira.push(E.shift()); if (K.length) sira.push(K.shift()); }
+  O.yer = {}; let n = 0; for (let r = 0; r < O.sira; r++) for (let c = 0; c < O.sutun; c++) for (let k = 0; k < O.kisi; k++) { if (sira[n]) O.yer[`${r}-${c}-${k}`] = sira[n][0]; n++; }
+  return n < sira.length ? sira.length - n : 0;
+}
+
+/* ---------- Ekranlar ---------- */
+const _rehber17 = EKRAN11.rehber;
+EKRAN11.rehber = function () {
+  const sube = sube18(); demo17();
+  if (!sube || sube.charAt(0) !== SINIF) return _rehber17();
+  if (V17.kim && ogrler17().some(o => o[0] === V17.kim)) return nav18() + ogrEkran17() + ogrEk18(V17.kim);
+  const e = V18.belge ? belgeEkran18() : V18.form ? formEkran18() : ({ ozet: ozetEkran18, ogr: () => V17.ekran === 'harita' ? haritaEkran17() : panoEkran17(), plan: planEkran18, oturma: oturmaEkran18, gorusme: () => listeEkran18('gorusme'), veli: () => listeEkran18('veli'), tutanak: () => listeEkran18('tutanak'), rapor: raporEkran18 }[V18.ekran] || ozetEkran18)();
+  return nav18() + e;
+};
+const nav18 = () => `<div class="nav18">${EKR18.map(([k, ad]) => `<button class="${V18.ekran === k && !V17.kim ? 'on' : ''}" data-r18="git:${k}">${ad}</button>`).join('')}</div>${V18.msj ? `<div class="card"><p class="note" style="margin:0">${esc(V18.msj)}</p></div>` : ''}`;
+function ozetEkran18() {
+  const l = ogrler17(), T = teslim18(), b = g18(Date.now()), pk = planK18(), hf = buHafta18();
+  const formSay = l.filter(o => obf17(o[0])).length, gelen = rhk18('veli').length, risk = l.filter(o => ['k', 't'].includes(durum17(o[0]).grup)).length;
+  const is = [
+    ['plan', 'Sınıf rehberlik planını müdür onayına sun, bir örneğini rehberlik servisine ver', '2026-10-09', 'Md. 23/a · ekim ayının 2. haftası', T.plan],
+    ['form', `Öğrenci bilgi formlarını topla (${formSay}/${l.length})`, '2026-10-30', 'Md. 23/e · öğrenciyi tanıma', formSay === l.length && l.length ? b : ''],
+    ['risk', 'Sınıf risk haritasını rehberlik servisine ilet', '2026-11-30', 'Md. 23/d · her yıl kasım ayı', T.risk],
+    ['oturma', 'Oturma planını hazırla', '2026-09-25', 'Sınıf düzeni', (mfGet('rhoturma', sube18()) || {}).tarih],
+    ['kural', 'Sınıf kurallarını öğrencilerle belirle', '2026-09-25', 'Sınıf yönetimi', (rhk18('kural')[0] || [])[5] && rhk18('kural')[0][5].tarih],
+    ['baskan', 'Sınıf başkanı seçimini yap', '2026-10-09', 'Sınıf temsilciliği', (rhk18('baskan')[0] || [])[5] && rhk18('baskan')[0][5].tarih],
+    ['veli1', 'Dönemin ilk veli toplantısını yap', '2026-10-31', 'Veli iş birliği', rhk18('veli').some(r => r[5].tarih < '2027-01-25') ? rhk18('veli').filter(r => r[5].tarih < '2027-01-25').pop()[5].tarih : ''],
+    ['rapor1', '1. dönem sonu sınıf rehberlik faaliyet raporunu müdüre sun', '2027-01-22', 'Md. 23/ı · her dönem sonu', T.rapor1],
+    ['veli2', '2. dönem veli toplantısını yap', '2027-03-31', 'Veli iş birliği', rhk18('veli').some(r => r[5].tarih >= '2027-01-25') ? rhk18('veli').find(r => r[5].tarih >= '2027-01-25')[5].tarih : ''],
+    ['rapor2', 'Yıl sonu sınıf rehberlik faaliyet raporunu müdüre sun', '2027-06-25', 'Md. 23/ı · dönem sonu', T.rapor2]];
+  const kaz = KAZ18.findIndex(k => k[0].includes(Math.min(hf, 36)));
+  return `<div class="card">${konus('dusun', `<b>${esc(sube18())} sınıf rehberlik dosyanız.</b> Yönetmeliğin sınıf rehber öğretmenine verdiği görevler, tarihleriyle aşağıda. Belgeler kayıtlarınızdan kendiliğinden oluşur; yazdırıp imzalatmanız yeterli.`)}
+    <div class="grp17"><div class="g17"><b>${hf > 37 ? '—' : hf}</b><span>Ders haftası</span></div><div class="g17"><b>${KAZ18.filter((k, i) => (pk[i] || {}).ok).length}/34</b><span>Kazanım işlendi</span></div><div class="g17"><b>${formSay}/${l.length}</b><span>Bilgi formu</span></div><div class="g17 g-k"><b>${risk}</b><span>Öncelikli / yakın takip</span></div><div class="g17"><b>${rhk18('gorusme').length}</b><span>Görüşme</span></div><div class="g17"><b>${gelen}</b><span>Veli toplantısı</span></div></div></div>
+    ${kaz >= 0 && hf <= 36 ? `<div class="card oneri16"><b>Bu haftanın rehberlik kazanımı (${hf}. hafta, ${haftaAd18(hf)})</b><p>${esc(KAZ18[kaz][1])} <small class="note">${esc(KAZ18[kaz][2])} · ${esc(KAZ18[kaz][3])}</small></p><div class="bar-row">${(pk[kaz] || {}).ok ? '<span class="gc17 g-y">✓ İşlendi</span>' : `<button class="btn blue sm" data-r18="isle:${kaz}">✓ İşlendi olarak işaretle</button>`}<button class="btn alt sm" data-r18="git:plan">Planı aç</button></div></div>` : ''}
+    <div class="card"><h3>Yapılacaklar</h3><table class="ytab is18"><tbody>${is.map(([k, ad, son, dy, ok]) => { const gecti = !ok && b > son;
+      return `<tr class="${ok ? 'ok' : gecti ? 'gec' : ''}"><td>${ok ? '✅' : gecti ? '⏰' : '⬜'}</td><td><b>${esc(ad)}</b><br><small class="note">${esc(dy)} · son tarih ${tr18(son)}${ok ? ' · yapıldı ' + tr18(ok) : ''}</small></td><td>${['plan', 'risk', 'rapor1', 'rapor2'].includes(k) ? (ok ? `<button class="link" data-r18="teslim:${k}:">Geri al</button>` : `<button class="link" data-r18="teslim:${k}:${b}">Teslim ettim</button>`) : ''} <button class="link" data-r18="git:${{ plan: 'plan', form: 'ogr', risk: 'ogr', oturma: 'oturma', kural: 'tutanak', baskan: 'tutanak', veli1: 'veli', veli2: 'veli', rapor1: 'rapor', rapor2: 'rapor' }[k]}">Aç</button></td></tr>`; }).join('')}</tbody></table></div>
+    <details class="card"><summary><b>Sınıf rehber öğretmeninin görevleri</b> <small class="note">Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği md. 23 (özet)</small></summary><ul class="ozet17">${GOREV18.map(([h, t, e]) => `<li><b>${h})</b> ${esc(t)}${e ? ` <button class="link" data-r18="git:${e}">→</button>` : ''}</li>`).join('')}</ul></details>`;
+}
+function planEkran18() {
+  const pk = planK18(), hf = buHafta18();
+  return `<div class="card"><div class="olc11b"><h3 style="margin:0">${esc(sube18())} Sınıf Rehberlik Planı · ${egitimYili()}</h3><span><button class="btn alt sm" data-r18="belge:plan">🖨️ Yazdır / Word</button></span></div>
+    <p class="note">MEB Sınıf Rehberlik Programı 6. sınıf kazanımları, 2026-2027 takvimine göre haftalara yerleştirildi (ara tatiller atlandı). İşlediğiniz haftayı işaretleyin; işlenemeyenlerin nedenini yazın, dönem sonu raporuna kendiliğinden geçer. Okul rehber öğretmeninin uygulayacağı haftalar için “Uygulayan” sütununa dokunun.</p>
+    <table class="ytab plan18"><thead><tr><th>Hafta</th><th>Tarih</th><th>Kazanım</th><th>Uygulayan</th><th>Durum</th></tr></thead><tbody>
+    ${KAZ18.map(([h, k, g, y], i) => { const p = pk[i] || {}, simdi = h.includes(hf);
+      return `<tr class="${p.ok ? 'ok' : simdi ? 'simdi' : ''}"><td>${h.join('–')}</td><td><small>${h.map(haftaAd18).join('<br>')}</small></td><td>${esc(k)}<br><small class="note">${esc(g)} · ${esc(y)}</small></td>
+        <td><button class="link" data-r18="uyg:${i}">${p.rehber ? 'Okul rehber öğr.' : 'Sınıf rehber öğr.'}</button></td>
+        <td>${p.ok ? `✓ ${tr18(p.tarih)}<br><button class="link" data-r18="isleme:${i}">geri al</button>` : `<button class="btn blue sm" data-r18="isle:${i}">İşlendi</button>`}${!p.ok && (h[h.length - 1] < hf) ? `<input class="n18" data-r18c="neden:${i}" value="${esc(p.neden || '')}" placeholder="İşlenemediyse nedeni">` : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+function oturmaEkran18() {
+  const O = oturma18(), l = ogrler17(), yerli = new Set(Object.values(O.yer)), bos = l.filter(o => !yerli.has(o[0]));
+  const opt = sec => `<option value="">— boş —</option>` + l.map(o => `<option value="${esc(o[0])}" ${o[0] === sec ? 'selected' : ''}>${esc(o[2] + ' ' + ogrAd18(o))}${onSira18(o[0]) ? ' ★' : ''}</option>`).join('');
+  let g = ''; for (let r = 0; r < O.sira; r++) { g += '<div class="sira18">'; for (let c = 0; c < O.sutun; c++) { g += '<div class="masa18">'; for (let k = 0; k < O.kisi; k++) { const id = `${r}-${c}-${k}`, kim = O.yer[id], cs = kim ? cins18(kim) : ''; g += `<select class="kol18 ${cs === 'K' ? 'k' : cs === 'E' ? 'e' : ''}" data-r18c="yer:${id}">${opt(kim)}</select>`; } g += '</div>'; } g += '</div>'; }
+  return `<div class="card"><div class="olc11b"><h3 style="margin:0">${esc(sube18())} Oturma planı</h3><span><button class="btn alt sm" data-r18="belge:oturma">🖨️ Yazdır / Word</button></span></div>
+    <div class="bar-row"><label>Sıra (ön→arka) <input type="number" min="1" max="10" value="${O.sira}" data-r18c="ot:sira" class="sayi18"></label><label>Sıra dizisi <input type="number" min="1" max="6" value="${O.sutun}" data-r18c="ot:sutun" class="sayi18"></label><label>Sırada kişi <input type="number" min="1" max="3" value="${O.kisi}" data-r18c="ot:kisi" class="sayi18"></label>
+      <button class="btn blue sm" data-r18="otoyer">🔀 Otomatik yerleştir</button><button class="btn alt sm" data-r18="otobos">Temizle</button></div>
+    <p class="note">★ Bilgi formuna göre ön sırada oturması gereken öğrenciler (gözlük, işitme cihazı, ön sıra isteği ya da özel eğitim raporu). Otomatik yerleştirme onları öne alır, diğerlerini kız-erkek karışık dağıtır. Bir koltuktaki öğrenciyi değiştirmek için listeden seçin; öğrenci başka yerdeyse oradan kalkar.</p>
+    <div class="tahta18">Tahta / öğretmen masası</div><div class="sinif18">${g}</div>
+    ${bos.length ? `<p class="uyari17">Yerleşmemiş öğrenciler: ${bos.map(o => esc(o[2] + ' ' + ogrAd18(o))).join(', ')}</p>` : ''}</div>
+    <div class="card"><h3>Kız / erkek bilgisi</h3><p class="note">Raporlardaki kız-erkek sayıları ve karışık oturma için. Veli formunda cinsiyet işaretlendiyse kendiliğinden gelir.</p><div class="cins18">${l.map(o => { const c = cins18(o[0]); return `<span>${esc(o[2] + ' ' + ogrAd18(o))} <button class="${c === 'K' ? 'on' : ''}" data-r18="cins:${esc(o[0])}:K">K</button><button class="${c === 'E' ? 'on' : ''}" data-r18="cins:${esc(o[0])}:E">E</button></span>`; }).join('')}</div></div>`;
+}
+function listeEkran18(e) {
+  const turler = e === 'tutanak' ? ['kural', 'baskan', 'ev'] : [e], l = rhk18().filter(r => turler.includes(r[5].tur));
+  const btn = e === 'gorusme' ? `<button class="btn blue sm" data-r18="yeni:gorusme">💬 Yeni görüşme</button>` : e === 'veli' ? `<button class="btn blue sm" data-r18="yeni:veli">👪 Yeni veli toplantısı</button>` : `<button class="btn blue sm" data-r18="yeni:kural">📜 Sınıf kuralları</button><button class="btn blue sm" data-r18="yeni:baskan">🗳️ Sınıf başkanı seçimi</button><button class="btn alt sm" data-r18="yeni:ev">🏠 Ev ziyareti</button>`;
+  const ac = { gorusme: 'Öğrenci ya da veliyle yaptığınız her görüşmeyi kaydedin; görüşme formu kendiliğinden oluşur. Rehberlik servisine yönlendirdiklerinizi işaretleyin, dönem raporuna geçer.', veli: 'Toplantıdan sonra katılan velileri işaretleyin; tutanak ve imza listesi hazırlanır.', tutanak: 'Sınıf kuralları imza listesiyle, sınıf başkanı seçimi oy tablosuyla, ev ziyareti formuyla hazırlanır.' }[e];
+  return `<div class="card"><p class="note">${ac}</p><div class="bar-row">${btn}</div></div>
+    ${l.length ? l.map(r => { const v = r[5], o = v.kim && ogrBul18(v.kim);
+      return `<div class="card kayit16"><div class="olc11b"><b>${esc(TURAD18[v.tur])} · ${tr18(v.tarih)}${o ? ' · ' + esc(ogrAd18(o)) : ''}${v.tur === 'gorusme' ? ' · ' + esc(v.kimle || '') : ''}</b><span><button class="link" data-r18="belge:k:${esc(r[2])}">🖨️ Belge</button> · <button class="link" data-r18="duzen:${esc(r[2])}">Düzenle</button> · <button class="link" data-r18="sil:${esc(r[2])}">Sil</button></span></div>
+        <p class="note">${esc(v.tur === 'gorusme' ? (v.konular || []).join(', ') + (v.yonlendir ? ' · rehberlik servisine yönlendirildi' : '') + (v.ozet ? ' — ' + v.ozet.slice(0, 160) : '') : v.tur === 'veli' ? Object.values(v.katilim || {}).filter(Boolean).length + ' veli katıldı. ' + (v.karar || '').slice(0, 160) : v.tur === 'baskan' ? 'Başkan: ' + (v.baskan || '') + ' · Yardımcı: ' + (v.yardimci || '') : v.tur === 'kural' ? String(v.kurallar || '').split('\n').filter(Boolean).length + ' kural' : (v.amac || '').slice(0, 160))}</p></div>`; }).join('') : '<div class="card"><p class="note">Henüz kayıt yok.</p></div>'}`;
+}
+function ogrEk18(kim) {
+  const l = rhk18('gorusme').filter(r => r[5].kim === kim), R = riskK17(kim);
+  return `<div class="card"><div class="olc11b"><h3 style="margin:0">Görüşmeler ve yönlendirme</h3><span><button class="btn blue sm" data-r18="yenio:gorusme:${esc(kim)}">💬 Görüşme ekle</button> <button class="btn alt sm" data-r18="yenio:ev:${esc(kim)}">🏠 Ev ziyareti</button></span></div>
+    ${l.length ? `<table class="ytab"><tbody>${l.map(r => `<tr><td>${tr18(r[5].tarih)}</td><td>${esc(r[5].kimle)}</td><td>${esc((r[5].konular || []).join(', '))}${r[5].yonlendir ? ' <span class="gc17 g-t">Yönlendirildi</span>' : ''}</td><td><button class="link" data-r18="belge:k:${esc(r[2])}">Belge</button></td></tr>`).join('')}</tbody></table>` : '<p class="note">Görüşme kaydı yok.</p>'}
+    <label class="s18">Kulüp / sosyal etkinlik yönlendirmesi (md. 23/g) <input type="text" data-r18c="kulup:${esc(kim)}" value="${esc(R.kulup || '')}" placeholder="Örn. Kütüphanecilik kulübü, satranç"></label></div>`;
+}
+function raporEkran18() {
+  const d = V18.raporD, R = mfGet('rhrapor', sube18() + '|' + d) || {}, H = raporHesap18(d);
+  const ta = (k, et, ph) => `<label class="s18">${et}<textarea rows="3" data-r18c="rp:${k}" placeholder="${esc(ph || '')}">${esc(R[k] || '')}</textarea></label>`;
+  return `<div class="card"><div class="bar-row"><button class="btn ${d === 1 ? 'blue' : 'alt'} sm" data-r18="rd:1">1. dönem sonu raporu</button><button class="btn ${d === 2 ? 'blue' : 'alt'} sm" data-r18="rd:2">Yıl sonu raporu</button><button class="btn alt sm" data-r18="belge:rapor">🖨️ Raporu yazdır / Word</button></div>
+    <p class="note">Rapor; plan işaretlerinizden, bilgi formlarından, görüşmelerden, yönlendirmelerden ve veli toplantılarından kendiliğinden dolar. Aşağıdakileri yalnızca gerekirse yazın.</p>
+    <p><b>${H.islenen}/${H.haf.length}</b> kazanım işlendi · <b>${H.gorO.K + H.gorO.E + (H.gorO.B || 0)}</b> öğrenci görüşüldü · <b>${H.yon.length}</b> yönlendirme · <b>${H.vt.length}</b> veli toplantısı</p>
+    ${ta('faaliyet', 'Yapılan rehberlik faaliyetleri', H.fa.join(' '))}${ta('teknik', 'Ek teknikler (her satıra: teknik; kız; erkek)', 'Kimdir bu?; 12; 14')}${ta('gucluk', 'Güçlükler ve nedenleri')}${ta('cozum', 'Çözüm önerileri')}${ta('isbirligi', 'Rehberlik servisiyle iş birliği nasıl güçlendirilebilir?')}${ta('beklenti', 'Rehberlik servisinden beklentiler')}</div>
+    <div class="card"><h3>Bütün rehberlik dosyası</h3><p class="note">Kapak, içindekiler, görevler, plan, oturma planı, kurallar, seçim tutanağı, veli toplantıları, görüşme formları ve raporlar tek Word dosyasında. Risk haritası ve bilgi formları gizli olduğu için yalnızca isterseniz eklenir.</p>
+      <div class="bar-row"><button class="btn blue sm" data-r18="tum:0">📄 Rehberlik dosyası (Word)</button><button class="btn alt sm" data-r18="tum:1">🔒 Gizli belgelerle birlikte (Word)</button></div></div>`;
+}
+function belgeEkran18() {
+  const B = belgeAl18(V18.belge); if (!B) { V18.belge = null; return ozetEkran18(); }
+  return `<div class="card yazma8"><div class="olc11b"><button class="link" data-r18="belgekapat">← Geri</button></div><div class="bar-row"><button class="btn blue" data-r18="yazdir">🖨️ Yazdır</button><button class="btn alt" data-r18="word">📄 Word olarak indir</button></div><p class="note">Okul, öğretmen ve müdür adları Maarif dosyası → Ayarlar bölümünden gelir.</p></div>${html18(B)}`;
+}
+function belgeAl18(k) {
+  if (k === 'plan') return planB18(); if (k === 'oturma') return oturmaB18(); if (k === 'rapor') return raporB18(V18.raporD);
+  if (k.startsWith('k:')) { const r = mfRows().find(x => x[1] === 'rhk' && x[2] === k.slice(2)); return r ? kayitB18(r) : null; }
+  return null;
+}
+
+/* ---------- Formlar ---------- */
+function formEkran18() {
+  const F = V18.form, l = ogrler17(), t = F.tur, i = (k, et, tip, ph) => `<label class="s18">${et}<input type="${tip || 'text'}" data-f18="${k}" value="${esc(F[k] || '')}" placeholder="${esc(ph || '')}"></label>`, ta = (k, et, ph, n) => `<label class="s18">${et}<textarea rows="${n || 3}" data-f18="${k}" placeholder="${esc(ph || '')}">${esc(F[k] || '')}</textarea></label>`;
+  const ogrSec = `<label class="s18">Öğrenci<select data-f18="kim"><option value="">Seçin</option>${l.map(o => `<option value="${esc(o[0])}" ${F.kim === o[0] ? 'selected' : ''}>${esc(o[2] + ' ' + ogrAd18(o))}</option>`).join('')}</select></label>`;
+  let g = '';
+  if (t === 'gorusme') g = ogrSec + `<label class="s18">Kiminle<select data-f18="kimle">${['Öğrenci', 'Veli', 'Öğrenci ve veli'].map(x => `<option ${F.kimle === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+    <label class="s18">Veli yakınlığı<select data-f18="yakin"><option value="">—</option>${['Anne', 'Baba', 'Diğer'].map(x => `<option ${F.yakin === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>${i('veliad', 'Veli adı soyadı')}
+    <div class="s18">Konu<div class="sec18">${KONU18.map(k => `<label><input type="checkbox" data-f18k="konular" value="${k}" ${(F.konular || []).includes(k) ? 'checked' : ''}> ${k}</label>`).join('')}</div></div>
+    ${ta('ozet', 'Görüşmenin özeti', '', 4)}${ta('karar', 'Alınan kararlar / yapılacaklar')}${i('takip', 'Takip tarihi', 'date')}<label class="s18 cb18"><input type="checkbox" data-f18="yonlendir" ${F.yonlendir ? 'checked' : ''}> Rehberlik servisine yönlendirildi (md. 23/i)</label>`;
+  if (t === 'veli') g = i('saat', 'Saat', 'text', '15.00') + i('yer', 'Yer', 'text', sube18() + ' sınıfı') + ta('gundem', 'Gündem (her satıra bir madde)', '', 5) + ta('konusulan', 'Görüşülen konular', '', 4) + ta('karar', 'Alınan kararlar', '', 3)
+    + `<div class="s18">Katılan veliler<table class="ytab"><tbody>${l.map(o => `<tr><td>${esc(o[2])}</td><td>${esc(ogrAd18(o))}</td><td><select data-f18v="${esc(o[0])}"><option value="">Katılmadı</option>${['Anne', 'Baba', 'Diğer'].map(x => `<option ${(F.katilim || {})[o[0]] === x ? 'selected' : ''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`;
+  if (t === 'baskan') g = `<div class="s18">Adaylar ve aldıkları oylar${[0, 1, 2, 3, 4].map(n => { const a = (F.adaylar || [])[n] || {}; return `<div class="aday18"><select data-f18a="${n}:ad"><option value="">—</option>${l.map(o => `<option ${a.ad === ogrAd18(o) ? 'selected' : ''}>${esc(ogrAd18(o))}</option>`).join('')}</select><input type="number" min="0" data-f18a="${n}:oy" value="${esc(a.oy || '')}" placeholder="Oy"></div>`; }).join('')}</div>`
+    + i('oy', 'Oy kullanan öğrenci sayısı', 'number') + i('gorevli1', 'Sayım görevlisi öğrenci 1') + i('gorevli2', 'Sayım görevlisi öğrenci 2') + '<p class="note">Başkan ve yardımcı en çok oy alan iki adaydan kendiliğinden yazılır.</p>';
+  if (t === 'kural') g = ta('kurallar', 'Kurallar (her satıra bir kural)', '', 10);
+  if (t === 'ev') g = ogrSec + i('edenler', 'Ziyaret edenler', 'text', mfAyar().ogretmen || '') + i('gorusulen', 'Görüşülen aile bireyleri') + ta('amac', 'Ziyaretin amacı') + ta('gozlem', 'Gözlemler', '', 4) + ta('karar', 'Sonuç ve öneriler');
+  return `<div class="card"><div class="olc11b"><button class="link" data-r18="iptal">← Vazgeç</button><b>${esc(TURAD18[t])}</b></div>${i('tarih', 'Tarih', 'date')}${g}
+    <div class="bar-row"><button class="btn blue" data-r18="fkaydet">Kaydet ve belgeyi hazırla</button></div></div>`;
+}
+const VARS18 = {
+  veli: { gundem: 'Açılış ve tanışma\nOkulun ve sınıfın işleyişi, sınıf kuralları\nÖğrencilerin akademik durumu ve ders çalışma alışkanlıkları\nDevam-devamsızlık ve okul-veli iş birliği\nRehberlik servisinin çalışmalarının tanıtımı\nDilek ve temenniler' },
+  kural: { kurallar: 'Derse zamanında ve hazırlıklı geliriz.\nSöz almak için parmak kaldırır, sıramızı bekleriz.\nArkadaşlarımızı ve öğretmenlerimizi dinleriz, saygılı konuşuruz.\nSınıfımızı ve eşyalarımızı temiz ve düzenli tutarız.\nBaşkasının eşyasını izinsiz kullanmayız.\nAnlaşmazlıkları konuşarak çözeriz; şiddete başvurmayız.\nÖdevlerimizi zamanında yaparız.\nCep telefonunu okul kurallarına uygun kullanırız.' }
+};
+function formOku18() {
+  const F = V18.form;
+  M.querySelectorAll('[data-f18]').forEach(e => { F[e.dataset.f18] = e.type === 'checkbox' ? e.checked : e.value; });
+  const ks = {}; M.querySelectorAll('[data-f18k]').forEach(e => { (ks[e.dataset.f18k] = ks[e.dataset.f18k] || []); if (e.checked) ks[e.dataset.f18k].push(e.value); }); Object.assign(F, ks);
+  if (M.querySelector('[data-f18v]')) { F.katilim = {}; M.querySelectorAll('[data-f18v]').forEach(e => { if (e.value) F.katilim[e.dataset.f18v] = e.value; }); }
+  if (M.querySelector('[data-f18a]')) { const a = []; M.querySelectorAll('[data-f18a]').forEach(e => { const [n, k] = e.dataset.f18a.split(':'); (a[n] = a[n] || {})[k] = e.value; }); F.adaylar = a.filter(x => x && x.ad).map(x => ({ ad: x.ad, oy: +x.oy || 0 })); const s = F.adaylar.slice().sort((x, y) => y.oy - x.oy); F.baskan = s[0] ? s[0].ad : ''; F.yardimci = s[1] ? s[1].ad : ''; }
+  return F;
+}
+async function kayit18(tur, an, veri, msj) { await mfKaydet(tur, an, veri, msj); V18.msj = MF.msj; mfTazele11(); }
+
+/* ---------- Olaylar ---------- */
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-r18]'); if (!b) return; ev.preventDefault();
+  const [a, ...xs] = b.dataset.r18.split(':'), x = xs.join(':');
+  if (a === 'git') { V18.ekran = x; V18.form = null; V18.belge = null; V17.kim = null; V17.ekran = 'pano'; V18.msj = ''; window.scrollTo(0, 0); }
+  else if (a === 'isle' || a === 'isleme') { const pk = planK18(), i = +x; pk[i] = Object.assign({}, pk[i], a === 'isle' ? { ok: 1, tarih: g18(Date.now()) } : { ok: 0, tarih: '' }); return kayit18('rhplan', sube18(), pk, a === 'isle' ? 'Kazanım işlendi olarak işaretlendi.' : 'İşaret kaldırıldı.'); }
+  else if (a === 'uyg') { const pk = planK18(); pk[+x] = Object.assign({}, pk[+x], { rehber: !(pk[+x] || {}).rehber }); return kayit18('rhplan', sube18(), pk, 'Uygulayan güncellendi.'); }
+  else if (a === 'teslim') { const [k, t] = x.split(':'), T = Object.assign({}, teslim18(), { [k]: t || '' }); return kayit18('rhteslim', sube18(), T, t ? 'Teslim tarihi kaydedildi.' : 'Teslim işareti kaldırıldı.'); }
+  else if (a === 'otoyer' || a === 'otobos') { const O = oturma18(); let fazla = 0; if (a === 'otoyer') fazla = otoYerlestir18(O); else O.yer = {}; O.tarih = g18(Date.now()); await kayit18('rhoturma', sube18(), O, fazla ? `${fazla} öğrenci sığmadı; sıra sayısını artırın.` : 'Oturma planı kaydedildi.'); return; }
+  else if (a === 'cins') { const [kim, c] = [xs.slice(0, -1).join(':'), xs.at(-1)], C = Object.assign({}, mfGet('rhcins', sube18()) || {}); C[kim] = c; return kayit18('rhcins', sube18(), C, 'Kaydedildi.'); }
+  else if (a === 'yeni' || a === 'yenio') { const [tur, kim] = a === 'yeni' ? [x, ''] : [xs[0], xs.slice(1).join(':')]; V18.form = Object.assign({ tur, tarih: g18(Date.now()), kim, kimle: 'Öğrenci', konular: [] }, VARS18[tur] || {}); V18.belge = null; V17.kim = null; V18.ekran = tur === 'gorusme' ? 'gorusme' : tur === 'veli' ? 'veli' : 'tutanak'; window.scrollTo(0, 0); }
+  else if (a === 'duzen') { const r = mfRows().find(y => y[1] === 'rhk' && y[2] === x); if (r) { V18.form = Object.assign({ id: x }, JSON.parse(JSON.stringify(r[5]))); V18.belge = null; } }
+  else if (a === 'iptal') { V18.form = null; }
+  else if (a === 'fkaydet') { const F = formOku18(); if ((F.tur === 'gorusme' || F.tur === 'ev') && !F.kim) { V18.msj = 'Öğrenciyi seçin.'; return mfTazele11(); } if (!F.tarih) { V18.msj = 'Tarihi yazın.'; return mfTazele11(); }
+    const id = F.id || Date.now().toString(36), v = Object.assign({}, F); delete v.id; v.sube = sube18(); await mfKaydet('rhk', id, v, 'Kaydedildi.'); V18.msj = MF.msj; V18.form = null; V18.belge = 'k:' + id; }
+  else if (a === 'sil') { if (!confirm('Bu kayıt silinsin mi?')) return; try { await api('maarifSil', S.ogrtSifre, 'rhk', x, ''); S.maarif = mfRows().filter(r => !(r[1] === 'rhk' && r[2] === x)); V18.msj = 'Kayıt silindi.'; } catch (e) { V18.msj = 'Silinemedi: ' + (e.message || e); } }
+  else if (a === 'belge') { V18.belge = x; window.scrollTo(0, 0); }
+  else if (a === 'belgekapat') { V18.belge = null; }
+  else if (a === 'yazdir') return mfYazdir('.belge16');
+  else if (a === 'word') { const B = belgeAl18(V18.belge); if (B) indir(docx18([B]), dosyaAdi(B.baslik.toLocaleLowerCase('tr')) + '.docx'); return; }
+  else if (a === 'rd') { V18.raporD = +x; }
+  else if (a === 'tum') { indir(docx18(tumDosya18(x === '1')), dosyaAdi(`${sube18()} sınıf rehberlik dosyası ${egitimYili()}`) + '.docx'); return; }
+  mfTazele11();
+});
+document.addEventListener('change', async ev => {
+  const t = ev.target, c = t.dataset && t.dataset.r18c; if (!c) return;
+  const [k, ...r] = c.split(':'), x = r.join(':');
+  if (k === 'yer') { const O = oturma18(); Object.keys(O.yer).forEach(y => { if (O.yer[y] === t.value) delete O.yer[y]; }); if (t.value) O.yer[x] = t.value; else delete O.yer[x]; O.tarih = g18(Date.now()); return kayit18('rhoturma', sube18(), O, 'Oturma planı kaydedildi.'); }
+  if (k === 'ot') { const O = oturma18(); O[x] = Math.max(1, Math.min(10, +t.value || 1)); Object.keys(O.yer).forEach(y => { const [a, b2, c2] = y.split('-').map(Number); if (a >= O.sira || b2 >= O.sutun || c2 >= O.kisi) delete O.yer[y]; }); return kayit18('rhoturma', sube18(), O, 'Sınıf düzeni güncellendi.'); }
+  if (k === 'neden') { const pk = planK18(); pk[+x] = Object.assign({}, pk[+x], { neden: t.value.slice(0, 300) }); return kayit18('rhplan', sube18(), pk, 'Neden kaydedildi.'); }
+  if (k === 'rp') { const R = Object.assign({}, mfGet('rhrapor', sube18() + '|' + V18.raporD) || {}); R[x] = t.value.slice(0, 3000); return kayit18('rhrapor', sube18() + '|' + V18.raporD, R, 'Rapor kaydedildi.'); }
+  if (k === 'kulup') { const R = JSON.parse(JSON.stringify(riskK17(x))); R.kulup = t.value.slice(0, 200); V17.kim = x; return kaydet17(R, 'Kulüp yönlendirmesi kaydedildi.'); }
+});
+/* v17 sekme adlandırması */
+(() => { const s = SEKME11.find(x => x[0] === 'rehber'); if (s) s[1] = '🧭 Rehberlik (' + (rehberSube17() || 'sınıfım') + ')'; })();
 
 
 /* ---------- Olaylar ---------- */
