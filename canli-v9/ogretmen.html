@@ -768,6 +768,13 @@ tr.yp19>td{background:#fbfcff;padding:10px 12px}.dp19{display:grid;gap:8px}
 .eki19{border-top:1px solid #e6e9f4;padding:7px 0}.okunan19{white-space:pre-wrap;font-size:13px;max-height:220px;overflow:auto;background:#fff;border:1px solid #e6e9f4;border-radius:8px;padding:8px}
 .on19{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.on19 .btn{font-size:13px}
 
+.chs20{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ch20{display:flex;gap:6px;align-items:center;border:1.5px solid #d3d8ec;border-radius:999px;padding:5px 11px;font-size:13.5px;background:#fff;cursor:pointer}
+.ch20.on{border-color:#2d3a8c;background:#eef0fb}.ch20 small{color:#2a9d8f;font-weight:700}.ch20 input{margin:0}
+.hz20{display:flex;flex-wrap:wrap;gap:6px}.kr20{display:inline-flex;align-items:center;gap:2px}
+.frm20{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.frm20 label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:700;color:#3b4160}
+.frm20 select,.frm20 input[type=date],.frm20 input[type=text]{padding:7px 9px;border:1.5px solid #cfd4e8;border-radius:8px;font:inherit;font-weight:400;background:#fff}
+.svg20{width:100%;height:auto;max-height:640px;margin:8px 0;background:#fff}.rap20 table{margin-top:6px}
+
 
 </style>
 <script>window.__SNF = '6'; window.__URL = ''; window.__FURL = 'https://ornek-ogrenci-baglantisi';</script><script>
@@ -11195,12 +11202,12 @@ function raporHesap18(d) {
   return { haf, yapilmadi, obf, gorO, yon, vt, vtS, vgS, fa, islenen };
 }
 function raporB18(d) {
-  const H = raporHesap18(d), R = mfGet('rhrapor', sube18() + '|' + d) || {}, f = obf => [String(obf.K), String(obf.E), String(obf.K + obf.E + (obf.B || 0))];
+  const H = raporHesap18(d), R = typeof raporR20 === 'function' ? raporR20(d) : (mfGet('rhrapor', sube18() + '|' + d) || {}), f = obf => [String(obf.K), String(obf.E), String(obf.K + obf.E + (obf.B || 0))];
   const tumu = !H.yapilmadi.length ? 'Evet' : H.islenen ? 'Kısmen' : 'Hayır';
   return bas18(`${egitimYili()} EĞİTİM ÖĞRETİM YILI ${d === 1 ? '1. DÖNEM SONU' : 'YIL SONU'} SINIF REHBERLİK HİZMETLERİ FAALİYET RAPORU`, [['t', [['Sınıf / şube', sube18()], ['Sınıf rehber öğretmeni', mfAyar().ogretmen || '']]],
     ['p', '1. Sınıf rehberlik planında yer alan kazanımlar', { b: 1 }], ['p', `Tüm kazanımlar gerçekleştirilebildi mi? ${tumu} (rapor tarihine kadar ${H.haf.length} kazanımdan ${H.islenen}'${H.islenen === 1 ? 'i' : 'si'} işlendi)`, {}],
     ...(H.yapilmadi.length ? [['t', [['Hafta', 'Gerçekleştirilemeyen kazanımın nedeni']].concat(H.yapilmadi.map(([h, n]) => [h, n || R.neden || '']))]] : []),
-    ['p', '2. Uygulanan teknikler', { b: 1 }], ['t', [['Etkinlik / teknik', 'Kız', 'Erkek', 'Toplam'], ['Öğrenci bilgi formu', ...f(H.obf)], ['Bireysel öğrenci görüşmesi', ...f(H.gorO)]].concat(String(R.teknik || '').split('\n').filter(Boolean).map(s => { const p = s.split(/[;,]/).map(x => x.trim()); return [p[0], p[1] || '', p[2] || '', String((+p[1] || 0) + (+p[2] || 0) || '')]; })), { w: [4838, 1600, 1600, 1600] }],
+    ['p', '2. Uygulanan teknikler', { b: 1 }], ['t', [['Etkinlik / teknik', 'Kız', 'Erkek', 'Toplam'], ['Öğrenci bilgi formu', ...f(H.obf)], ['Bireysel öğrenci görüşmesi', ...f(H.gorO)]].concat(String(R.teknik || '').split('\n').filter(Boolean).map(s => { const p = s.split(/[;,]/).map(x => x.trim()); return [p[0], p[1] || '', p[2] || '', p[3] || String((+p[1] || 0) + (+p[2] || 0) || '')]; })), { w: [4838, 1600, 1600, 1600] }],
     ['p', '3. Yapılan rehberlik faaliyetleri', { b: 1 }], ['p', (R.faaliyet || H.fa.join(' ')) || '—', {}],
     ['p', '4. Rehberlik servisine yönlendirilen öğrenci ve veliler', { b: 1 }], ['t', [['Öğrenci', 'No', 'Veli', 'Yönlendirme nedeni']].concat(H.yon.map(([kim, n]) => { const o = ogrBul18(kim), fo = obf17(kim); return [ogrAd18(o), o ? o[2] : '', fo ? fo.veliad || '' : '', n]; })).concat(H.yon.length ? [] : [['—', '', '', '']]), { w: [3000, 900, 2600, 3138] }],
     ['p', '5. Velilere yönelik yapılan faaliyetler', { b: 1 }], ['t', [['Faaliyet', 'Anne', 'Baba', 'Diğer'], [`Veli toplantısı (${H.vt.length})`, String(H.vtS.Anne), String(H.vtS.Baba), String(H.vtS['Diğer'])], ['Bireysel veli görüşmesi', String(H.vgS.Anne), String(H.vgS.Baba), String(H.vgS['Diğer'])]], { w: [4838, 1600, 1600, 1600] }],
@@ -11685,6 +11692,256 @@ if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
   _ek19: {},
   ekYukle(s, yer, ad, b64, mime) { const id = 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); this._ek19[id] = { mime, veri: b64, url: '#', ad }; return { id, url: '#' }; },
   ekGetir(s, id) { const f = this._ek19[id]; if (!f) throw new Error('Tanıtım sürümünde belgeler yalnızca bu oturumda tutulur.'); return f; }
+});
+
+/* ===================== v20 ÖĞRETMEN: (1) Rehberlik raporları seçeneklerle/otomatik dolar (yazı zorunlu değil)
+   (2) 📊 Raporlama: esnek rapor oluşturucu – kaynak, filtre, gruplama, ölçü, grafik; Word/Excel/PNG/yazdır; çizelgeye ve ölçeğe dökme ===================== */
+
+/* ---------- (1) Dönem raporu seçenekleri ---------- */
+const GUC20 = [
+  ['form', 'Bazı velilerden öğrenci bilgi formu gelmedi.', 'Formu doldurmayan velilerle bireysel iletişim kurulup form birlikte doldurulacak.'],
+  ['veli', 'Veli toplantılarına katılım beklenenden düşük kaldı.', 'Toplantı saatleri velilerin uygun olduğu saatlere göre belirlenecek; hatırlatma mesajı gönderilecek.'],
+  ['kaz', 'Bazı sınıf rehberlik kazanımları tatil, sınav ya da okul etkinlikleri nedeniyle zamanında işlenemedi.', 'İşlenemeyen kazanımlar sonraki haftalarda telafi edilecek.'],
+  ['dev', 'Devamsızlık yapan öğrenciler oldu.', 'Devamsızlık düzenli izlenip velilerle görüşülecek; gerektiğinde rehberlik servisine yönlendirilecek.'],
+  ['dav', 'Sınıfta kural dışı davranışlar görüldü.', 'Sınıf kuralları hatırlatılacak; uyarma süreci yönetmeliğe uygun yürütülecek; olumlu davranışlar ödüllendirilecek.'],
+  ['risk', 'Risk altındaki öğrenci sayısı dikkat gerektiriyor.', 'Risk grubundaki öğrenciler rehberlik servisiyle birlikte izlenecek; gerekli tedbirler planlanacak.'],
+  ['akad', 'Bazı öğrencilerin akademik başarısı düşük.', 'Destekleme ve yetiştirme kursları ile etüt çalışmalarına yönlendirme yapılacak; ders çalışma becerileri çalışılacak.'],
+  ['sure', 'Rehberlik saati dışındaki çalışmalar için zaman sınırlı kaldı.', 'Çalışmalar yıllık plana göre önceden takvimlendirilecek.'],
+  ['akran', 'Akran ilişkilerinde zaman zaman sorunlar yaşandı.', 'İletişim ve çatışma çözme etkinliklerine ağırlık verilecek.']];
+const ISB20 = ['Sınıf rehber öğretmenleriyle dönem içinde düzenli toplantı yapılması', 'Risk altındaki öğrenciler için ortak vaka değerlendirmesi yapılması', 'Rehberlik etkinlik materyallerinin önceden paylaşılması', 'Yönlendirilen öğrencilerin süreci hakkında geri bildirim verilmesi', 'Veli toplantılarına rehber öğretmenin katılması'];
+const BEK20 = ['Risk grubundaki öğrencilerle bireysel görüşme yapılması', 'Sınıfa akran ilişkileri ve iletişim konusunda grup rehberliği yapılması', 'Velilere yönelik seminer düzenlenmesi', 'Ders çalışma becerileri ve sınav kaygısı semineri', 'Meslekleri tanıtma ve kariyer etkinlikleri', 'Dijital bağımlılık ve güvenli internet bilgilendirmesi'];
+const TEK20 = ['Otobiyografi', 'Kimdir bu?', 'Problem tarama listesi', 'Sosyometri (rehberlik servisiyle)', 'Gözlem formu', 'Anket'];
+const FAA20 = ['Okula ve sınıfa uyum çalışmaları yapıldı.', 'Sınıf başkanı seçimi yapıldı.', 'Sınıf kuralları öğrencilerle birlikte belirlendi.', 'Devamsızlık takibi yapıldı.', 'Motivasyon ve başarıya güdüleme çalışmaları yapıldı.', 'Öğrenciler ilgilerine göre kulüplere yönlendirildi.', 'Ders çalışma alışkanlıkları üzerine çalışıldı.', 'Velilerle bireysel görüşmeler yapıldı.', 'Belirli gün ve haftalara yönelik etkinlikler yapıldı.'];
+const NEDEN20 = ['Resmî tatil / ara tatil', 'Sınav haftası', 'Okul etkinliği / tören', 'Ders saati başka çalışmaya ayrıldı', 'Okul rehber öğretmeni uyguladı', 'Öğretmen izinli / görevli'];
+function otoSec20(d) {
+  const H = raporHesap18(d), l = ogrler17(), s = new Set();
+  if (l.filter(o => obf17(o[0])).length < l.length) s.add('form');
+  const kat = H.vt.reduce((a, r) => a + Object.values(r[5].katilim || {}).filter(Boolean).length, 0); if (H.vt.length && kat / (H.vt.length * Math.max(1, l.length)) < .5) s.add('veli');
+  if (H.yapilmadi.length) s.add('kaz');
+  const dav = mfRows().filter(r => r[1] === 'dav' && r[5] && r[5].sube === sube18());
+  if (dav.some(r => (r[5].maddeler || []).includes('a2'))) s.add('dev');
+  if (dav.some(r => r[5].tur === 'olay')) s.add('dav');
+  if (l.filter(o => ['k', 't'].includes(durum17(o[0]).grup)).length >= 3) s.add('risk');
+  if (l.some(o => uygOner17(o[0])[33] || durum17(o[0]).m[33])) s.add('akad');
+  if (dav.some(r => (r[5].maddeler || []).some(m => ['b1', 'b7', 'b15', 'c2', 'c12'].includes(m)))) s.add('akran');
+  return [...s];
+}
+function raporR20(d) {
+  const R = mfGet('rhrapor', sube18() + '|' + d) || {}, H = raporHesap18(d);
+  const g = R.g || otoSec20(d), ga = GUC20.filter(x => g.includes(x[0]));
+  const fa = (R.f || []).filter(x => !H.fa.includes(x));
+  const isb = R.i || ISB20.slice(0, 2), bek = R.b || (() => { const b = [BEK20[2]]; if (g.includes('risk')) b.unshift(BEK20[0]); if (g.includes('akran')) b.push(BEK20[1]); if (g.includes('akad')) b.push(BEK20[3]); return b; })();
+  const ogrK = ogrler17().filter(o => cins18(o[0]) === 'K').length, ogrE = ogrler17().filter(o => cins18(o[0]) === 'E').length;
+  return {
+    faaliyet: [...H.fa, ...fa].join(' ') + (R.ek ? ' ' + R.ek : ''),
+    teknik: (R.t || []).map(t => `${t}; ${ogrK || ''}; ${ogrE || ''}; ${ogrler17().length}`).join('\n'),
+    gucluk: ga.map(x => '• ' + x[1]).join('\n') || 'Önemli bir güçlükle karşılaşılmadı.',
+    cozum: ga.map(x => '• ' + x[2]).join('\n') || '—',
+    isbirligi: isb.map(x => '• ' + x).join('\n'), beklenti: bek.map(x => '• ' + x).join('\n'), neden: ''
+  };
+}
+raporEkran18 = function () {
+  const d = V18.raporD, R = mfGet('rhrapor', sube18() + '|' + d) || {}, H = raporHesap18(d), oto = otoSec20(d), g = R.g || oto, rr = raporR20(d);
+  const isb = R.i || ISB20.slice(0, 2), bek = R.b || rr.beklenti.split('\n').map(x => x.replace(/^• /, '')), t = R.t || [], f = R.f || [];
+  const chip = (k, deger, sec, et, otoMu) => `<label class="ch20 ${sec ? 'on' : ''}"><input type="checkbox" data-r20="${k}" value="${esc(deger)}" ${sec ? 'checked' : ''}> ${esc(et)}${otoMu ? ' <small>· verilerden</small>' : ''}</label>`;
+  return `<div class="card"><div class="bar-row"><button class="btn ${d === 1 ? 'blue' : 'alt'} sm" data-r18="rd:1">1. dönem sonu raporu</button><button class="btn ${d === 2 ? 'blue' : 'alt'} sm" data-r18="rd:2">Yıl sonu raporu</button><button class="btn blue sm" data-r18="belge:rapor">🖨️ Raporu aç / yazdır / Word</button></div>
+    <p class="note">Rapor kayıtlarınızdan kendiliğinden dolar; hiçbir şey yazmanız gerekmez. Aşağıdaki seçenekler verilerinize göre işaretlendi, isterseniz değiştirin.</p>
+    <p><b>${H.islenen}/${H.haf.length}</b> kazanım işlendi · <b>${H.gorO.K + H.gorO.E + (H.gorO.B || 0)}</b> öğrenci görüşüldü · <b>${H.yon.length}</b> yönlendirme · <b>${H.vt.length}</b> veli toplantısı</p></div>
+    <div class="card"><h4>Yapılan rehberlik faaliyetleri</h4><p class="note">Kayıtlarınızdan: ${esc(H.fa.join(' ') || '—')}</p><div class="chs20">${FAA20.map(x => chip('f', x, f.includes(x), x)).join('')}</div></div>
+    <div class="card"><h4>Uygulanan teknikler</h4><p class="note">Öğrenci bilgi formu ve görüşmeler kendiliğinden sayılır. Sınıfça uyguladığınız diğer teknikleri seçin; kız/erkek sayıları sınıf listesinden gelir.</p><div class="chs20">${TEK20.map(x => chip('t', x, t.includes(x), x)).join('')}</div></div>
+    <div class="card"><h4>Karşılaşılan güçlükler ve çözüm önerileri</h4><div class="chs20">${GUC20.map(([k, a]) => chip('g', k, g.includes(k), a, oto.includes(k))).join('')}</div><p class="note">Her güçlüğün çözüm önerisi rapora kendiliğinden yazılır.</p></div>
+    <div class="card"><h4>Rehberlik servisiyle iş birliği</h4><div class="chs20">${ISB20.map(x => chip('i', x, isb.includes(x), x)).join('')}</div><h4>Rehberlik servisinden beklentiler</h4><div class="chs20">${BEK20.map(x => chip('b', x, bek.includes(x), x)).join('')}</div>
+      <details><summary class="note">Eklemek istediğiniz bir not var mı? (isteğe bağlı)</summary><textarea rows="2" data-r20t="ek" style="width:100%">${esc(R.ek || '')}</textarea></details></div>
+    <div class="card"><h3>Bütün rehberlik dosyası</h3><p class="note">Kapak, içindekiler, görevler, plan, oturma planı, kurallar, seçim tutanağı, veli toplantıları, görüşme formları ve raporlar tek Word dosyasında. Risk haritası ve bilgi formları gizli olduğu için yalnızca isterseniz eklenir.</p>
+      <div class="bar-row"><button class="btn blue sm" data-r18="tum:0">📄 Rehberlik dosyası (Word)</button><button class="btn alt sm" data-r18="tum:1">🔒 Gizli belgelerle birlikte (Word)</button></div></div>`;
+};
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.dataset && t.dataset.r20) { const k = t.dataset.r20, an = sube18() + '|' + V18.raporD, R = Object.assign({}, mfGet('rhrapor', an) || {}), rr = raporR20(V18.raporD);
+    if (!R[k]) R[k] = k === 'g' ? otoSec20(V18.raporD) : k === 'i' ? ISB20.slice(0, 2) : k === 'b' ? rr.beklenti.split('\n').map(x => x.replace(/^• /, '')) : [];
+    R[k] = t.checked ? [...new Set(R[k].concat(t.value))] : R[k].filter(x => x !== t.value); return kayit18('rhrapor', an, R, 'Rapor güncellendi.'); }
+  if (t.dataset && t.dataset.r20t) { const an = sube18() + '|' + V18.raporD, R = Object.assign({}, mfGet('rhrapor', an) || {}); R.ek = t.value.slice(0, 1500); return kayit18('rhrapor', an, R, 'Not kaydedildi.'); }
+  if (t.dataset && t.dataset.r20n) { const pk = planK18(), i = +t.dataset.r20n; pk[i] = Object.assign({}, pk[i], { neden: t.value }); return kayit18('rhplan', sube18(), pk, 'Neden kaydedildi.'); }
+});
+/* plan ekranında "neden" serbest yazı yerine seçenek */
+const _planEkran18_20 = planEkran18;
+planEkran18 = function () {
+  const pk = planK18();
+  return _planEkran18_20().replace(/<input class="n18" data-r18c="neden:(\d+)" value="([^"]*)" placeholder="İşlenemediyse nedeni">/g, (m, i, v) => `<select class="n18" data-r20n="${i}"><option value="">İşlenemediyse nedeni…</option>${NEDEN20.map(x => `<option ${((pk[i] || {}).neden || '') === x ? 'selected' : ''}>${x}</option>`).join('')}</select>`);
+};
+
+/* ---------- (2) 📊 Raporlama ---------- */
+const V20 = { cfg: null, sonuc: null, msj: '', olcek: null };
+const ayAd20 = t => { const d = new Date(t); return isNaN(d) ? '' : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+const gun20 = t => { const d = new Date(typeof t === 'string' && /^\d{4}-\d\d-\d\d/.test(t) ? t : +t || t); return isNaN(d) ? '' : g18(d); };
+const ogrMap20 = () => { const m = {}; (S.ogrt ? S.ogrt.ogrenciler : []).forEach(o => m[o[0]] = o); return m; };
+const ogrEt20 = o => o ? `${o[1]} ${o[2]} ${o[3]} ${o[4]}` : '';
+const MAD20 = id => typeof MAD === 'function' ? MAD(id) : id;
+const KAYNAK20 = {
+  alistirma: { ad: 'Alıştırmalar (öğrenci uygulaması)', dims: ['sube', 'ogrenci', 'metin', 'ay', 'gun'], nums: { puan: 'Puan (%)', sure: 'Süre (dk)' },
+    al: () => { const om = ogrMap20(); return (S.ogrt ? S.ogrt.denemeler : []).map(r => { const o = om[r[1]]; return { tarih: gun20(r[0]), sube: o ? o[1] : r[1].split('-')[0], kim: r[1], ogrenci: ogrEt20(o) || r[1], metin: MAD20(r[2]), ay: ayAd20(r[0]), gun: gun20(r[0]), puan: +r[3], sure: Math.round((+r[4] || 0) / 60) }; }); } },
+  konu: { ad: 'Konu testleri', dims: ['sube', 'ogrenci', 'konu', 'metin'], nums: { basari: 'Başarı (%)', dogru: 'Doğru', toplam: 'Soru' },
+    al: () => { const om = ogrMap20(); return (S.ogrt ? S.ogrt.konular : []).map(r => { const o = om[r[0]]; return { sube: o ? o[1] : String(r[0]).split('-')[0], kim: r[0], ogrenci: ogrEt20(o) || r[0], metin: MAD20(r[1]), konu: (typeof KONULAR !== 'undefined' && KONULAR[r[2]] && KONULAR[r[2]].a) || r[2], dogru: +r[3] || 0, toplam: +r[4] || 0, basari: +r[4] ? Math.round(100 * r[3] / r[4]) : 0 }; }); } },
+  acik: { ad: 'Açık uçlu cevaplar', dims: ['sube', 'ogrenci', 'metin', 'ay'], nums: { puan: 'Puan', yuzde: 'Puan (%)' },
+    al: () => { const om = ogrMap20(); return (S.ogrt ? S.ogrt.acik : []).map(r => { const o = om[r[1]]; return { tarih: gun20(r[0]), sube: o ? o[1] : r[1].split('-')[0], kim: r[1], ogrenci: ogrEt20(o) || r[1], metin: MAD20(r[2]), ay: ayAd20(r[0]), puan: +r[5] || 0, yuzde: +r[6] ? Math.round(100 * r[5] / r[6]) : 0 }; }); } },
+  okuma: { ad: 'Okuma hızı ve anlama', dims: ['sube', 'ogrenci', 'metin', 'ay', 'gun'], nums: { wcpm: 'Kelime / dakika', anlama: 'Anlama (%)' },
+    al: () => { const om = ogrMap20(); return mfRows().filter(r => r[1] === 'okhiz' && r[5]).map(r => { const v = r[5], o = om[r[3]]; return { tarih: gun20(r[0]), sube: o ? o[1] : r[4], kim: r[3], ogrenci: ogrEt20(o) || r[3], metin: v.ad || r[2], ay: ayAd20(r[0]), gun: gun20(r[0]), wcpm: +v.wcpm || 0, anlama: +v.toplam ? Math.round(100 * v.anlama / v.toplam) : 0 }; }); } },
+  cizelge: { ad: 'Çizelgeler (davranış, defter, ödev, katılım…)', dims: ['sube', 'ogrenci', 'cizelge', 'sutun', 'isaret', 'ay', 'gun'], nums: { deger: 'Değer (sayaç / ölçek / ✓=1)' },
+    al: () => { const out = [], om = ogrMap20(); mfRows().filter(r => r[1] === 'cz' && r[5]).forEach(cz => { const v = cz[5], cols = {}; (v.cols || []).forEach(c => cols[c.id] = c);
+      mfRows().filter(r => r[1] === 'czg' && r[2].startsWith(cz[2] + '|')).forEach(r => { const g = r[2].slice(cz[2].length + 1); Object.entries(r[5] || {}).forEach(([no, e]) => Object.entries(e || {}).forEach(([cid, val]) => { const c = cols[cid]; if (!c || val === '' || val == null) return;
+        const o = om[v.sube + '-' + no], num = val === 'v' ? 1 : val === 'h' ? .5 : val === 'y' ? 0 : +val, isr = { v: '✓', h: '½', y: '✗' }[val] || (c.tip === 'metin' ? String(val).slice(0, 30) : String(val));
+        out.push({ tarih: g === '_' ? '' : g, sube: v.sube, kim: v.sube + '-' + no, ogrenci: ogrEt20(o) || v.sube + ' ' + no, cizelge: v.ad, sutun: c.ad, isaret: isr, ay: g === '_' ? '' : g.slice(0, 7), gun: g === '_' ? '' : g, deger: isNaN(num) ? 0 : num }); })); }); }); return out; } },
+  davranis: { ad: 'Davranış dosyası kayıtları', dims: ['sube', 'ogrenci', 'kayit', 'madde', 'grup', 'ay'], nums: {},
+    al: () => { const out = []; mfRows().filter(r => r[1] === 'dav' && r[5]).forEach(r => { const v = r[5], base = { tarih: v.tarih, sube: v.sube, kim: v.kim, ogrenci: `${v.sube} ${v.no} ${v.ad}`, kayit: TURAD16[v.tur] || v.tur, ay: String(v.tarih || '').slice(0, 7) };
+      const md = v.maddeler || []; if (!md.length) out.push(Object.assign({ madde: '—', grup: '—' }, base)); md.forEach(m => out.push(Object.assign({ madde: (MAD16[m] || {}).ad || m, grup: ({ s: 'Sınıf kuralları', a: 'Uyarma (55/a)', b: 'Kınama (55/b)', c: 'Okul değiştirme (55/c)' })[(MAD16[m] || {}).g] || '—' }, base))); }); return out; } },
+  gorusme: { ad: 'Rehberlik görüşmeleri', dims: ['ogrenci', 'kimle', 'konu', 'yonlendirme', 'ay'], nums: {},
+    al: () => { const om = ogrMap20(), out = []; rhk18('gorusme').forEach(r => { const v = r[5], o = om[v.kim], base = { tarih: v.tarih, sube: v.sube || (o && o[1]), kim: v.kim, ogrenci: ogrEt20(o), kimle: v.kimle, yonlendirme: v.yonlendir ? 'Yönlendirildi' : 'Yönlendirilmedi', ay: String(v.tarih).slice(0, 7) };
+      (v.konular && v.konular.length ? v.konular : ['—']).forEach(k => out.push(Object.assign({ konu: k }, base))); }); return out; } },
+  risk: { ad: 'Sınıf risk haritası (rehberlik sınıfı)', dims: ['ogrenci', 'madde', 'kume', 'grup'], nums: {},
+    al: () => { const out = []; ogrler17().forEach(o => { const d = durum17(o[0]), base = { sube: o[1], kim: o[0], ogrenci: ogrEt20(o), grup: GRUP17[d.grup][0] };
+      if (!d.ks.length) out.push(Object.assign({ madde: 'Risk etkeni yok', kume: '—' }, base)); d.ks.forEach(k => out.push(Object.assign({ madde: k + '. ' + RAD17[k], kume: KUME17[RISK17.find(x => x[0] === k)[2]] }, base))); }); return out; } },
+  obf: { ad: 'Öğrenci bilgi formu cevapları', dims: ['alan', 'cevap', 'ogrenci'], nums: {}, filtreAlan: 'alan',
+    al: () => { const out = []; ogrler17().forEach(o => { const f = obf17(o[0]); if (!f) return; ALAN17.forEach(([, al]) => al.forEach(([k, ad]) => { const v = deger17(f[k]); if (v) String(f[k] && Array.isArray(f[k]) ? f[k].join('|') : v).split('|').forEach(c => out.push({ sube: o[1], kim: o[0], ogrenci: ogrEt20(o), alan: ad, cevap: c.trim() })); })); }); return out; } }
+};
+const DIMAD20 = { sube: 'Şube', ogrenci: 'Öğrenci', metin: 'Metin', ay: 'Ay', gun: 'Gün', konu: 'Konu', cizelge: 'Çizelge', sutun: 'Çizelge sütunu', isaret: 'İşaret / değer', kayit: 'Kayıt türü', madde: 'Madde', grup: 'Grup', kimle: 'Görüşülen', yonlendirme: 'Yönlendirme', kume: 'Risk kümesi', alan: 'Form sorusu', cevap: 'Cevap' };
+const OLCU20 = { say: 'Kayıt sayısı', ogr: 'Öğrenci sayısı', ort: 'Ortalama', top: 'Toplam', max: 'En yüksek', min: 'En düşük' };
+const HAZIR20 = [
+  ['Şubelere göre alıştırma ortalaması', { kaynak: 'alistirma', satir: 'sube', olcu: 'ort', alan: 'puan', grafik: 'sutun' }],
+  ['Öğrencilere göre alıştırma ortalaması', { kaynak: 'alistirma', satir: 'ogrenci', olcu: 'ort', alan: 'puan', grafik: 'yatay', sira: 'azalan' }],
+  ['Aylara göre alıştırma sayısı (şube şube)', { kaynak: 'alistirma', satir: 'ay', seri: 'sube', olcu: 'say', grafik: 'cizgi', sira: 'ad' }],
+  ['Konulara göre başarı', { kaynak: 'konu', satir: 'konu', olcu: 'ort', alan: 'basari', grafik: 'yatay', sira: 'artan' }],
+  ['Okuma hızı gelişimi (aylık)', { kaynak: 'okuma', satir: 'ay', seri: 'sube', olcu: 'ort', alan: 'wcpm', grafik: 'cizgi', sira: 'ad' }],
+  ['Çizelge işaretleri: öğrenci × sütun', { kaynak: 'cizelge', satir: 'ogrenci', seri: 'sutun', olcu: 'top', alan: 'deger', grafik: 'tablo' }],
+  ['Davranış maddeleri', { kaynak: 'davranis', satir: 'madde', olcu: 'say', grafik: 'yatay', sira: 'azalan' }],
+  ['Görüşme konuları', { kaynak: 'gorusme', satir: 'konu', olcu: 'say', grafik: 'pasta', sira: 'azalan' }],
+  ['Risk maddelerine göre öğrenci sayısı', { kaynak: 'risk', satir: 'madde', olcu: 'ogr', grafik: 'yatay', sira: 'azalan' }],
+  ['Bilgi formu: öğrenci kiminle yaşıyor', { kaynak: 'obf', satir: 'cevap', olcu: 'ogr', grafik: 'pasta', filtre: { alan: 'Kiminle yaşıyor' } }]];
+const varsCfg20 = () => ({ kaynak: 'alistirma', satir: 'sube', seri: '', olcu: 'ort', alan: 'puan', grafik: 'sutun', sira: 'ad', bas: '', bit: '', subeler: [], filtre: {}, ad: '' });
+
+function hesap20(c) {
+  const K = KAYNAK20[c.kaynak]; let f = K.al();
+  if (c.subeler && c.subeler.length) f = f.filter(x => c.subeler.includes(x.sube));
+  if (c.bas) f = f.filter(x => !x.tarih || x.tarih >= c.bas); if (c.bit) f = f.filter(x => !x.tarih || x.tarih <= c.bit);
+  Object.entries(c.filtre || {}).forEach(([k, v]) => { if (v) f = f.filter(x => String(x[k]) === String(v)); });
+  const sat = {}, seriler = new Set();
+  f.forEach(x => { const a = String(x[c.satir] || '—'), s = c.seri ? String(x[c.seri] || '—') : 'Değer'; seriler.add(s); const h = ((sat[a] = sat[a] || {})[s] = sat[a][s] || { n: 0, t: 0, mx: -Infinity, mn: Infinity, o: new Set() });
+    const v = c.alan ? +x[c.alan] || 0 : 0; h.n++; h.t += v; h.mx = Math.max(h.mx, v); h.mn = Math.min(h.mn, v); h.o.add(x.kim); });
+  const deg = h => !h ? null : c.olcu === 'say' ? h.n : c.olcu === 'ogr' ? h.o.size : c.olcu === 'top' ? Math.round(h.t * 10) / 10 : c.olcu === 'max' ? h.mx : c.olcu === 'min' ? h.mn : Math.round(h.t / h.n * 10) / 10;
+  const sl = [...seriler].sort((a, b) => a.localeCompare(b, 'tr', { numeric: true }));
+  let rows = Object.keys(sat).map(a => [a, sl.map(s => deg(sat[a][s]))]);
+  const top = r => r[1].reduce((x, y) => x + (y || 0), 0);
+  rows.sort(c.sira === 'azalan' ? (a, b) => top(b) - top(a) : c.sira === 'artan' ? (a, b) => top(a) - top(b) : (a, b) => a[0].localeCompare(b[0], 'tr', { numeric: true }));
+  return { rows, seriler: sl, kayit: f.length, ogr: new Set(f.map(x => x.kim)).size };
+}
+const RENK20 = ['#2d3a8c', '#e0703a', '#2a9d8f', '#c0392b', '#8e6bbf', '#d4a017', '#5b8def', '#7a8a2a', '#b5577b', '#4a6670'];
+function grafik20(c, R) {
+  const W = 760, rows = R.rows.slice(0, c.grafik === 'pasta' ? 10 : 40), ser = R.seriler, max = Math.max(1, ...rows.flatMap(r => r[1].map(v => v || 0)));
+  const lejant = ser.length > 1 || c.grafik === 'pasta' ? `<g font-size="12">${(c.grafik === 'pasta' ? rows.map(r => r[0]) : ser).map((s, i) => `<g transform="translate(${10 + (i % 4) * 185},${12 + Math.floor(i / 4) * 18})"><rect width="11" height="11" fill="${RENK20[i % 10]}" rx="2"/><text x="16" y="10">${esc(String(s).slice(0, 26))}</text></g>`).join('')}</g>` : '';
+  const ly = ser.length > 1 || c.grafik === 'pasta' ? 20 + Math.ceil((c.grafik === 'pasta' ? rows.length : ser.length) / 4) * 18 : 8;
+  if (!rows.length) return '<p class="note">Seçtiğiniz ölçütlere uyan veri yok.</p>';
+  if (c.grafik === 'pasta') { const tp = rows.reduce((a, r) => a + (r[1][0] || 0), 0) || 1; let a0 = -Math.PI / 2; const cx = 190, cy = ly + 150, rr = 135;
+    const dil = rows.map((r, i) => { const a1 = a0 + 2 * Math.PI * (r[1][0] || 0) / tp, b = a1 - a0 > Math.PI ? 1 : 0, p = `M${cx},${cy} L${cx + rr * Math.cos(a0)},${cy + rr * Math.sin(a0)} A${rr},${rr} 0 ${b} 1 ${cx + rr * Math.cos(a1)},${cy + rr * Math.sin(a1)} Z`, m = (a0 + a1) / 2, yz = Math.round(100 * (r[1][0] || 0) / tp); a0 = a1;
+      return `<path d="${p}" fill="${RENK20[i % 10]}" stroke="#fff" stroke-width="2"/>${yz >= 5 ? `<text x="${cx + rr * .62 * Math.cos(m)}" y="${cy + rr * .62 * Math.sin(m) + 4}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">%${yz}</text>` : ''}`; }).join('');
+    return `<svg class="svg20" viewBox="0 0 ${W} ${ly + 310}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">${lejant}${dil}<g font-size="13">${rows.map((r, i) => `<text x="360" y="${ly + 40 + i * 22}"><tspan fill="${RENK20[i % 10]}">■</tspan> ${esc(String(r[0]).slice(0, 40))}: ${r[1][0]}</text>`).join('')}</g></svg>`; }
+  if (c.grafik === 'yatay') { const bh = Math.max(14, 22 / ser.length), gh = bh * ser.length + 8, L = 230, H = ly + rows.length * gh + 12;
+    return `<svg class="svg20" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">${lejant}${rows.map((r, i) => `<text x="${L - 8}" y="${ly + i * gh + gh / 2 + 4}" text-anchor="end" font-size="12">${esc(String(r[0]).slice(0, 34))}</text>${r[1].map((v, j) => `<rect x="${L}" y="${ly + i * gh + j * bh + 4}" width="${Math.max(0, (W - L - 60) * (v || 0) / max)}" height="${bh - 3}" fill="${RENK20[j % 10]}" rx="3"/><text x="${L + (W - L - 60) * (v || 0) / max + 5}" y="${ly + i * gh + j * bh + bh - 3}" font-size="11">${v == null ? '' : v}</text>`).join('')}`).join('')}</svg>`; }
+  const L = 44, B = 70, H = ly + 300, ph = H - ly - B, cw = (W - L - 10) / rows.length, ix = i => L + cw * i + cw / 2, iy = v => ly + ph - ph * (v || 0) / max;
+  const eks = [0, .25, .5, .75, 1].map(k => `<line x1="${L}" x2="${W - 10}" y1="${iy(max * k)}" y2="${iy(max * k)}" stroke="#e3e6f1"/><text x="${L - 5}" y="${iy(max * k) + 4}" text-anchor="end" font-size="11" fill="#5b6180">${Math.round(max * k * 10) / 10}</text>`).join('');
+  const etk = rows.map((r, i) => `<text transform="translate(${ix(i)},${ly + ph + 14}) rotate(${rows.length > 8 ? 40 : 0})" text-anchor="${rows.length > 8 ? 'start' : 'middle'}" font-size="11">${esc(String(r[0]).slice(0, 20))}</text>`).join('');
+  let govde = '';
+  if (c.grafik === 'cizgi') govde = ser.map((s, j) => `<polyline fill="none" stroke="${RENK20[j % 10]}" stroke-width="2.5" points="${rows.map((r, i) => r[1][j] == null ? '' : ix(i) + ',' + iy(r[1][j])).filter(Boolean).join(' ')}"/>${rows.map((r, i) => r[1][j] == null ? '' : `<circle cx="${ix(i)}" cy="${iy(r[1][j])}" r="3.5" fill="${RENK20[j % 10]}"/><text x="${ix(i)}" y="${iy(r[1][j]) - 7}" text-anchor="middle" font-size="10">${r[1][j]}</text>`).join('')}`).join('');
+  else { const bw = Math.min(46, (cw - 8) / ser.length); govde = rows.map((r, i) => r[1].map((v, j) => `<rect x="${ix(i) - bw * ser.length / 2 + j * bw}" y="${iy(v)}" width="${bw - 2}" height="${ly + ph - iy(v)}" fill="${RENK20[j % 10]}" rx="2"/>${ser.length < 4 && v != null ? `<text x="${ix(i) - bw * ser.length / 2 + j * bw + bw / 2 - 1}" y="${iy(v) - 4}" text-anchor="middle" font-size="10">${v}</text>` : ''}`).join('')).join(''); }
+  return `<svg class="svg20" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">${lejant}${eks}${govde}${etk}</svg>`;
+}
+function tablo20(c, R) {
+  const tek = R.seriler.length === 1;
+  return `<table class="ytab"><thead><tr><th>${esc(DIMAD20[c.satir] || c.satir)}</th>${R.seriler.map(s => `<th>${esc(tek && s === 'Değer' ? olcuAd20(c) : s)}</th>`).join('')}${tek ? '' : '<th>Toplam</th>'}</tr></thead><tbody>${R.rows.map(r => `<tr><td>${esc(r[0])}</td>${r[1].map(v => `<td class="n">${v == null ? '' : v}</td>`).join('')}${tek ? '' : `<td class="n"><b>${Math.round(r[1].reduce((a, v) => a + (v || 0), 0) * 10) / 10}</b></td>`}</tr>`).join('')}</tbody></table>`;
+}
+const olcuAd20 = c => OLCU20[c.olcu] + (['ort', 'top', 'max', 'min'].includes(c.olcu) && c.alan ? ' – ' + (KAYNAK20[c.kaynak].nums[c.alan] || c.alan) : '');
+const baslik20 = c => c.ad || `${KAYNAK20[c.kaynak].ad}: ${DIMAD20[c.satir]}${c.seri ? ' × ' + DIMAD20[c.seri] : ''} – ${olcuAd20(c)}`;
+SEKME11.splice(Math.max(SEKME11.findIndex(s => s[0] === 'belgeler') + 1, 0), 0, ['rapor20', '📊 Raporlama']);
+YENI11.push('rapor20');
+EKRAN11.rapor20 = function () {
+  if (V20.olcek) return olcekEkran20();
+  const c = V20.cfg || (V20.cfg = varsCfg20()), K = KAYNAK20[c.kaynak], R = hesap20(c), kayitli = mfRows().filter(r => r[1] === 'rapor20' && r[5]);
+  const subeler = [...new Set(K.al().map(x => x.sube).filter(Boolean))].sort(), sel = (k, l, v, bos) => `<select data-p20="${k}">${bos ? `<option value="">${bos}</option>` : ''}${l.map(([a, b]) => `<option value="${esc(a)}" ${String(v) === String(a) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>`;
+  const dims = K.dims.map(d => [d, DIMAD20[d]]), nums = Object.entries(K.nums), filtreAlan = K.filtreAlan, falanlar = filtreAlan ? [...new Set(K.al().map(x => x[filtreAlan]))] : [];
+  return `<div class="card">${konus('dusun', 'İstediğiniz veriyi seçin, nasıl gruplanacağını ve neyin ölçüleceğini belirleyin; grafik ve tablo hemen çıkar. Raporu kaydedebilir, Word/Excel olarak indirebilir, çizelgeye ya da ölçeğe dökebilirsiniz.')}
+    <div class="hz20">${HAZIR20.map(([ad], i) => `<button class="btn alt sm" data-p20b="hazir:${i}">${esc(ad)}</button>`).join('')}</div>
+    ${kayitli.length ? `<p class="note" style="margin:8px 0 2px">Kaydettiğiniz raporlar:</p><div class="hz20">${kayitli.map(r => `<span class="kr20"><button class="btn alt sm" data-p20b="ac:${esc(r[2])}">⭐ ${esc(r[5].ad)}</button><button class="link" data-p20b="sil:${esc(r[2])}" title="Sil">✕</button></span>`).join('')}</div>` : ''}</div>
+    <div class="card"><div class="frm20">
+      <label>Veri ${sel('kaynak', Object.entries(KAYNAK20).map(([k, v]) => [k, v.ad]), c.kaynak)}</label>
+      <label>Satırlar (grupla) ${sel('satir', dims, c.satir)}</label>
+      <label>Seriler / sütunlar ${sel('seri', dims.filter(d => d[0] !== c.satir), c.seri, '— yok —')}</label>
+      <label>Ölçü ${sel('olcu', Object.entries(OLCU20).filter(([k]) => nums.length || ['say', 'ogr'].includes(k)), c.olcu)}</label>
+      ${nums.length && ['ort', 'top', 'max', 'min'].includes(c.olcu) ? `<label>Hangi değer ${sel('alan', nums, c.alan)}</label>` : ''}
+      <label>Grafik ${sel('grafik', [['sutun', 'Sütun'], ['yatay', 'Yatay çubuk'], ['cizgi', 'Çizgi'], ['pasta', 'Pasta'], ['tablo', 'Yalnız tablo']], c.grafik)}</label>
+      <label>Sıralama ${sel('sira', [['ad', 'Ada / tarihe göre'], ['azalan', 'Büyükten küçüğe'], ['artan', 'Küçükten büyüğe']], c.sira)}</label>
+      <label>Başlangıç <input type="date" data-p20="bas" value="${esc(c.bas)}"></label><label>Bitiş <input type="date" data-p20="bit" value="${esc(c.bit)}"></label>
+      ${filtreAlan ? `<label>${DIMAD20[filtreAlan]} ${sel('f_' + filtreAlan, falanlar.map(x => [x, x]), (c.filtre || {})[filtreAlan], 'Hepsi')}</label>` : ''}
+      ${['ogrenci', 'konu', 'metin', 'cizelge', 'sutun', 'madde', 'kimle'].filter(d => K.dims.includes(d) && d !== c.satir && d !== c.seri).slice(0, 2).map(d => { const l = [...new Set(K.al().map(x => x[d]).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), 'tr', { numeric: true })); return l.length > 1 ? `<label>${DIMAD20[d]} ${sel('f_' + d, l.map(x => [x, x]), (c.filtre || {})[d], 'Hepsi')}</label>` : ''; }).join('')}
+    </div>
+    ${subeler.length > 1 ? `<div class="chs20">${subeler.map(s => `<label class="ch20 ${(c.subeler || []).includes(s) ? 'on' : ''}"><input type="checkbox" data-p20s value="${esc(s)}" ${(c.subeler || []).includes(s) ? 'checked' : ''}> ${esc(s)}</label>`).join('')}<small class="note">Şube seçmezseniz hepsi.</small></div>` : ''}</div>
+    <div class="card rap20" id="rap20"><div class="olc11b"><h3 style="margin:0">${esc(baslik20(c))}</h3><small class="note">${R.kayit} kayıt · ${R.ogr} öğrenci${c.bas || c.bit ? ` · ${tr18(c.bas) || '…'} – ${tr18(c.bit) || '…'}` : ''}</small></div>
+      ${c.grafik !== 'tablo' ? grafik20(c, R) : ''}${tablo20(c, R)}</div>
+    <div class="card"><div class="bar-row"><button class="btn blue sm" data-p20b="yazdir">🖨️ Yazdır</button><button class="btn alt sm" data-p20b="word">📄 Word</button><button class="btn alt sm" data-p20b="csv">📊 Excel (CSV)</button>${c.grafik !== 'tablo' ? '<button class="btn alt sm" data-p20b="png">🖼️ Grafiği indir</button>' : ''}<button class="btn alt sm" data-p20b="kaydet">⭐ Raporu kaydet</button>
+      <button class="btn alt sm" data-p20b="cz">📋 Çizelgeye dök</button><button class="btn alt sm" data-p20b="olcek">📐 Ölçek / kontrol listesi yap</button></div>${V20.msj ? `<p class="note">${esc(V20.msj)}</p>` : ''}</div>`;
+};
+function csv20(c, R) { const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; return '﻿' + [[DIMAD20[c.satir]].concat(R.seriler)].concat(R.rows.map(r => [r[0]].concat(r[1]))).map(l => l.map(q).join(';')).join('\r\n'); }
+function png20() { const s = M.querySelector('#rap20 svg'); if (!s) return; const vb = s.viewBox.baseVal, x = new XMLSerializer().serializeToString(s), img = new Image(), u = URL.createObjectURL(new Blob([x], { type: 'image/svg+xml' }));
+  img.onload = () => { const cv = document.createElement('canvas'); cv.width = vb.width * 2; cv.height = vb.height * 2; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); cv.toBlob(b => indir(b, dosyaAdi(baslik20(V20.cfg)) + '.png')); }; img.src = u; }
+/* Ölçek / kontrol listesi */
+function olcekEkran20() {
+  const O = V20.olcek;
+  const sev = v => v == null || v === '' ? '' : O.tur === 'kontrol' ? (+v > 0 ? '✓' : '✗') : O.tur === 'derece' ? String(+v >= O.e[2] ? 4 : +v >= O.e[1] ? 3 : +v >= O.e[0] ? 2 : 1) : String(v);
+  const rows = [['Öğrenci'].concat(O.kriter)].concat(O.ogr.map(o => [o].concat(O.kriter.map((k, j) => O.bos ? '' : sev((O.deg[o] || [])[j])))));
+  const B = bas18(O.ad, [['p', O.tur === 'derece' ? `Derece: 4 = çok iyi (≥${O.e[2]}), 3 = iyi (≥${O.e[1]}), 2 = orta (≥${O.e[0]}), 1 = geliştirilmeli` : O.tur === 'kontrol' ? '✓ = gözlendi / yapıldı, ✗ = gözlenmedi / yapılmadı' : 'Değerler rapordan alınmıştır.', {}], ['t', rows, { w: [3000].concat(O.kriter.map(() => Math.floor(6638 / O.kriter.length))) }], ['imza', [[mfAyar().ogretmen || '........................', 'Türkçe Öğretmeni']]]]);
+  V20.olcekB = B;
+  return `<div class="card yazma8"><div class="olc11b"><button class="link" data-p20b="olcekkapat">← Raporlama</button></div>
+    <div class="frm20"><label>Başlık <input type="text" data-p20o="ad" value="${esc(O.ad)}"></label><label>Tür <select data-p20o="tur">${[['derece', 'Dereceli ölçek (1–4)'], ['kontrol', 'Kontrol listesi (✓/✗)'], ['deger', 'Değerlerle çizelge']].map(([k, a]) => `<option value="${k}" ${O.tur === k ? 'selected' : ''}>${a}</option>`).join('')}</select></label>
+      ${O.tur === 'derece' ? `<label>Derece sınırları (2 / 3 / 4) <input type="text" data-p20o="e" value="${O.e.join(' / ')}"></label>` : ''}<label class="cb18"><input type="checkbox" data-p20o="bos" ${O.bos ? 'checked' : ''}> Boş form (elle doldurmak için)</label></div>
+    <label class="s18">Ölçütler (her satıra bir ölçüt; rapordaki sütunlardan geldi, değiştirebilirsiniz)<textarea rows="4" data-p20o="kriter">${esc(O.kriter.join('\n'))}</textarea></label>
+    <div class="bar-row"><button class="btn blue" data-p20b="oyazdir">🖨️ Yazdır</button><button class="btn alt" data-p20b="oword">📄 Word</button></div></div>${html18(B)}`;
+}
+document.addEventListener('change', ev => {
+  const t = ev.target, d = t.dataset || {};
+  if (d.p20 !== undefined) { const c = V20.cfg; let k = d.p20; if (k.startsWith('f_')) { c.filtre = Object.assign({}, c.filtre, { [k.slice(2)]: t.value }); } else { c[k] = t.value; c.ad = ''; }
+    if (k === 'kaynak') { const K = KAYNAK20[t.value]; Object.assign(c, { satir: K.dims[0], seri: '', filtre: {}, olcu: Object.keys(K.nums).length ? 'ort' : 'say', alan: Object.keys(K.nums)[0] || '' }); }
+    if (k === 'satir' && c.seri === c.satir) c.seri = ''; V20.msj = ''; return mfTazele11(); }
+  if (d.p20s !== undefined) { const c = V20.cfg; c.subeler = t.checked ? [...new Set((c.subeler || []).concat(t.value))] : (c.subeler || []).filter(x => x !== t.value); return mfTazele11(); }
+  if (d.p20o) { const O = V20.olcek; if (d.p20o === 'bos') O.bos = t.checked; else if (d.p20o === 'kriter') { const yeni = t.value.split('\n').map(s => s.trim()).filter(Boolean); O.deg = Object.fromEntries(Object.entries(O.deg).map(([o, v]) => [o, yeni.map(k => v[O.kriter.indexOf(k)])])); O.kriter = yeni; } else if (d.p20o === 'e') O.e = t.value.split('/').map(x => +x.trim() || 0).slice(0, 3); else O[d.p20o] = t.value; return mfTazele11(); }
+});
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-p20b]'); if (!b) return; ev.preventDefault();
+  const [a, x] = b.dataset.p20b.split(/:(.*)/s), c = V20.cfg;
+  if (a === 'hazir') { const h = HAZIR20[+x]; V20.cfg = Object.assign(varsCfg20(), h[1], { ad: h[0] }); V20.msj = ''; }
+  else if (a === 'ac') { const r = mfRows().find(y => y[1] === 'rapor20' && y[2] === x); if (r) V20.cfg = JSON.parse(JSON.stringify(r[5])); }
+  else if (a === 'sil') { if (!confirm('Kayıtlı rapor silinsin mi?')) return; await api('maarifSil', S.ogrtSifre, 'rapor20', x, ''); S.maarif = mfRows().filter(y => !(y[1] === 'rapor20' && y[2] === x)); }
+  else if (a === 'kaydet') { const ad = prompt('Raporun adı:', baslik20(c)); if (!ad) return; const id = 'r' + Date.now().toString(36); c.ad = ad.slice(0, 80); await mfKaydet('rapor20', id, JSON.parse(JSON.stringify(c)), 'Rapor kaydedildi.'); V20.msj = 'Rapor kaydedildi; üstteki ⭐ listesinden tek dokunuşla açabilirsiniz.'; }
+  else if (a === 'yazdir') return mfYazdir('#rap20');
+  else if (a === 'csv') { indir(new Blob([csv20(c, hesap20(c))], { type: 'text/csv;charset=utf-8' }), dosyaAdi(baslik20(c)) + '.csv'); return; }
+  else if (a === 'png') return png20();
+  else if (a === 'word') { const R = hesap20(c), tek = R.seriler.length === 1; indir(docx18([bas18(baslik20(c).toLocaleUpperCase('tr'), [['p', `${R.kayit} kayıt · ${R.ogr} öğrenci · ${new Date().toLocaleDateString('tr-TR')}`, {}], ['t', [[DIMAD20[c.satir]].concat(tek ? [olcuAd20(c)] : R.seriler)].concat(R.rows.map(r => [r[0]].concat(r[1].map(v => v == null ? '' : String(v))))), { w: [3600].concat(R.seriler.map(() => Math.floor(6038 / R.seriler.length))) }]])]), dosyaAdi(baslik20(c)) + '.docx'); return; }
+  else if (a === 'cz' || a === 'olcek') {
+    const R = hesap20(c), ogrSatir = c.satir === 'ogrenci', subeler = [...new Set(KAYNAK20[c.kaynak].al().filter(y => !c.subeler.length || c.subeler.includes(y.sube)).map(y => y.sube))];
+    if (a === 'cz') {
+      if (!ogrSatir) { V20.msj = 'Çizelgeye dökmek için “Satırlar” alanında Öğrenci seçin.'; return mfTazele11(); }
+      if (subeler.length !== 1) { V20.msj = 'Çizelgeye dökmek için tek bir şube seçin (aşağıdaki şube kutucuklarından).'; return mfTazele11(); }
+      const sube = subeler[0], id = 'cz' + Date.now().toString(36), cols = R.seriler.map((s, i) => ({ id: 'c' + i, ad: (s === 'Değer' ? olcuAd20(c) : s).slice(0, 40), tip: 'sayi' })), v = {};
+      R.rows.forEach(r => { const no = r[0].split(' ')[1]; if (!no) return; v[no] = {}; r[1].forEach((x, i) => { if (x != null) v[no]['c' + i] = String(x); }); });
+      await mfKaydet('cz', id, { ad: baslik20(c).slice(0, 60), sube, sablon: 'bos', gunluk: 0, cols, olusturma: Date.now(), kaynak: 'Raporlama' }, 'Çizelge oluşturuldu.');
+      await mfKaydet('czg', id + '|_', v, 'Çizelge oluşturuldu.'); V20.msj = `“${baslik20(c)}” ${sube} için çizelge olarak kaydedildi (Çizelgeler sekmesi).`; return mfTazele11();
+    }
+    const ogrList = ogrSatir ? R.rows.map(r => r[0]) : (S.ogrt ? S.ogrt.ogrenciler : []).filter(o => !subeler.length || subeler.includes(o[1])).sort((p, q) => (p[1] + String(p[2]).padStart(4, '0')).localeCompare(q[1] + String(q[2]).padStart(4, '0'))).map(ogrEt20);
+    const kriter = ogrSatir ? R.seriler.map(s => s === 'Değer' ? olcuAd20(c) : s) : ['Ölçüt 1', 'Ölçüt 2', 'Ölçüt 3'], deg = {}; if (ogrSatir) R.rows.forEach(r => deg[r[0]] = r[1]);
+    const yuzde = ['puan', 'basari', 'anlama', 'yuzde'].includes(c.alan) && c.olcu === 'ort';
+    V20.olcek = { ad: (ogrSatir ? baslik20(c) : 'Gözlem ve değerlendirme ölçeği').toLocaleUpperCase('tr'), tur: yuzde ? 'derece' : c.kaynak === 'cizelge' ? 'deger' : 'kontrol', e: yuzde ? [50, 70, 85] : [1, 2, 3], kriter, ogr: ogrList, deg, bos: !ogrSatir };
+    window.scrollTo(0, 0);
+  }
+  else if (a === 'olcekkapat') V20.olcek = null;
+  else if (a === 'oyazdir') return mfYazdir('.belge16');
+  else if (a === 'oword') { indir(docx18([V20.olcekB]), dosyaAdi(V20.olcek.ad.toLocaleLowerCase('tr')) + '.docx'); return; }
+  mfTazele11();
 });
 
 
