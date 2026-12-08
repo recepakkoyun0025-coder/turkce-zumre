@@ -760,6 +760,14 @@ tr.cik13 td{opacity:.55}
 .belge16 p{white-space:pre-line}.b18 td,.b18 th{white-space:pre-line}
 @media(max-width:640px){.kol18{width:96px;font-size:11.5px}.sira18{gap:6px}}
 
+tr.tik19{cursor:pointer}tr.tik19:hover td{background:#f3f5ff}
+tr.yp19>td{background:#fbfcff;padding:10px 12px}.dp19{display:grid;gap:8px}
+.defter19{background:#fffdf5;border:1px dashed #d8c99a;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.55}.defter19 p{margin:3px 0}
+.tm19{margin:8px 0}.bc19{margin:6px 0 6px 6px}.bc19 small{display:block;color:#5b6180;font-weight:700;margin-bottom:2px}.bc19 label{display:block;font-size:13.5px;padding:2px 0}
+.ek19{border:1.5px dashed #c9cfe6;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fbfcff}
+.eki19{border-top:1px solid #e6e9f4;padding:7px 0}.okunan19{white-space:pre-wrap;font-size:13px;max-height:220px;overflow:auto;background:#fff;border:1px solid #e6e9f4;border-radius:8px;padding:8px}
+.on19{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.on19 .btn{font-size:13px}
+
 
 </style>
 <script>window.__SNF = '6'; window.__URL = ''; window.__FURL = 'https://ornek-ogrenci-baglantisi';</script><script>
@@ -11380,6 +11388,304 @@ document.addEventListener('change', async ev => {
 });
 /* v17 sekme adlandırması */
 (() => { const s = SEKME11.find(x => x[0] === 'rehber'); if (s) s[1] = '🧭 Rehberlik (' + (rehberSube17() || 'sınıfım') + ')'; })();
+
+/* v19: Türkçe 6. sınıf tema öğrenme çıktıları (MEB TYMM tema sayfaları, güncelleme 08-09.09.2026). sira = tema sayfasındaki öğrenme-öğretme uygulamalarında geçiş sırası */
+const CIKTI19 = {"6": {"1": {"ad": "Dilimizin Zenginliği", "saat": 35, "url": "https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/104", "c": {"T.D.6.1": "Dinlemede/izlemede materyal seçimini yönetebilme", "T.D.6.2": "Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme", "T.D.6.4": "Dinlediğinde/izlediğinde geçen anlamını bilmediği söz varlığı unsurlarının anlamını tahmin edebilme", "T.D.6.5": "Dinlediğinin/izlediğinin yüzey anlamını belirleyebilme", "T.D.6.15": "Bilgilendirici metinde anahtar kelimeleri belirlemeye yönelik çözümleme yapabilme", "T.D.6.19": "Dinlediğinden/izlediğinden hareketle söz varlığını geliştirmeye yönelik çözümleme yapabilme", "T.D.6.25": "Dinleme/izleme sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.O.6.1": "Okumada materyal seçimini yönetebilme", "T.O.6.2": "Sesli ve sessiz okurken akıcı okuma unsurlarını yönetebilme", "T.O.6.3": "Okumada strateji ve yöntem seçimlerini yönetebilme", "T.O.6.4": "Okuyacağı metnin içeriğine yönelik tahminde bulunabilme", "T.O.6.5": "Metinde geçen anlamını bilmediği söz varlığı unsurlarının anlamını tahmin edebilme", "T.O.6.6": "Metnin yüzey anlamını belirleyebilme", "T.O.6.16": "Bilgilendirici metinde anahtar kelimeleri belirlemeye yönelik çözümleme yapabilme", "T.O.6.21": "Metinden hareketle söz varlığını geliştirmeye yönelik çözümleme yapabilme", "T.O.6.27": "Okuma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.K.6.1": "Konuşma sürecini yönetebilme", "T.K.6.2": "Konuşma yöntem ve tekniklerine yönelik seçimlerini yönetebilme", "T.K.6.3": "Konuşmasında amaç ve içeriğe yönelik seçimlerini yönetebilme", "T.K.6.9": "Konuşmasında sesini uygun şekilde kullanabilme", "T.K.6.22": "Konuşmasını zenginleştirecek biçimde söz varlığını kullanabilme", "T.K.6.26": "Konuşma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.Y.6.1": "Yazma sürecini yönetebilme", "T.Y.6.2": "Yazma strateji, yöntem ve tekniklerine yönelik seçimlerini yönetebilme", "T.Y.6.3": "Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme", "T.Y.6.18": "Yazısını zenginleştirecek biçimde söz varlığını kullanabilme", "T.Y.6.21": "Yazım kuralları ve noktalama işaretlerini uygulayabilme", "T.Y.6.22": "Yazma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme"}, "sira": ["T.O.6.3", "T.D.6.2", "T.O.6.2", "T.D.6.1", "T.O.6.1", "T.O.6.4", "T.D.6.4", "T.O.6.5", "T.D.6.19", "T.O.6.21", "T.O.6.6", "T.D.6.5", "T.O.6.16", "T.D.6.15", "T.K.6.1", "T.K.6.2", "T.K.6.3", "T.K.6.22", "T.K.6.9", "T.Y.6.1", "T.Y.6.2", "T.Y.6.3", "T.Y.6.18", "T.Y.6.21", "T.O.6.27", "T.D.6.25", "T.K.6.26", "T.Y.6.22"]}, "2": {"ad": "Bağımsızlık Yolu", "saat": 35, "url": "https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/118", "c": {"T.D.6.2": "Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme", "T.D.6.3": "Dinleyeceğinin/izleyeceğinin içeriğine yönelik tahminde bulunabilme", "T.D.6.6": "Görselle iletilen anlamı belirleyebilme", "T.D.6.7": "Dinlediğinin/izlediğinin derin anlamını belirlemeye yönelik basit çıkarımlar yapabilme", "T.D.6.8": "Dinlediğinin/izlediğinin derin anlamını belirlemeye yönelik üst düzey çıkarımlar yapabilme", "T.D.6.9": "Dinlediğini/izlediğini kendi içinde karşılaştırabilme", "T.D.6.11": "Dinlediğindeki/izlediğindeki unsurları sınıflandırabilme", "T.D.6.25": "Dinleme/izleme sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.O.6.3": "Okumada strateji ve yöntem seçimlerini yönetebilme", "T.O.6.5": "Metinde geçen anlamını bilmediği söz varlığı unsurlarının anlamını tahmin edebilme", "T.O.6.8": "Metnin derin anlamını belirlemeye yönelik basit çıkarımlar yapabilme", "T.O.6.9": "Metnin derin anlamını belirlemeye yönelik üst düzey çıkarımlar yapabilme", "T.O.6.10": "Metin içi karşılaştırma yapabilme", "T.O.6.11": "Metinler arası karşılaştırma yapabilme", "T.O.6.12": "Metindeki unsurları sınıflandırabilme", "T.O.6.23": "Okuduğunu özetleyebilme", "T.O.6.27": "Okuma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.K.6.1": "Konuşma sürecini yönetebilme", "T.K.6.4": "Konuşmasında ön bilgilerinden yararlanabilme", "T.K.6.5": "Konuşmasında uygun tepki verebilme", "T.K.6.7": "Yaratıcı konuşma yapabilme", "T.K.6.8": "Hazırlıksız konuşma yapabilme", "T.K.6.12": "Konuşmasında karşılaştırma yapabilme", "T.K.6.15": "Sözlü olarak özetleyebilme", "T.K.6.25": "Konuşmasında beden dilini ve mekânı etkili kullanabilme", "T.K.6.26": "Konuşma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.Y.6.1": "Yazma sürecini yönetebilme", "T.Y.6.3": "Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme", "T.Y.6.4": "Yazılı üretim ve yazılı etkileşiminde ön bilgilerinden yararlanabilme", "T.Y.6.5": "Yazılı etkileşiminde uygun tepki verebilme", "T.Y.6.11": "Yorumunu yazılı olarak ifade edebilme", "T.Y.6.21": "Yazım kuralları ve noktalama işaretlerini uygulayabilme", "T.Y.6.22": "Yazma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme"}, "sira": ["T.D.6.2", "T.O.6.3", "T.D.6.7", "T.O.6.8", "T.O.6.5", "T.D.6.3", "T.D.6.6", "T.D.6.11", "T.O.6.12", "T.D.6.9", "T.O.6.10", "T.O.6.9", "T.D.6.8", "T.O.6.11", "T.K.6.12", "T.K.6.4", "T.K.6.7", "T.K.6.1", "T.K.6.8", "T.K.6.25", "T.K.6.5", "T.O.6.23", "T.K.6.15", "T.Y.6.5", "T.Y.6.3", "T.Y.6.4", "T.Y.6.11", "T.Y.6.1", "T.Y.6.21", "T.D.6.25", "T.O.6.27", "T.K.6.26", "T.Y.6.22"]}, "3": {"ad": "Farklı Dünyalar", "saat": 34, "url": "https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/124", "c": {"T.D.6.1": "Dinlemede/izlemede materyal seçimini yönetebilme", "T.D.6.8": "Dinlediğinin/izlediğinin derin anlamını belirlemeye yönelik üst düzey çıkarımlar yapabilme", "T.D.6.9": "Dinlediğini/izlediğini kendi içinde karşılaştırabilme", "T.D.6.10": "Dinledikleri/izledikleri arasında karşılaştırma yapabilme", "T.D.6.17": "Bilgilendirici metinde düşünceyi geliştirme yollarını belirlemeye yönelik çözümleme yapabilme", "T.D.6.20": "Çoklu ortam ögelerine yönelik çözümleme yapabilme", "T.D.6.21": "Dinlediğini/izlediğini özetleyebilme", "T.D.6.25": "Dinleme/izleme sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.O.6.1": "Okumada materyal seçimini yönetebilme", "T.O.6.7": "Görselle iletilen anlamı belirleyebilme", "T.O.6.17": "Metnin bölümlerini belirlemeye yönelik çözümleme yapabilme", "T.O.6.18": "Şiirin biçim özelliklerini belirlemeye yönelik çözümleme yapabilme", "T.O.6.19": "Bilgilendirici metinde düşünceyi geliştirme yollarını belirlemeye yönelik çözümleme yapabilme", "T.O.6.27": "Okuma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.K.6.1": "Konuşma sürecini yönetebilme", "T.K.6.6": "Konuşmasında çoklu ortam ögeleriyle içerik oluşturabilme", "T.K.6.13": "Konuşmasında sınıflandırma yapabilme", "T.K.6.14": "Yorumunu sözlü olarak ifade edebilme", "T.K.6.17": "Sözlü olarak tartışmaya katılabilme", "T.K.6.26": "Konuşma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.Y.6.1": "Yazma sürecini yönetebilme", "T.Y.6.7": "Yaratıcı yazı yazabilme", "T.Y.6.9": "Yazısında karşılaştırma yapabilme", "T.Y.6.10": "Yazısında sınıflandırma yapabilme", "T.Y.6.17": "Yazısında düşünceyi geliştirme yollarını kullanabilme", "T.Y.6.21": "Yazım kuralları ve noktalama işaretlerini uygulayabilme", "T.Y.6.22": "Yazma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme"}, "sira": ["T.D.6.8", "T.D.6.1", "T.O.6.1", "T.Y.6.1", "T.D.6.9", "T.D.6.10", "T.D.6.17", "T.O.6.19", "T.D.6.20", "T.O.6.7", "T.D.6.21", "T.O.6.17", "T.O.6.18", "T.K.6.6", "T.K.6.1", "T.K.6.13", "T.K.6.14", "T.K.6.17", "T.Y.6.7", "T.Y.6.9", "T.Y.6.10", "T.Y.6.17", "T.Y.6.21", "T.D.6.25", "T.O.6.27", "T.K.6.26", "T.Y.6.22"]}, "4": {"ad": "İletişim ve Sosyal İlişkiler", "saat": 34, "url": "https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/270", "c": {"T.D.6.1": "Dinlemede/izlemede materyal seçimini yönetebilme", "T.D.6.2": "Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme", "T.D.6.12": "Dinlediğini/izlediğini yorumlayabilme", "T.D.6.14": "Bilgilendirici metinlerde metin yapılarından hareketle önemli bilgileri belirlemeye yönelik çözümleme yapabilme", "T.D.6.25": "Dinleme/izleme sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.O.6.1": "Okumada materyal seçimini yönetebilme", "T.O.6.3": "Okumada strateji ve yöntem seçimlerini yönetebilme", "T.O.6.13": "Metni yorumlayabilme", "T.O.6.15": "Bilgilendirici metinlerde metin yapılarından hareketle önemli bilgileri belirlemeye yönelik çözümleme yapabilme", "T.O.6.22": "Çoklu ortam ögelerine yönelik çözümleme yapabilme", "T.O.6.27": "Okuma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.K.6.1": "Konuşma sürecini yönetebilme", "T.K.6.20": "Hazırlıklı konuşmasını yapılandırabilme", "T.K.6.21": "Konuşmasında düşünceyi geliştirme yollarını kullanabilme", "T.K.6.24": "Uygun geçiş ve bağlantı ifadelerini kullanabilme", "T.K.6.26": "Konuşma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.Y.6.1": "Yazma sürecini yönetebilme", "T.Y.6.3": "Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme", "T.Y.6.6": "Yazısında çoklu ortam ögeleriyle içerik oluşturabilme", "T.Y.6.12": "Yazılı olarak özetleyebilme", "T.Y.6.21": "Yazım kuralları ve noktalama işaretlerini uygulayabilme", "T.Y.6.22": "Yazma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme"}, "sira": ["T.D.6.1", "T.O.6.1", "T.D.6.2", "T.O.6.3", "T.O.6.15", "T.D.6.14", "T.O.6.13", "T.D.6.12", "T.O.6.22", "T.K.6.1", "T.Y.6.1", "T.Y.6.3", "T.K.6.21", "T.K.6.24", "T.K.6.20", "T.Y.6.6", "T.Y.6.12", "T.Y.6.21", "T.D.6.25", "T.O.6.27", "T.K.6.26", "T.Y.6.22"]}, "5": {"ad": "Bilim ve Teknoloji", "saat": 34, "url": "https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/278", "c": {"T.D.6.2": "Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme", "T.D.6.13": "Öyküleyici metinlerdeki hikâye unsurlarını belirlemeye yönelik çözümleme yapabilme", "T.D.6.16": "Metnin bölümlerini belirlemeye yönelik çözümleme yapabilme", "T.D.6.18": "Dinlediğindeki/izlediğindeki söz sanatlarını belirlemeye yönelik çözümleme yapabilme", "T.D.6.25": "Dinleme/izleme sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.O.6.3": "Okumada strateji ve yöntem seçimlerini yönetebilme", "T.O.6.14": "Öyküleyici metinlerdeki hikâye unsurlarını belirlemeye yönelik çözümleme yapabilme", "T.O.6.20": "Metindeki söz sanatlarını belirlemeye yönelik çözümleme yapabilme", "T.O.6.27": "Okuma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.K.6.1": "Konuşma sürecini yönetebilme", "T.K.6.10": "Sözlü sunum yapabilme", "T.K.6.11": "Konuşmasında tahminlerinden yararlanabilme", "T.K.6.23": "Konuşmasında açık ve örtük ifadeleri kullanabilme", "T.K.6.26": "Konuşma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.Y.6.1": "Yazma sürecini yönetebilme", "T.Y.6.3": "Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme", "T.Y.6.8": "Yazılı üretim ve yazılı etkileşiminde tahminlerinden yararlanabilme", "T.Y.6.14": "Yazılı üretiminde ve yazılı etkileşiminde tartışabilme", "T.Y.6.19": "Yazısında açık ve örtük ifade etmeye yönelik yapıları kullanabilme", "T.Y.6.20": "Uygun geçiş ve bağlantı ifadelerini kullanabilme", "T.Y.6.21": "Yazım kuralları ve noktalama işaretlerini uygulayabilme", "T.Y.6.22": "Yazma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme"}, "sira": ["T.D.6.2", "T.O.6.3", "T.D.6.13", "T.O.6.14", "T.D.6.16", "T.D.6.18", "T.O.6.20", "T.K.6.10", "T.K.6.11", "T.Y.6.8", "T.K.6.1", "T.Y.6.1", "T.Y.6.3", "T.Y.6.14", "T.Y.6.20", "T.K.6.23", "T.Y.6.19", "T.Y.6.21", "T.D.6.25", "T.O.6.27", "T.K.6.26", "T.Y.6.22"]}, "6": {"ad": "Lider Ruhlar", "saat": 34, "url": "https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/282", "c": {"T.D.6.1": "Dinlemede/izlemede materyal seçimini yönetebilme", "T.D.6.22": "Dinlediğini/izlediğini değerlendirebilme", "T.D.6.23": "Dinlediğini/izlediğini eleştirebilme", "T.D.6.24": "Dinlediğindeki/izlediğindeki probleme çözüm üretebilme", "T.D.6.25": "Dinleme/izleme sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.O.6.1": "Okumada materyal seçimini yönetebilme", "T.O.6.24": "Okuduğunu değerlendirebilme", "T.O.6.25": "Metni eleştirebilme", "T.O.6.26": "Metindeki probleme çözüm üretebilme", "T.O.6.27": "Okuma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.K.6.1": "Konuşma sürecini yönetebilme", "T.K.6.16": "Değerlendirmesini sözlü olarak ifade edebilme", "T.K.6.18": "Eleştirisini sözlü olarak ifade edebilme", "T.K.6.19": "Problem çözümüne yönelik konuşma yapabilme", "T.K.6.26": "Konuşma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme", "T.Y.6.1": "Yazma sürecini yönetebilme", "T.Y.6.13": "Değerlendirmesini yazılı olarak ifade edebilme", "T.Y.6.15": "Eleştirisini yazılı olarak ifade edebilme", "T.Y.6.16": "Problem çözümüne yönelik yazabilme", "T.Y.6.21": "Yazım kuralları ve noktalama işaretlerini uygulayabilme", "T.Y.6.22": "Yazma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme"}, "sira": ["T.D.6.1", "T.O.6.1", "T.O.6.24", "T.D.6.22", "T.O.6.25", "T.D.6.23", "T.O.6.26", "T.D.6.24", "T.K.6.19", "T.Y.6.16", "T.K.6.1", "T.K.6.16", "T.K.6.18", "T.Y.6.1", "T.Y.6.13", "T.Y.6.15", "T.Y.6.21", "T.D.6.25", "T.O.6.27", "T.K.6.26", "T.Y.6.22"]}}};
+
+/* ===================== v19 ÖĞRETMEN: (1) Yıllık planda haftalık ders planı / deftere yazılacak öğrenme çıktıları
+   (2) Programın her yerinde belge-fotoğraf ekleme: dosya Drive'a gider, yazısı bu cihazda okunur, bulunan bilgiler önerilir (öğretmen onaylar)
+   (3) 📎 Belgeler sekmesi: herhangi bir belgeyi yükle → tür, öğrenci, tarih bulunur → ilgili kayda dönüştür. ===================== */
+const V19 = { acik: null, yuk: '', sec: {}, belgeMsj: '' };
+const trN19 = s => String(s || '').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+/* ---------- (1) Haftalık öğrenme çıktıları ---------- */
+function temaNo19(g, ad) { const T = (CIKTI19[g] || {}), n = trN19(ad); return Object.keys(T).find(k => trN19(T[k].ad) === n || n.startsWith(trN19(T[k].ad))); }
+function dagilim19(g) {
+  if (DAG19[g]) return DAG19[g];
+  const T = CIKTI19[g]; if (!T) return {};
+  const haf = {}, out = {};
+  (YPLAN[g] || []).filter(h => !h.tatil).forEach(h => h.tema.split(' → ').forEach(t => { const k = temaNo19(g, t); if (k) (haf[k] = haf[k] || []).push(h.no); }));
+  Object.entries(haf).forEach(([k, ws]) => {
+    const t = T[k], yans = t.sira.filter(c => /öz yansıtma/.test(t.c[c])), dig = t.sira.filter(c => !yans.includes(c)), n = ws.length;
+    ws.forEach(w => { out[w] = out[w] || []; });
+    dig.forEach((c, i) => out[ws[Math.min(n - 1, Math.floor(i * n / dig.length))]].push([k, c]));
+    (out[ws.at(-1)] = out[ws.at(-1)] || []).push(...yans.map(c => [k, c]));
+  });
+  return DAG19[g] = out;
+}
+const DAG19 = {};
+const beceri19 = c => ({ D: 'Dinleme/İzleme', O: 'Okuma', K: 'Konuşma', Y: 'Yazma' })[c.split('.')[1]];
+function haftaKod19(g, no) {
+  const kayit = mfGet('ypdefter', g + '|' + no);
+  if (kayit && Array.isArray(kayit.kod)) return kayit.kod.map(x => x.split('|'));
+  return dagilim19(g)[no] || [];
+}
+function haftaDetay19(x) {
+  const g = SNF, T = CIKTI19[g];
+  if (!T) return `<tr class="yp19"><td colspan="6"><p class="note">Bu sınıf düzeyinin öğrenme çıktıları henüz eklenmedi.</p></td></tr>`;
+  const sec = haftaKod19(g, x.no), secS = new Set(sec.map(a => a.join('|'))), temalar = [...new Set(x.tema.split(' → ').map(t => temaNo19(g, t)).filter(Boolean))];
+  const not = (mfGet('ypdefter', g + '|' + x.no) || {}).not || '';
+  return `<tr class="yp19"><td colspan="6"><div class="dp19">
+    <div class="olc11b"><b>📓 ${x.no}. hafta · ${esc(x.tarih)} · deftere yazılacaklar</b><span><button class="btn blue sm" data-y19="kopya:${x.no}">📋 Kopyala</button> <button class="btn alt sm" data-y19="plan:${x.no}">📄 Ders planı</button></span></div>
+    <div class="defter19">${x.metin ? `<p><b>Metin:</b> ${esc(x.metin)}</p>` : ''}${sec.length ? sec.map(([k, c]) => `<p><b>${esc(c)}.</b> ${esc(T[k].c[c])}</p>`).join('') : '<p class="note">Bu hafta için çıktı seçilmedi. Aşağıdan işaretleyin.</p>'}</div>
+    <details><summary>Çıktıları değiştir <small class="note">(önerilen dağılım MEB tema sayfasındaki sıraya göre; dokunarak ekleyip çıkarabilirsiniz)</small></summary>
+    ${temalar.map(k => `<div class="tm19"><b>${esc(T[k].ad)}</b> <a href="${T[k].url}" target="_blank" rel="noopener" class="note">MEB tema sayfası ↗</a>${['D', 'O', 'K', 'Y'].map(b => { const l = Object.keys(T[k].c).filter(c => c.split('.')[1] === b); return l.length ? `<div class="bc19"><small>${beceri19('T.' + b + '.')}</small>${l.map(c => `<label><input type="checkbox" data-y19c="kod:${x.no}:${k}|${c}" ${secS.has(k + '|' + c) ? 'checked' : ''}> <b>${esc(c)}</b> ${esc(T[k].c[c])}</label>`).join('')}</div>` : ''; }).join('')}</div>`).join('')}
+    </details>
+    <label class="s18">Not (etkinlik, sayfa, ödev) <input type="text" data-y19c="not:${x.no}" value="${esc(not)}"></label>
+    ${(mfGet('ypdefter', g + '|' + x.no) || {}).kod ? `<button class="link" data-y19="sifirla:${x.no}">Önerilen dağılıma dön</button>` : ''}
+  </div></td></tr>`;
+}
+function defterMetin19(no) {
+  const x = (YPLAN[SNF] || []).find(h => h.no === no), T = CIKTI19[SNF] || {}, l = haftaKod19(SNF, no);
+  return `${no}. Hafta (${x.tarih}) – ${x.tema}${x.metin ? '\nMetin: ' + x.metin : ''}\n` + l.map(([k, c]) => `${c}. ${T[k].c[c]}`).join('\n');
+}
+function dersPlaniB19(no) {
+  const x = (YPLAN[SNF] || []).find(h => h.no === no), T = CIKTI19[SNF] || {}, l = haftaKod19(SNF, no), a = mfAyar(), not = (mfGet('ypdefter', SNF + '|' + no) || {}).not || '';
+  const bec = {}; l.forEach(([k, c]) => (bec[beceri19(c)] = bec[beceri19(c)] || []).push(`${c}. ${T[k].c[c]}`));
+  return bas18(`${egitimYili()} TÜRKÇE DERSİ ${SNF}. SINIF HAFTALIK DERS PLANI`, [
+    ['t', [['Ders', 'Türkçe'], ['Sınıf', SNF + '. sınıf' + (S.sinifF ? ' (' + S.sinifF + ')' : '')], ['Hafta / tarih', no + '. hafta · ' + x.tarih], ['Süre', x.saat + ' ders saati'], ['Tema', x.tema], ['Metin / etkinlik', x.metin || '—']]],
+    ['p', 'Öğrenme çıktıları', { b: 1 }], ['t', [['Beceri', 'Öğrenme çıktısı']].concat(Object.entries(bec).map(([b, cs]) => [b, cs.join('\n')])), { w: [2000, 7638], bas: true }],
+    ['p', 'Öğrenme-öğretme süreci', { b: 1 }], ['p', 'Hazırlık: Öğrencilerin ön bilgileri soru-cevapla yoklanır; metnin başlığı ve görsellerinden tahminler alınır.\nAnlama: Metin okunur/dinlenir; çıktılara yönelik etkinlikler yapılır.\nAnlatma: Konuşma ve yazma etkinlikleri yapılır; yazım ve noktalama kuralları uygulanır.\nYansıtma: Öğrenciler süreçteki güçlü ve gelişmeye açık yönlerini değerlendirir.', {}],
+    ['p', 'Ölçme ve değerlendirme: Tema öğrenme kanıtlarına uygun kontrol listesi / dereceli puanlama anahtarı / öz değerlendirme.' + (not ? '\nNot: ' + not : ''), {}],
+    ['p', 'Kaynak: MEB Türkiye Yüzyılı Maarif Modeli Ortaokul Türkçe Dersi Öğretim Programı, tema sayfaları (tymm.meb.gov.tr).', {}],
+    ['imza', [[a.ogretmen || '........................', 'Türkçe Öğretmeni'], [a.mudur || '........................', 'Okul Müdürü']]]]);
+}
+/* yıllık plan ekranına satır tıklama + ayrıntı */
+const _yplan19 = EKRAN11.yplan;
+EKRAN11.yplan = function () {
+  if (V19.plan) { const B = dersPlaniB19(V19.plan); return `<div class="card yazma8"><div class="olc11b"><button class="link" data-y19="kapat">← Yıllık plan</button></div><div class="bar-row"><button class="btn blue" data-y19="yazdir">🖨️ Yazdır</button><button class="btn alt" data-y19="word">📄 Word olarak indir</button></div></div>${html18(B)}`; }
+  let h = _yplan19();
+  const l = YPLAN[SNF] || [];
+  h = h.replace(/<tr class="(bu11)?"><td>([^<]*)<\/td><td class="n">(\d+)\.<\/td>/g, (m, bu, ay, no) => `<tr class="${bu || ''} tik19" data-y19="ac:${no}"><td>${ay}</td><td class="n">${no}.</td>`);
+  if (V19.acik) { const x = l.find(y => y.no === V19.acik && !y.tatil); if (x) { const re = new RegExp(`(<tr class="[^"]*tik19" data-y19="ac:${x.no}">[\\s\\S]*?<\\/tr>)`); h = h.replace(re, `$1${haftaDetay19(x)}`); } }
+  return h.replace('<div class="card scroll">', `<div class="card yazma8"><p class="note" style="margin:0">📓 Bir haftaya dokunun: o hafta deftere yazılacak öğrenme çıktıları, kopyalama ve haftalık ders planı açılır.</p></div><div class="card scroll">`);
+};
+
+/* ---------- (2) Belgeden metin çıkarma (cihazda) ---------- */
+const yukleScript19 = (src, ad) => new Promise((ok, no) => { if (window[ad]) return ok(window[ad]); const s = document.createElement('script'); s.src = src; s.onload = () => ok(window[ad]); s.onerror = () => no(new Error('Okuma aracı yüklenemedi (internet bağlantısını kontrol edin).')); document.head.appendChild(s); });
+async function pdfjs19() { const p = await yukleScript19('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'pdfjsLib'); p.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; return p; }
+async function ocr19(src) { const T = await tesseract17(); const r = await T.recognize(src, 'tur'); return r.data.text || ''; }
+async function zipMetin19(buf, desen) {
+  const d = new DataView(buf), u8 = new Uint8Array(buf); let e = buf.byteLength - 22; while (e >= 0 && d.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) return '';
+  let p = d.getUint32(e + 16, true); const n = d.getUint16(e + 10, true), out = [];
+  for (let i = 0; i < n; i++) {
+    const met = d.getUint16(p + 10, true), boy = d.getUint32(p + 20, true), al = d.getUint16(p + 28, true), ex = d.getUint16(p + 30, true), km = d.getUint16(p + 32, true), lo = d.getUint32(p + 42, true);
+    const ad = new TextDecoder().decode(u8.slice(p + 46, p + 46 + al)); p += 46 + al + ex + km;
+    if (!desen.test(ad)) continue;
+    const ls = lo + 30 + d.getUint16(lo + 26, true) + d.getUint16(lo + 28, true), ham = u8.slice(ls, ls + boy);
+    let x = met === 0 ? ham : new Uint8Array(await new Response(new Blob([ham]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    out.push(new TextDecoder().decode(x));
+  }
+  return out.join('\n').replace(/<\/w:p>|<\/si>|<\/row>/g, '\n').replace(/<w:tab\/>|<\/c>/g, ' ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+}
+async function metinCikar19(f, durum) {
+  const t = f.type || '', ad = f.name || '';
+  if (/^text\//.test(t) || /\.txt$/i.test(ad)) return await f.text();
+  if (/wordprocessingml/.test(t) || /\.docx$/i.test(ad)) return await zipMetin19(await f.arrayBuffer(), /^word\/document\.xml$/);
+  if (/spreadsheetml/.test(t) || /\.xlsx$/i.test(ad)) return await zipMetin19(await f.arrayBuffer(), /^xl\/sharedStrings\.xml$/);
+  if (/pdf/.test(t) || /\.pdf$/i.test(ad)) {
+    const P = await pdfjs19(), doc = await P.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise; let s = '';
+    for (let i = 1; i <= Math.min(doc.numPages, 15); i++) { const c = await (await doc.getPage(i)).getTextContent(); s += c.items.map(x => x.str).join(' ') + '\n'; }
+    if (s.replace(/\s/g, '').length > 40) return s;
+    for (let i = 1; i <= Math.min(doc.numPages, 3); i++) { durum && durum(`Taranmış PDF okunuyor (${i}/${Math.min(doc.numPages, 3)})…`); const pg = await doc.getPage(i), v = pg.getViewport({ scale: 2 }), cv = document.createElement('canvas'); cv.width = v.width; cv.height = v.height; await pg.render({ canvasContext: cv.getContext('2d'), viewport: v }).promise; s += await ocr19(cv) + '\n'; }
+    return s;
+  }
+  if (/^image\//.test(t)) { durum && durum('Fotoğraftaki yazı okunuyor (ilk seferde 20–40 sn sürebilir)…'); return await ocr19(f); }
+  return '';
+}
+const dataUrlBlob19 = u => { const [b, v] = u.split(','), m = b.match(/data:([^;]+)/)[1], s = atob(v), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Blob([a], { type: m }); };
+const MIME19 = { docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', txt: 'text/plain', pdf: 'application/pdf' };
+async function hazirla19(f) {
+  const uz = (f.name.split('.').pop() || '').toLowerCase(), mime = f.type && f.type !== 'application/octet-stream' ? f.type : MIME19[uz] || '';
+  if (/^image\//.test(mime)) { const k = await kucult16(f); return { b64: k.veri.split(',')[1], mime: k.mime }; }
+  if (f.size > 8.5e6) throw new Error('Dosya 8 MB\'tan büyük.');
+  const u = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
+  return { b64: u.split(',')[1], mime };
+}
+
+/* ---------- Önerilerin bulunması ---------- */
+const KONUA19 = [[/not|başarı|ders|sınav|akademik/i, 'Akademik başarı'], [/ödev|çalışma düzeni|ders çalış/i, 'Ders çalışma'], [/devamsız|gelmedi|özürsüz/i, 'Devamsızlık'], [/kavga|davranış|disiplin|uyar/i, 'Davranış'], [/arkadaş|akran|zorbalık/i, 'Akran ilişkileri'], [/aile|anne|baba|boşan/i, 'Aile'], [/sağlık|hastal|rapor|ilaç/i, 'Sağlık'], [/üzgün|kaygı|korku|mutsuz|ağla/i, 'Duygusal durum'], [/meslek|kariyer|ilgi alan/i, 'Kariyer / ilgi'], [/kulüp|etkinlik/i, 'Kulüp / etkinlik'], [/uyum|yeni gel|nakil/i, 'Okula uyum']];
+const DAVA19 = [[/izinsiz konuş|derste konuş|konuşma/i, 's1'], [/rahatsız|dikkat dağıt/i, 's2'], [/ödev(ini)? yapma|ödev getirme/i, 's3'], [/kitap|defter|araç.?gereç/i, 's4'], [/uyarılara uyma|söz dinleme/i, 's5'], [/yerinden kalk|dolaş/i, 's6'], [/geç kal/i, 'a1'], [/devamsız|özürsüz/i, 'a2'], [/yalan/i, 'a5'], [/kirlet/i, 'a6'], [/kaba|saygısız/i, 'b1'], [/kavga/i, 'b7'], [/telefon/i, 'b8'], [/izinsiz al|çal/i, 'b9'], [/zarar ver/i, 'b10'], [/kopya/i, 'b14'], [/tehdit|hakaret|iftira|taciz/i, 'c2'], [/şiddet|saldır|vur/i, 'c12']];
+function tarihBul19(m) { const x = String(m).match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b/); if (!x) return ''; const d = `${x[3]}-${String(x[2]).padStart(2, '0')}-${String(x[1]).padStart(2, '0')}`; return isNaN(Date.parse(d)) ? '' : d; }
+function ogrBul19(m, liste) { const t = ' ' + trN19(m) + ' '; return (liste || []).filter(o => { const ad = trN19(o[3] + ' ' + o[4]); return ad.length > 4 && t.includes(' ' + ad + ' '); }); }
+const tumOgr19 = () => (S.ogrt ? S.ogrt.ogrenciler : []);
+function tur19(m) {
+  const L = [['RAM / özel eğitim raporu', /rehberlik ve araştırma merkezi|özel eğitim|\bram\b|\bbep\b/i], ['Sağlık raporu', /hastane|sağlık raporu|teşhis|tanı|hekim|doktor/i], ['Mahkeme / tedbir kararı', /mahkeme|tedbir karar/i],
+    ['Veli görüşme tutanağı', /veli/i, /görüş/i], ['Tutanak', /tutanak/i], ['Dilekçe', /dilekçe|arz ederim|gereğini/i], ['Öğrenci bilgi formu', /bilgi formu/i], ['Sınav / ödev', /sınav|yazılı|ödev/i]];
+  const b = L.find(x => x[1].test(m) && (!x[2] || x[2].test(m))); return b ? b[0] : 'Diğer belge';
+}
+
+/* ---------- (2) Ek alanı: her formda/kayıtta ---------- */
+function ekHtml19(ekler, hedef, baglam) {
+  ekler = ekler || [];
+  return `<div class="ek19"><div class="olc11b"><b>📎 Belgeler ve fotoğraflar${ekler.length ? ` (${ekler.length})` : ''}</b><label class="btn alt sm" for="ek19-${esc(hedef)}">+ Belge / fotoğraf ekle</label></div>
+    <input type="file" id="ek19-${esc(hedef)}" data-ek19="${esc(hedef)}" accept="image/*,application/pdf,.docx,.xlsx,.txt" multiple hidden>
+    <p class="note" style="margin:2px 0 6px">Fotoğraf, PDF, Word ya da Excel. Dosya Drive'ınıza kaydedilir; yazısı bu cihazda okunur, bulunan bilgiler aşağıda öneri olarak çıkar.</p>
+    ${V19.yuk && V19.yukH === hedef ? `<p class="note">⏳ ${esc(V19.yuk)}</p>` : ''}
+    ${ekler.map((e, i) => { const on = e.metin ? oneri19(e.metin, baglam || {}) : [];
+      return `<div class="eki19"><div class="olc11b"><span>${/^image/.test(e.mime) ? '🖼️' : /pdf/.test(e.mime) ? '📕' : '📄'} ${esc(e.ad)}</span><span><button class="link" data-e19="ac:${esc(e.id)}">Aç</button>${e.metin ? '' : ` · <button class="link" data-e19="oku:${esc(hedef)}:${i}">🔎 Oku</button>`} · <button class="link" data-e19="cikar:${esc(hedef)}:${i}">Kaldır</button></span></div>
+        ${e.metin ? `<details><summary class="note">Okunan yazı (${e.metin.length} karakter)</summary><p class="okunan19">${esc(e.metin)}</p></details>` : ''}
+        ${on.length ? `<div class="on19">${on.map(([et, a]) => `<button class="btn alt sm" data-e19="uygula:${esc(hedef)}:${i}:${esc(a)}">${esc(et)}</button>`).join('')}</div>` : ''}</div>`; }).join('')}</div>`;
+}
+/* baglam: {alanlar:{metin:'ozet'}, kim:true, katilim:true, konular:true, dav:true, risk:kim} */
+function oneri19(m, b) {
+  const o = [], tr = tarihBul19(m);
+  if (tr && b.tarih !== false) o.push([`📅 Tarihi ${tr18(tr)} yap`, 'tarih|' + tr]);
+  const liste = b.liste || tumOgr19(), bul = ogrBul19(m, liste);
+  if (b.kim && bul.length) bul.slice(0, 3).forEach(x => o.push([`👤 Öğrenci: ${x[3]} ${x[4]}`, 'kim|' + x[0]]));
+  if (b.katilim && bul.length) o.push([`👪 Adı geçen ${bul.length} öğrencinin velisini “katıldı” işaretle`, 'katilim|' + bul.map(x => x[0]).join(',')]);
+  if (b.konular) { const k = KONUA19.filter(([re]) => re.test(m)).map(x => x[1]); if (k.length) o.push([`🏷️ Konu: ${k.join(', ')}`, 'konu|' + k.join(',')]); }
+  if (b.dav && typeof MAD16 !== 'undefined') { const k = [...new Set(DAVA19.filter(([re]) => re.test(m)).map(x => x[1]))].filter(x => MAD16[x]); if (k.length) o.push([`⚖️ Davranış: ${k.map(x => MAD16[x].ad).join('; ').slice(0, 90)}`, 'madde|' + k.join(',')]); }
+  if (b.risk && typeof OCR17 !== 'undefined') { const k = [...new Set(OCR17.filter(([re]) => re.test(m)).map(x => x[1]))]; if (k.length) o.push([`🗺️ Risk haritası önerisi: ${k.map(x => x + '. madde').join(', ')}`, 'risk|' + k.join(',')]); }
+  if (b.alan) o.push([`✍️ Yazıyı “${b.alanAd || 'açıklama'}” alanına ekle`, 'metin|' + b.alan]);
+  return o;
+}
+/* hedef: 'form' (V18.form) | 'rhk:<id>' | 'dav:<id>' | 'belge:<id>' | 'ogr17' */
+function hedefVeri19(h) {
+  if (h === 'form') return { v: V18.form, kaydet: null };
+  const [t, id] = h.split(/:(.*)/s), tur = { rhk: 'rhk', dav: 'dav', belge: 'belge' }[t]; if (!tur) return null;
+  const r = mfRows().find(x => x[1] === tur && x[2] === id); if (!r) return null;
+  const v = JSON.parse(JSON.stringify(r[5])); return { v, kaydet: msj => mfKaydet(tur, id, v, msj) };
+}
+function baglam19(h, v) {
+  if (h === 'form' || h.startsWith('rhk:')) { const t = v.tur; return { liste: ogrler17(), kim: ['gorusme', 'ev'].includes(t), katilim: t === 'veli', konular: t === 'gorusme', risk: ['gorusme', 'ev'].includes(t) && v.kim, alan: { gorusme: 'ozet', veli: 'konusulan', kural: 'kurallar', ev: 'gozlem', baskan: '' }[t], alanAd: { gorusme: 'Görüşmenin özeti', veli: 'Görüşülen konular', kural: 'Kurallar', ev: 'Gözlemler' }[t] }; }
+  if (h.startsWith('dav:')) return { dav: true, alan: 'aciklama', alanAd: 'Açıklama', tarih: false, risk: ogrler17().some(o => o[0] === v.kim) && v.kim };
+  return {};
+}
+async function ekYukle19(files, hedef) {
+  const H = hedefVeri19(hedef); if (!H || !H.v) return;
+  const yer = hedef === 'form' || hedef.startsWith('rhk:') ? 'Rehberlik ' + (typeof sube18 === 'function' ? sube18() : '') : hedef.startsWith('dav:') ? 'Davranış dosyaları' : 'Genel';
+  V19.yukH = hedef;
+  for (const f of [...files].slice(0, 5)) {
+    try {
+      V19.yuk = `${f.name}: yazı okunuyor…`; mfTazele11();
+      let metin = ''; try { metin = (await metinCikar19(f, t => { V19.yuk = t; mfTazele11(); })).replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(); } catch (e) { metin = ''; }
+      V19.yuk = `${f.name}: Drive'a kaydediliyor…`; mfTazele11();
+      const { b64, mime } = await hazirla19(f), r = await api('ekYukle', S.ogrtSifre, yer, f.name, b64, mime);
+      H.v.ekler = (H.v.ekler || []).concat([{ id: r.id, ad: f.name.slice(0, 120), mime, metin: metin.slice(0, 4000), tarih: Date.now() }]);
+    } catch (e) { V19.yuk = 'Eklenemedi: ' + (e.message || e); mfTazele11(); return; }
+  }
+  V19.yuk = '';
+  if (H.kaydet) await H.kaydet('Belge eklendi.'); else mfTazele11();
+}
+async function ekUygula19(hedef, i, eylem) {
+  if (hedef === 'form') formOku18();
+  const H = hedefVeri19(hedef); if (!H) return; const v = H.v, e = (v.ekler || [])[i]; if (!e) return;
+  const [t, x] = eylem.split(/\|(.*)/s);
+  if (t === 'tarih') v.tarih = x;
+  else if (t === 'kim') v.kim = x;
+  else if (t === 'katilim') { v.katilim = v.katilim || {}; x.split(',').forEach(k => { if (!v.katilim[k]) v.katilim[k] = 'Diğer'; }); }
+  else if (t === 'konu') v.konular = [...new Set((v.konular || []).concat(x.split(',')))];
+  else if (t === 'madde') v.maddeler = [...new Set((v.maddeler || []).concat(x.split(',')))];
+  else if (t === 'metin') v[x] = (v[x] ? v[x] + '\n' : '') + e.metin.slice(0, 2500);
+  else if (t === 'risk') { const kim = v.kim, R = JSON.parse(JSON.stringify(riskK17(kim))); R.oner = (R.oner || []).concat(x.split(',').map(Number).filter(k => !(R.oner || []).some(y => y.k === k)).map(k => ({ k, g: 'Belgeden: ' + e.ad }))); await mfKaydet('risk', kim, R, 'Risk haritasına öneri olarak eklendi; öğrencinin rehberlik sayfasından onaylayın.'); V19.yuk = ''; return mfTazele11(); }
+  if (H.kaydet) await H.kaydet('Belgedeki bilgi kayda işlendi.'); else mfTazele11();
+}
+
+/* ---------- (3) 📎 Belgeler sekmesi ---------- */
+SEKME11.splice(Math.max(SEKME11.findIndex(s => s[0] === 'rehber') + 1, 0), 0, ['belgeler', '📎 Belgeler']);
+YENI11.push('belgeler');
+EKRAN11.belgeler = function () {
+  const l = mfRows().filter(r => r[1] === 'belge' && r[5]).sort((a, b) => (b[5].tarih || 0) - (a[5].tarih || 0)), og = tumOgr19().slice().sort((a, b) => (a[1] + String(a[2]).padStart(4, '0')).localeCompare(b[1] + String(b[2]).padStart(4, '0')));
+  return `<div class="card">${konus('dusun', 'Elinizdeki herhangi bir belgeyi (tutanak, rapor, dilekçe, veli yazısı, kâğıt form) fotoğraflayın ya da dosyasını ekleyin. Yazısı bu cihazda okunur; belgenin türü, adı geçen öğrenci ve tarih bulunur. Sonra tek dokunuşla ilgili kayda dönüştürürsünüz.')}
+    <div class="bar-row"><label class="btn blue" for="ek19-yeni">📷 Belge / fotoğraf ekle</label><input type="file" id="ek19-yeni" data-ek19="yeni" accept="image/*,application/pdf,.docx,.xlsx,.txt" capture="environment" multiple hidden></div>
+    ${V19.yuk && V19.yukH === 'yeni' ? `<p class="note">⏳ ${esc(V19.yuk)}</p>` : ''}${V19.belgeMsj ? `<p class="note">${esc(V19.belgeMsj)}</p>` : ''}</div>
+    ${l.length ? l.map(r => { const v = r[5], o = v.kim && tumOgr19().find(x => x[0] === v.kim), rh = o && o[1] === (typeof sube18 === 'function' ? sube18() : '');
+      const rk = v.metin && rh && typeof OCR17 !== 'undefined' ? [...new Set(OCR17.filter(([re]) => re.test(v.metin)).map(x => x[1]))] : [];
+      return `<div class="card kayit16"><div class="olc11b"><b>${/^image/.test(v.mime) ? '🖼️' : /pdf/.test(v.mime) ? '📕' : '📄'} ${esc(v.ad)}</b><span><button class="link" data-e19="ac:${esc(v.id)}">Aç</button> · <button class="link" data-b19="sil:${esc(r[2])}">Sil</button></span></div>
+        <p><span class="gc17">${esc(v.turu || 'Diğer belge')}</span> ${v.belgeTarih ? '· ' + tr18(v.belgeTarih) : ''} · <select data-b19c="kim:${esc(r[2])}"><option value="">Öğrenci seçilmedi</option>${og.map(x => `<option value="${esc(x[0])}" ${x[0] === v.kim ? 'selected' : ''}>${esc(x[1] + ' ' + x[2] + ' ' + x[3] + ' ' + x[4])}</option>`).join('')}</select></p>
+        ${v.metin ? `<details><summary class="note">Okunan yazı</summary><p class="okunan19">${esc(v.metin)}</p></details>` : '<p class="note">Yazı okunamadı.</p>'}
+        <div class="on19">${o ? `${rh ? `<button class="btn alt sm" data-b19="gorusme:${esc(r[2])}">💬 Görüşme kaydı oluştur</button>` : ''}<button class="btn alt sm" data-b19="olay:${esc(r[2])}">⚖️ Davranış olay kaydı oluştur</button>${rk.length ? `<button class="btn alt sm" data-b19="risk:${esc(r[2])}">🗺️ Risk haritasına öneri (${rk.join(', ')}. madde)</button>` : ''}` : '<small class="note">Öğrenciyi seçince kayıt oluşturma seçenekleri çıkar.</small>'}</div></div>`; }).join('') : '<div class="card"><p class="note">Henüz belge yok.</p></div>'}`;
+};
+async function belgeYeni19(files) {
+  V19.yukH = 'yeni';
+  for (const f of [...files].slice(0, 8)) {
+    try {
+      V19.yuk = `${f.name}: yazı okunuyor…`; mfTazele11();
+      let metin = ''; try { metin = (await metinCikar19(f, t => { V19.yuk = t; mfTazele11(); })).replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(); } catch (e) {}
+      V19.yuk = `${f.name}: Drive'a kaydediliyor…`; mfTazele11();
+      const { b64, mime } = await hazirla19(f), r = await api('ekYukle', S.ogrtSifre, 'Gelen belgeler', f.name, b64, mime);
+      const bul = ogrBul19(metin, tumOgr19()), id = r.id;
+      const v = { id, ad: f.name.slice(0, 120), mime, metin: metin.slice(0, 6000), tarih: Date.now(), turu: tur19(metin), belgeTarih: tarihBul19(metin), kim: bul.length === 1 ? bul[0][0] : '' };
+      await mfKaydet('belge', id, v, 'Belge eklendi.'); V19.belgeMsj = `${f.name}: ${v.turu}${v.kim ? ' · öğrenci bulundu' : bul.length > 1 ? ' · birden çok öğrenci adı geçiyor, seçin' : ''}.`;
+    } catch (e) { V19.belgeMsj = f.name + ' eklenemedi: ' + (e.message || e); }
+  }
+  V19.yuk = ''; mfTazele11();
+}
+
+/* ---------- Mevcut ekranlara ek alanlarını yerleştir ---------- */
+const _formEkran18_19 = formEkran18;
+formEkran18 = function () { const h = _formEkran18_19(), F = V18.form; return h.replace('<div class="bar-row"><button class="btn blue" data-r18="fkaydet">', ekHtml19(F.ekler, 'form', baglam19('form', F)) + '<div class="bar-row"><button class="btn blue" data-r18="fkaydet">'); };
+const _belgeEkran18_19 = belgeEkran18;
+belgeEkran18 = function () { const h = _belgeEkran18_19(); if (!V18.belge || !V18.belge.startsWith('k:')) return h; const id = V18.belge.slice(2), r = mfRows().find(x => x[1] === 'rhk' && x[2] === id); if (!r) return h; return h + `<div class="card">${ekHtml19(r[5].ekler, 'rhk:' + id, baglam19('rhk:' + id, r[5]))}</div>`; };
+const _kayitKart16_19 = kayitKart16;
+kayitKart16 = function (r) { const h = _kayitKart16_19(r); return h.replace(/<\/div>$/, ekHtml19(r[5].ekler, 'dav:' + r[2], baglam19('dav:' + r[2], r[5])) + '</div>'); };
+const _listeEkran18_19 = listeEkran18;
+listeEkran18 = function (e) { return _listeEkran18_19(e).replace(/(data-r18="belge:k:([^"]+)">🖨️ Belge<\/button>)/g, (m, a, id) => { const r = mfRows().find(x => x[1] === 'rhk' && x[2] === id), n = r && (r[5].ekler || []).length; return n ? a.replace('🖨️ Belge', `🖨️ Belge · 📎 ${n}`) : a; }); };
+/* v17 öğrenci belgesi: PDF ve Word de okunsun */
+const _belgeYukle17_19 = belgeYukle17;
+belgeYukle17 = async function (f) {
+  if (/^image\//.test(f.type)) return _belgeYukle17_19(f);
+  V17.yuk = 'Yazı okunuyor…'; mfTazele11(); let metin = ''; try { metin = await metinCikar19(f); } catch (e) {}
+  const o = ogrler17().find(x => x[0] === V17.kim); if (!o) return;
+  try {
+    const { b64, mime } = await hazirla19(f), ad = `${o[1]}-${o[2]} ${o[3]} ${o[4]} - rehberlik - ${bugun16()} - ${f.name}`.slice(0, 120), r = await api('ekYukle', S.ogrtSifre, 'Rehberlik ' + o[1], ad, b64, mime);
+    await mfKaydet('obfbelge', o[0] + '|' + r.id, { kim: o[0], id: r.id, ad, mime, kaynak: 'ogretmen', tarih: Date.now() }, 'Belge eklendi.');
+    const bul = [...new Set(OCR17.filter(([re]) => re.test(metin)).map(x => x[1]))], R = JSON.parse(JSON.stringify(riskK17(o[0])));
+    R.oner = (R.oner || []).filter(x => !bul.includes(x.k)).concat(bul.map(k => ({ k, g: 'Belgeden: ' + f.name }))); R.ocr = (R.ocr || []).concat([{ ad: f.name, tarih: Date.now(), metin: metin.replace(/\s+/g, ' ').slice(0, 1500) }]).slice(-8);
+    V17.yuk = metin ? (bul.length ? `Belge okundu: ${bul.length} madde öneri olarak eklendi.` : 'Belge okundu; risk maddesiyle eşleşen ifade bulunmadı.') : 'Belge eklendi; içindeki yazı okunamadı.';
+    await kaydet17(R, 'Belge eklendi.');
+  } catch (e) { V17.yuk = 'Yüklenemedi: ' + (e.message || e); mfTazele11(); }
+};
+
+/* ---------- Olaylar ---------- */
+document.addEventListener('click', async ev => {
+  const y = ev.target.closest('[data-y19]'), e = ev.target.closest('[data-e19]'), b = ev.target.closest('[data-b19]');
+  if (y) {
+    const [a, x] = y.dataset.y19.split(/:(.*)/s); ev.preventDefault();
+    if (a === 'ac') { if (ev.target.closest('.yp19')) return; V19.acik = V19.acik === +x ? null : +x; }
+    else if (a === 'kopya') { try { await navigator.clipboard.writeText(defterMetin19(+x)); MF.msj = '📋 Deftere yazılacaklar kopyalandı.'; } catch (er) { prompt('Kopyalayın:', defterMetin19(+x)); } }
+    else if (a === 'plan') { V19.plan = +x; window.scrollTo(0, 0); }
+    else if (a === 'kapat') { V19.plan = null; }
+    else if (a === 'yazdir') return mfYazdir('.belge16');
+    else if (a === 'word') { indir(docx18([dersPlaniB19(V19.plan)]), dosyaAdi(`${SNF}. sınıf Türkçe ${V19.plan}. hafta ders planı`) + '.docx'); return; }
+    else if (a === 'sifirla') { await api('maarifSil', S.ogrtSifre, 'ypdefter', SNF + '|' + x, ''); S.maarif = mfRows().filter(r => !(r[1] === 'ypdefter' && r[2] === SNF + '|' + x)); }
+    return mfTazele11();
+  }
+  if (e) {
+    ev.preventDefault(); const [a, ...r] = e.dataset.e19.split(':');
+    if (a === 'ac') { const id = r.join(':'); try { const g = await api('ekGetir', S.ogrtSifre, id); if (/^image\//.test(g.mime) && g.veri) { const w = window.open(); if (w) w.document.write(`<img src="data:${g.mime};base64,${g.veri}" style="max-width:100%">`); } else window.open(g.url, '_blank'); } catch (er) { V19.yuk = 'Açılamadı: ' + (er.message || er); mfTazele11(); } return; }
+    const i = +r.at(-1), hedef = a === 'uygula' ? r.slice(0, -2).join(':') : r.slice(0, -1).join(':');
+    if (a === 'uygula') { const ix = +r.at(-2), eylem = e.dataset.e19.split(':').slice(-1)[0]; return ekUygula19(r.slice(0, -2).join(':'), ix, eylem); }
+    const H = hedefVeri19(hedef); if (!H) return;
+    if (a === 'cikar') { if (!confirm('Belge bu kayıttan kaldırılsın mı? (Drive\'daki dosya silinmez.)')) return; H.v.ekler.splice(i, 1); return H.kaydet ? H.kaydet('Belge kaldırıldı.') : mfTazele11(); }
+    if (a === 'oku') { const ek = H.v.ekler[i]; V19.yukH = hedef; V19.yuk = 'Belge getiriliyor…'; mfTazele11(); try { const g = await api('ekGetir', S.ogrtSifre, ek.id); const bl = dataUrlBlob19(`data:${g.mime};base64,${g.veri}`); const f = new File([bl], ek.ad, { type: g.mime }); ek.metin = (await metinCikar19(f, t => { V19.yuk = t; mfTazele11(); })).replace(/\s+/g, ' ').trim().slice(0, 4000); V19.yuk = ''; return H.kaydet ? H.kaydet('Belge okundu.') : mfTazele11(); } catch (er) { V19.yuk = 'Okunamadı: ' + (er.message || er); return mfTazele11(); } }
+  }
+  if (b) {
+    ev.preventDefault(); const [a, id] = b.dataset.b19.split(/:(.*)/s), r = mfRows().find(x => x[1] === 'belge' && x[2] === id); if (!r) return; const v = r[5], o = tumOgr19().find(x => x[0] === v.kim);
+    if (a === 'sil') { if (!confirm('Belge listeden silinsin mi? (Drive\'daki dosya silinmez.)')) return; await api('maarifSil', S.ogrtSifre, 'belge', id, ''); S.maarif = mfRows().filter(x => !(x[1] === 'belge' && x[2] === id)); return mfTazele11(); }
+    const ek = { id: v.id, ad: v.ad, mime: v.mime, metin: v.metin, tarih: v.tarih };
+    if (a === 'gorusme') { V18.form = { tur: 'gorusme', tarih: v.belgeTarih || g18(Date.now()), kim: v.kim, kimle: /veli/i.test(v.metin) ? 'Veli' : 'Öğrenci', konular: KONUA19.filter(([re]) => re.test(v.metin)).map(x => x[1]), ozet: (v.metin || '').slice(0, 2500), ekler: [ek] }; V18.belge = null; V17.kim = null; V18.ekran = 'gorusme'; S.sekme = 'rehber'; }
+    else if (a === 'olay') { const md = [...new Set(DAVA19.filter(([re]) => re.test(v.metin || '')).map(x => x[1]))].filter(x => MAD16[x]); S.sinifF = o[1]; V16.kim = v.kim; V16.belge = null; V16.form = { tur: 'olay', tarih: v.belgeTarih || bugun16(), maddeler: md, aciklama: (v.metin || '').slice(0, 1500), ekler: [ek] }; S.sekme = 'dav'; }
+    else if (a === 'risk') { const R = JSON.parse(JSON.stringify(riskK17(v.kim))), k = [...new Set(OCR17.filter(([re]) => re.test(v.metin)).map(x => x[1]))]; R.oner = (R.oner || []).concat(k.filter(x => !(R.oner || []).some(y => y.k === x)).map(x => ({ k: x, g: 'Belgeden: ' + v.ad }))); await mfKaydet('risk', v.kim, R, 'Öneri eklendi.'); V17.kim = v.kim; V18.ekran = 'ogr'; S.sekme = 'rehber'; }
+    window.scrollTo(0, 0); return mfTazele11();
+  }
+});
+document.addEventListener('change', async ev => {
+  const t = ev.target;
+  if (t.dataset && t.dataset.ek19 && t.files && t.files.length) { const fs = [...t.files], h = t.dataset.ek19; t.value = ''; if (h === 'form') formOku18(); return h === 'yeni' ? belgeYeni19(fs) : ekYukle19(fs, h); }
+  const c = t.dataset && (t.dataset.y19c || t.dataset.b19c); if (!c) return;
+  if (t.dataset.b19c) { const id = c.slice(4), r = mfRows().find(x => x[1] === 'belge' && x[2] === id); if (r) { const v = Object.assign({}, r[5], { kim: t.value }); return mfKaydet('belge', id, v, 'Öğrenci bağlandı.'); } return; }
+  const [k, no, ...rest] = c.split(':'), an = SNF + '|' + no, cur = Object.assign({}, mfGet('ypdefter', an) || {});
+  if (k === 'kod') { const l = haftaKod19(SNF, +no).map(a => a.join('|')), v = rest.join(':'); cur.kod = t.checked ? [...new Set(l.concat(v))] : l.filter(x => x !== v); }
+  if (k === 'not') cur.not = t.value.slice(0, 300);
+  await mfKaydet('ypdefter', an, cur, 'Haftanın planı kaydedildi.');
+});
+if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
+  _ek19: {},
+  ekYukle(s, yer, ad, b64, mime) { const id = 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); this._ek19[id] = { mime, veri: b64, url: '#', ad }; return { id, url: '#' }; },
+  ekGetir(s, id) { const f = this._ek19[id]; if (!f) throw new Error('Tanıtım sürümünde belgeler yalnızca bu oturumda tutulur.'); return f; }
+});
 
 
 /* ---------- Olaylar ---------- */
