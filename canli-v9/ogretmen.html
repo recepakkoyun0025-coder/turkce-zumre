@@ -775,6 +775,11 @@ tr.yp19>td{background:#fbfcff;padding:10px 12px}.dp19{display:grid;gap:8px}
 .frm20 select,.frm20 input[type=date],.frm20 input[type=text]{padding:7px 9px;border:1.5px solid #cfd4e8;border-radius:8px;font:inherit;font-weight:400;background:#fff}
 .svg20{width:100%;height:auto;max-height:640px;margin:8px 0;background:#fff}.rap20 table{margin-top:6px}
 
+.cift15{display:flex;flex-direction:column;gap:3px;align-items:center}.cift15 .say15:last-child{opacity:.95}.cift15 .say15:last-child b{color:#1f7a4d}
+.ol15{display:block;font-weight:600;color:#1f7a4d;font-size:11px;line-height:1.25;margin-top:2px}
+tr.pasif21 td{opacity:.55}
+.cift15 .s15n{padding:2px 4px;border-radius:8px;background:#fdf0ee}.cift15 .s15p{padding:2px 4px;border-radius:8px;background:#e9f6ee;display:flex;align-items:center;gap:2px;font-size:12px}
+
 
 </style>
 <script>window.__SNF = '6'; window.__URL = ''; window.__FURL = 'https://ornek-ogrenci-baglantisi';</script><script>
@@ -10228,7 +10233,7 @@ if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
    Kayıt türleri (Kayıtlar tablosu, yalnızca öğretmen): liste (anahtar=şube), cz (çizelge tanımı), czg (çizelgenin bir günü: anahtar=id|YYYY-MM-DD, günsüzse id|_) */
 const V15 = { cz: null, gun: null, ozet: false, msj: '', imp: null, bek: {}, zam: null };
 const CZ15 = [
-  { k: 'davranis', ad: 'Sınıf İçi Davranış Takibi', ik: '🚦', gunluk: 1, not: 'Ders sırasında dokun: her dokunuş bir işaret. Yanlış dokunduysan − ile geri al.', cols: [['İzinsiz konuşma', 'sayac'], ['Dersin akışını bozma', 'sayac'], ['Araç-gereç getirmeme', 'sayac'], ['Ödev yapmama', 'sayac'], ['Olumlu davranış ⭐', 'sayac']] },
+  { k: 'davranis', ad: 'Sınıf İçi Davranış Takibi', ik: '🚦', gunluk: 1, not: 'Ders sırasında dokun: her dokunuş bir işaret. Her olumsuz davranışın altında karşılığı olan olumlu davranış (⭐) var; bir olumlu işaret, aynı türden bir olumsuz işareti siler. Yanlış dokunduysan − ile geri al.', cols: [['İzinsiz konuşma', 'sayac', { karsi: 7 }], ['Dersin akışını bozma', 'sayac', { karsi: 8 }], ['Arkadaşını rahatsız etme', 'sayac', { karsi: 9 }], ['Kaba / saygısız davranış', 'sayac', { karsi: 10 }], ['Kavga / tartışma', 'sayac', { karsi: 11 }], ['Araç-gereç getirmeme', 'sayac', { karsi: 12 }], ['Ödev yapmama', 'sayac', { karsi: 13 }], ['⭐ Söz alarak konuştu', 'sayac', { olumlu: 1, karsi: 0 }], ['⭐ Derse etkin ve düzenli katıldı', 'sayac', { olumlu: 1, karsi: 1 }], ['⭐ Nezaket kurallarına uydu (rica, teşekkür, özür)', 'sayac', { olumlu: 1, karsi: 2 }], ['⭐ Saygılı ve doğru tutum gösterdi', 'sayac', { olumlu: 1, karsi: 3 }], ['⭐ Sorunu konuşarak, doğru yolla çözdü', 'sayac', { olumlu: 1, karsi: 4 }], ['⭐ Derse hazırlıklı geldi', 'sayac', { olumlu: 1, karsi: 5 }], ['⭐ Ödevini eksiksiz yaptı', 'sayac', { olumlu: 1, karsi: 6 }]] },
   { k: 'defter', ad: 'Defter – Kitap Kontrol', ik: '📓', gunluk: 1, not: 'Dokun: boş → ✓ getirdi → ✗ getirmedi. Düzen ve temizlik 1–4.', cols: [['Defter', 'check'], ['Ders kitabı', 'check'], ['Okuma kitabı', 'check'], ['Defter düzeni', 'olcek'], ['Temizlik', 'olcek']] },
   { k: 'katilim', ad: 'Derse Katılım Çizelgesi', ik: '🙋', gunluk: 1, not: '✓ etkin · ½ kısmen · ✗ katılmadı.', cols: [['Katılım', 'uclu']] },
   { k: 'odev', ad: 'Ödev Takip Çizelgesi', ik: '📝', gunluk: 1, not: 'Ödevin verildiği gün: ✓ ½ ✗', cols: [['Ödev', 'uclu']] },
@@ -10356,8 +10361,12 @@ async function yapKaydet15() {
 }
 
 /* ---------- Çizelge ekranı (bir gün) ---------- */
+const olumlu15 = c => !!c && (!!c.olumlu || /olumlu|⭐/i.test(c.ad));
+const karsi15 = (v, c) => c && c.karsi ? (v.cols || []).find(x => x.id === c.karsi) : null;
+const gizli15 = (v, c) => olumlu15(c) && !!karsi15(v, c);
+const baslik15 = (v, c) => { const k = !olumlu15(c) && karsi15(v, c); return esc(c.ad) + (k ? `<br><small class="ol15">${esc(k.ad)}</small>` : ''); };
 function hucre15(c, val) {
-  if (c.tip === 'sayac') return `<span class="say15"><button class="eksi" data-c15="eksi:${c.id}">−</button><b class="${+val ? (/olumlu/i.test(c.ad) ? 'iyi' : 'var') : ''}">${+val || ''}</b><button class="arti" data-c15="arti:${c.id}">+</button></span>`;
+  if (c.tip === 'sayac') return `<span class="say15"><button class="eksi" data-c15="eksi:${c.id}">−</button><b class="${+val ? (olumlu15(c) ? 'iyi' : 'var') : ''}">${+val || ''}</b><button class="arti" data-c15="arti:${c.id}">+</button></span>`;
   if (c.tip === 'metin' || c.tip === 'sayi') return `<input class="gir15" data-c15i="${c.id}" ${c.tip === 'sayi' ? 'inputmode="numeric"' : ''} value="${esc(val || '')}">`;
   return `<button class="hc15 t-${esc(val || 'bos')}" data-c15="tik:${c.id}">${GOR15[val] || esc(val || '·')}</button>`;
 }
@@ -10367,8 +10376,8 @@ function czEkran15(r) {
     <h3>${T.ik || '📋'} ${esc(v.ad)}</h3>${T.not ? `<p class="note">${esc(T.not)}</p>` : ''}
     ${v.gunluk ? `<div class="gun15"><button class="btn alt sm" data-c15="gun:-1">◀</button><input type="date" id="c15gun" value="${gun}"><button class="btn alt sm" data-c15="gun:1">▶</button>${gun !== bugun15() ? `<button class="link" data-c15="gun:0">Bugün</button>` : ''}
       ${gl.length ? `<small class="note">İşaretli günler: ${gl.slice(-8).map(([g]) => `<button class="link" data-c15="git:${g}">${gunTR15(g)}</button>`).join(' ')}</small>` : ''}</div>` : ''}
-    <div class="tw15"><table class="ytab t15"><thead><tr><th>No</th><th>Öğrenci</th>${v.cols.map(c => `<th>${esc(c.ad)}${c.tip === 'check' || c.tip === 'uclu' ? `<br><button class="link" data-c15="hepsi:${c.id}">boşlara ✓</button>` : ''}</th>`).join('')}</tr></thead><tbody>
-    ${ogr.map(o => `<tr data-no="${esc(o[2])}"><td>${esc(o[2])}</td><td class="ad15">${esc(ad11(o))}${kayitli15(o) ? '' : ' <small title="Uygulamaya hiç girmedi">○</small>'}</td>${v.cols.map(c => `<td>${hucre15(c, (d[o[2]] || {})[c.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="tw15"><table class="ytab t15"><thead><tr><th>No</th><th>Öğrenci</th>${v.cols.filter(c => !gizli15(v, c)).map(c => `<th>${baslik15(v, c)}${c.tip === 'check' || c.tip === 'uclu' ? `<br><button class="link" data-c15="hepsi:${c.id}">boşlara ✓</button>` : ''}</th>`).join('')}</tr></thead><tbody>
+    ${ogr.map(o => `<tr data-no="${esc(o[2])}"><td>${esc(o[2])}</td><td class="ad15">${esc(ad11(o))}${kayitli15(o) ? '' : ' <small title="Uygulamaya hiç girmedi">○</small>'}</td>${v.cols.filter(c => !gizli15(v, c)).map(c => { const k = !olumlu15(c) && karsi15(v, c), e = d[o[2]] || {}; return `<td>${k ? `<div class="cift15"><div class="s15n">${hucre15(c, e[c.id])}</div><div class="s15p" title="${esc(k.ad)}">⭐${hucre15(k, e[k.id])}</div></div>` : hucre15(c, e[c.id])}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="note">${V15.msj ? esc(V15.msj) : 'Değişiklikler kendiliğinden kaydedilir.'} ${ogr.length ? '' : 'Bu şubede öğrenci yok: önce sınıf listesini ekleyin.'}</p></div>`;
 }
 function degistir15(no, cid, fn) {
@@ -10400,7 +10409,7 @@ function czOzet15(r) {
   const goster = (c, x) => !x ? '' : c.tip === 'sayac' ? (x.top || '') : c.tip === 'olcek' || c.tip === 'sayi' ? (x.say ? (c.tip === 'olcek' ? (x.top / x.say).toFixed(1) : x.top) : '') : c.tip === 'metin' ? esc(x.son) : `${x.v}✓${x.h ? ' ' + x.h + '½' : ''}${x.y ? ' ' + x.y + '✗' : ''}`;
   let uyari = '';
   if (v.sablon === 'davranis') {
-    const olumsuz = v.cols.filter(c => !/olumlu/i.test(c.ad)), sira = ogr.map(o => [o, olumsuz.reduce((a, c) => a + (((t[o[2]] || {})[c.id] || {}).top || 0), 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const olumsuz = v.cols.filter(c => !olumlu15(c)), olumlu = v.cols.filter(c => olumlu15(c)), sira = ogr.map(o => [o, Math.max(0, olumsuz.reduce((a, c) => a + (((t[o[2]] || {})[c.id] || {}).top || 0), 0) - olumlu.reduce((a, c) => a + (((t[o[2]] || {})[c.id] || {}).top || 0), 0))]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6);
     uyari = `<div class="card"><h4 style="margin-top:0">🔎 ${V15.donem ? 'Dönem boyunca' : 'Bu hafta'} en sık işaret alanlar</h4>${sira.length ? `<ol>${sira.map(([o, n]) => `<li>${esc(ad11(o))} · <b>${n}</b> işaret</li>`).join('')}</ol><p class="note">Sık tekrarlayan durumlar için öğrenciyle bireysel görüşme, gerekirse rehberlik servisi ve veli görüşmesi planlanabilir.</p>` : '<p class="note">İşaret yok. 👏</p>'}</div>`;
   }
   return `<div class="card cz15"><div class="olc11b"><button class="link" data-c15="geriCz">← ${esc(v.ad)}</button>${v.gunluk ? `<span><button class="link ${V15.donem ? '' : 'on'}" data-c15="donem:0">Bu hafta</button> · <button class="link ${V15.donem ? 'on' : ''}" data-c15="donem:1">Tümü</button></span>` : ''}</div>
@@ -10435,7 +10444,7 @@ document.addEventListener('click', async ev => {
   else if (a === 'gun') { if (x === '0') V15.gun = bugun15(); else { const d = new Date((V15.gun || bugun15()) + 'T12:00:00'); d.setDate(d.getDate() + +x); V15.gun = d.toISOString().slice(0, 10); } }
   else if (a === 'git') V15.gun = x;
   else if (a === 'yeni') {
-    const T = CZ15.find(t => t.k === x), id = 'cz' + kid15(), d = { ad: T.ad + ' · ' + S.sinifF, sube: S.sinifF, sablon: T.k, gunluk: T.gunluk ? 1 : 0, cols: T.cols.map(([ad, tip], i) => ({ id: 'c' + i, ad, tip })), olusturma: Date.now() };
+    const T = CZ15.find(t => t.k === x), id = 'cz' + kid15(), d = { ad: T.ad + ' · ' + S.sinifF, sube: S.sinifF, sablon: T.k, gunluk: T.gunluk ? 1 : 0, cols: T.cols.map(([ad, tip, ek], i) => Object.assign({ id: 'c' + i, ad, tip }, ek && ek.olumlu ? { olumlu: 1 } : {}, ek && ek.karsi != null ? { karsi: 'c' + ek.karsi } : {})), olusturma: Date.now() };
     yerelYaz15('cz', id, d); V15.cz = id; V15.gun = null; V15.ozet = false; V15.msj = 'Kaydediliyor…'; mfTazele11();
     try { await api('maarifKaydet', S.ogrtSifre, 'cz', id, d); V15.msj = ''; } catch (e) { V15.msj = 'Çizelge kaydedilemedi: ' + (e.message || e); }
   }
@@ -11943,6 +11952,155 @@ document.addEventListener('click', async ev => {
   else if (a === 'oword') { indir(docx18([V20.olcekB]), dosyaAdi(V20.olcek.ad.toLocaleLowerCase('tr')) + '.docx'); return; }
   mfTazele11();
 });
+
+/* ===================== v21 ÖĞRETMEN: Olumlu–olumsuz davranış eşleri ve net sayım; gözleme dayalı görev ve sorumluluk önerileri =====================
+   Davranış çizelgesinde her olumsuz davranışın bir olumlu karşılığı var (c.karsi). Bir olumlu işaret aynı türden bir olumsuz işareti siler.
+   Eski çizelgelerdeki tek "Olumlu davranış ⭐" sütunu genel olumlu sayılır: en çok işaret alan olumsuz davranıştan düşer.
+   Kayıt türü: 'gorev21' (anahtar id) {kim, sube, ad, gorev, tur: 'guclu'|'gelisim'|'odul', bas, bit, durum, sonuc} */
+CZMAP16.push([/kaba|saygısız/, 'b1'], [/kavga|tartışma/, 'b7']);
+const EBAS21 = [['İzinsiz konuşma', '⭐ Söz alarak konuştu'], ['Dersin akışını bozma', '⭐ Derse etkin ve düzenli katıldı'], ['Arkadaşını rahatsız etme', '⭐ Nezaket kurallarına uydu (rica, teşekkür, özür)'], ['Kaba / saygısız davranış', '⭐ Saygılı ve doğru tutum gösterdi'], ['Kavga / tartışma', '⭐ Sorunu konuşarak, doğru yolla çözdü'], ['Araç-gereç getirmeme', '⭐ Derse hazırlıklı geldi'], ['Ödev yapmama', '⭐ Ödevini eksiksiz yaptı']];
+/* Görev ve sorumluluk önerileri: [olumsuz ad deseni, güçlü yön görevi, gelişim görevi, beklenen davranış] */
+const ROL21 = [
+  [/konuşma/i, 'Söz sırası ve tartışma moderatörü (sınıf tartışmalarında söz sırasını yönetir)', 'Söz sırası sorumlusu (söz isteyenleri sırayla not eder, kendisi de parmak kaldırarak konuşur)', 'Söz alarak konuşma'],
+  [/akış|bozma/i, 'Etkinlik lideri / grup sözcüsü', 'Ders başlangıç hazırlık sorumlusu (tahta, materyal, sessizlik işareti)', 'Derse düzenli katılma'],
+  [/rahatsız/i, 'Nezaket elçisi (rica, teşekkür, özür örneği olur)', 'Arkadaş yardımcısı (yardıma ihtiyacı olan bir arkadaşına bir hafta destek olur)', 'Nezaket kurallarına uyma'],
+  [/kaba|saygısız/i, 'Sınıf başkanına yardımcı / saygı panosu sorumlusu', 'Haftanın teşekkür kartı sorumlusu (her gün bir arkadaşına teşekkür kartı yazar)', 'Saygılı ve doğru tutum'],
+  [/kavga|tartışma/i, 'Akran arabulucu yardımcısı (rehber öğretmen gözetiminde)', 'Teneffüs ve oyun kuralları hatırlatıcısı', 'Sorunları konuşarak çözme'],
+  [/araç|gereç|defter|kitap/i, 'Sınıf kütüphanesi / materyal sorumlusu', 'Araç-gereç kontrol listesi sorumlusu (kendi listesini de her gün işaretler)', 'Derse hazırlıklı gelme'],
+  [/ödev/i, 'Ödev hatırlatma panosu sorumlusu', 'Ödev takip çizelgesi yardımcısı (verilen ödevleri tahtaya yazar)', 'Ödevini zamanında yapma']];
+const V21 = { ekran: null, donem: 28, sec: {}, msj: '' };
+const rol21 = ad => ROL21.find(r => r[0].test(ad));
+
+/* Bir şubenin davranış çizelgelerinden öğrenci başına çift sayıları: {no: {cid: {ad, neg, pos, tarih:[...] }}, gen: olumlu genel} */
+function davSayim21(sube, bas, kimSon) {
+  const out = {};
+  mfRows().filter(r => r[1] === 'cz' && r[5] && r[5].sube === sube && r[5].sablon === 'davranis').forEach(cz => {
+    const v = cz[5], neg = (v.cols || []).filter(c => !olumlu15(c)), gen = (v.cols || []).filter(c => olumlu15(c) && !c.karsi);
+    const gunler = mfRows().filter(r => r[1] === 'czg' && r[2].startsWith(cz[2] + '|')).map(r => [r[2].slice(cz[2].length + 1), r[5] || {}]).filter(([g]) => g !== '_' && (!bas || g >= bas)).sort((a, b) => a[0].localeCompare(b[0]));
+    gunler.forEach(([g, d]) => Object.entries(d).forEach(([no, e]) => {
+      if (kimSon && kimSon[no] && g <= kimSon[no]) return;
+      const o = out[no] || (out[no] = { _gen: 0 });
+      neg.forEach(c => { const k = karsi15(v, c), n = +e[c.id] || 0, p = k ? +e[k.id] || 0 : 0; if (!n && !p) return; const x = o[c.ad] || (o[c.ad] = { ad: c.ad, neg: 0, pos: 0, tarih: [], olumluAd: k ? k.ad : '' }); x.neg += n; x.pos += p; for (let i = 0; i < n; i++) x.tarih.push(g); });
+      gen.forEach(c => { o._gen += +e[c.id] || 0; });
+    }));
+  });
+  /* net: eşli olumlu kendi olumsuzunu, genel olumlu en çok olanı siler */
+  Object.values(out).forEach(o => {
+    Object.values(o).forEach(x => { if (typeof x === 'object') x.net = Math.max(0, x.neg - x.pos); });
+    let g = o._gen; while (g > 0) { const en = Object.values(o).filter(x => typeof x === 'object' && x.net > 0).sort((a, b) => b.net - a.net)[0]; if (!en) break; en.net--; g--; }
+    Object.values(o).forEach(x => { if (typeof x === 'object') x.tarihNet = x.tarih.slice(x.tarih.length - x.net); });
+  });
+  return out;
+}
+/* v16: 14 günlük sayı ve 3 tekrar uyarısı artık net sayıya göre */
+cizelgeSayi16 = function (sube) {
+  const s = davSayim21(sube, new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10)), say = {};
+  Object.entries(s).forEach(([no, o]) => { say[no] = Object.values(o).filter(x => typeof x === 'object').reduce((a, x) => a + x.net, 0); });
+  return say;
+};
+const _tekrar16_21 = tekrar16;
+tekrar16 = function (sube) {
+  const ogr = (S.ogrt ? S.ogrt.ogrenciler : []).filter(o => o[1] === sube && !cikar11().has(o[0])), son = {}, dur = {};
+  ogr.forEach(o => { dur[o[2]] = durum16(o[0]); son[o[2]] = dur[o[2]].sonTarih; });
+  const s = davSayim21(sube, '', son), out = [];
+  ogr.forEach(o => { const d = dur[o[2]]; if (!d.sonraki) return; Object.values(s[o[2]] || {}).filter(x => typeof x === 'object' && x.net >= 3).forEach(x => out.push({ o, col: x.ad, n: x.net, tarihler: x.tarihNet, madde: czMadde16(x.ad), sonraki: d.sonraki, pos: x.pos })); });
+  /* davranış dışındaki çizelgeler (ödev, defter…) eski kurala göre */
+  const eski = _tekrar16_21(sube).filter(t => !mfRows().some(r => r[1] === 'cz' && r[5] && r[5].sube === sube && r[5].sablon === 'davranis' && (r[5].cols || []).some(c => c.ad === t.col)));
+  return out.concat(eski).sort((a, b) => b.n - a.n);
+};
+
+/* ---------- Eski davranış çizelgesini eşli yapıya çevir ---------- */
+function eslestir21(v) {
+  const cols = JSON.parse(JSON.stringify(v.cols || [])), id = () => 'c' + (Math.max(-1, ...cols.map(c => +String(c.id).replace(/\D/g, '') || 0)) + 1);
+  EBAS21.forEach(([n, p]) => {
+    let neg = cols.find(c => !olumlu15(c) && c.ad.toLocaleLowerCase('tr') === n.toLocaleLowerCase('tr'));
+    if (!neg) { neg = { id: id(), ad: n, tip: 'sayac' }; cols.push(neg); }
+    if (neg.karsi && cols.some(c => c.id === neg.karsi)) return;
+    const pos = { id: id(), ad: p, tip: 'sayac', olumlu: 1, karsi: neg.id }; cols.push(pos); neg.karsi = pos.id;
+  });
+  return Object.assign({}, v, { cols });
+}
+const _czEkran21 = EKRAN11.cz;
+EKRAN11.cz = function () {
+  let h = _czEkran21();
+  const r = V15.cz && mfRows().find(x => x[1] === 'cz' && x[2] === V15.cz);
+  if (r && r[5].sablon === 'davranis' && !V15.ozet && !(r[5].cols || []).some(c => c.karsi)) h = h.replace('<div class="tw15">', `<div class="uyari17" style="margin:8px 0">Bu çizelge eski düzende. <button class="btn blue sm" data-v21="esle:${esc(r[2])}">⭐ Olumlu karşılıkları ekle</button> <small>Her olumsuz davranışın yanına olumlu karşılığı gelir; işaretleriniz korunur.</small></div><div class="tw15">`);
+  if (r && r[5].sablon === 'davranis' && !V15.ozet) h = h.replace('<div class="tw15">', `<div class="bar-row" style="margin:6px 0"><button class="btn alt sm" data-v21="gorev:${esc(r[5].sube)}">🎖️ Gözleme göre görev ve sorumluluk önerileri</button></div><div class="tw15">`);
+  return h;
+};
+
+/* ---------- Görev ve sorumluluk önerileri ---------- */
+function oneriler21(sube) {
+  const bas = V21.donem ? new Date(Date.now() - V21.donem * 864e5).toISOString().slice(0, 10) : '', s = davSayim21(sube, bas), ogr = (S.ogrt ? S.ogrt.ogrenciler : []).filter(o => o[1] === sube && !cikar11().has(o[0])).sort((a, b) => +a[2] - +b[2]);
+  const aktif = gorevler21(sube).filter(g => g.durum === 'aktif'), out = [];
+  ogr.forEach(o => {
+    const x = Object.values(s[o[2]] || {}).filter(y => typeof y === 'object'), toplamPos = x.reduce((a, y) => a + y.pos, 0) + ((s[o[2]] || {})._gen || 0), toplamNet = x.reduce((a, y) => a + y.net, 0);
+    const guc = x.filter(y => y.pos >= 2 && y.pos > y.neg).sort((a, b) => b.pos - a.pos)[0], gel = x.filter(y => y.net >= 2).sort((a, b) => b.net - a.net)[0];
+    const var_ = aktif.some(g => g.kim === o[0]);
+    if (guc) { const r = rol21(guc.ad); if (r) out.push({ o, tur: 'guclu', gorev: r[1], neden: `${guc.olumluAd.replace(/^⭐\s*/, '')}: ${guc.pos} olumlu işaret`, puan: guc.pos, var_ }); }
+    if (gel) { const r = rol21(gel.ad); if (r) out.push({ o, tur: 'gelisim', gorev: r[2], neden: `${gel.ad}: net ${gel.net} işaret (${gel.neg} olumsuz, ${gel.pos} olumlu). Beklenen davranış: ${r[3]}`, puan: gel.net, var_ }); }
+    if (toplamPos >= 4 && toplamNet === 0) out.push({ o, tur: 'odul', gorev: 'Haftanın örnek öğrencisi (takdir ve sınıf panosunda ad)', neden: `${toplamPos} olumlu işaret, net olumsuz yok`, puan: toplamPos, var_ });
+  });
+  return { liste: out.sort((a, b) => ({ odul: 0, guclu: 1, gelisim: 2 })[a.tur] - ({ odul: 0, guclu: 1, gelisim: 2 })[b.tur] || b.puan - a.puan), s, ogr };
+}
+const gorevler21 = sube => mfRows().filter(r => r[1] === 'gorev21' && r[5] && r[5].sube === sube).map(r => Object.assign({ id: r[2] }, r[5])).sort((a, b) => String(b.bas).localeCompare(String(a.bas)));
+function gorevEkran21() {
+  const sube = V21.ekran, { liste, s, ogr } = oneriler21(sube), gl = gorevler21(sube), aktif = gl.filter(g => g.durum === 'aktif'), bitti = gl.filter(g => g.durum !== 'aktif');
+  const turAd = { guclu: '💪 Güçlü yönüne göre', gelisim: '🌱 Gelişim için sorumluluk', odul: '🏅 Takdir' };
+  const ozet = ogr.map(o => { const x = Object.values(s[o[2]] || {}).filter(y => typeof y === 'object'); return [o, x.reduce((a, y) => a + y.pos, 0) + ((s[o[2]] || {})._gen || 0), x.reduce((a, y) => a + y.neg, 0), x.reduce((a, y) => a + y.net, 0)]; }).filter(z => z[1] || z[2]);
+  return `<div class="card"><div class="olc11b"><button class="link" data-v21="kapat">← Geri</button><span class="note">${esc(sube)}</span></div>
+    ${konus('dusun', 'Davranış çizelgesindeki olumlu (⭐) ve olumsuz işaretlerden her öğrenci için görev ve sorumluluk önerileri çıkar. Güçlü yönü olan öğrenciye o alanda liderlik görevi, gelişmesi gereken öğrenciye de beklenen davranışı kazandıracak bir sorumluluk önerilir. Bir olumlu işaret aynı türden bir olumsuz işareti siler.')}
+    <div class="bar-row">Dönem: ${[[7, 'Son 1 hafta'], [14, 'Son 2 hafta'], [28, 'Son 4 hafta'], [0, 'Tümü']].map(([d, a]) => `<button class="btn ${V21.donem === d ? 'blue' : 'alt'} sm" data-v21="donem:${d}">${a}</button>`).join('')}</div>${V21.msj ? `<p class="note">${esc(V21.msj)}</p>` : ''}</div>
+    <div class="card"><h3>Öneriler</h3>${liste.length ? `<table class="ytab"><tbody>${liste.map((x, i) => `<tr class="${x.var_ ? 'pasif21' : ''}"><td><input type="checkbox" data-v21c="${i}" ${V21.sec[i] ? 'checked' : ''} ${x.var_ ? 'disabled title="Bu öğrencinin aktif görevi var"' : ''}></td><td><b>${esc(x.o[2] + ' ' + adOf16(x.o))}</b><br><small class="note">${turAd[x.tur]}</small></td><td>${esc(x.gorev)}<br><small class="note">${esc(x.neden)}</small></td></tr>`).join('')}</tbody></table>
+      <div class="bar-row"><button class="btn blue sm" data-v21="ver">🎖️ Seçilenlere görev ver (1 hafta)</button><button class="btn alt sm" data-v21="hepsi">Tümünü seç</button></div>` : '<p class="note">Bu dönemde öneri çıkaracak kadar işaret yok. Davranış çizelgesinde olumlu (⭐) ve olumsuz işaretler biriktikçe öneriler burada görünür.</p>'}</div>
+    <div class="card"><div class="olc11b"><h3 style="margin:0">Aktif görevler (${aktif.length})</h3>${aktif.length ? '<button class="btn alt sm" data-v21="yazdir">🖨️ Sınıf görev çizelgesi</button>' : ''}</div>
+      ${aktif.length ? `<table class="ytab"><tbody>${aktif.map(g => `<tr><td><b>${esc(g.ad)}</b></td><td>${esc(g.gorev)}<br><small class="note">${tTR16(g.bas)} – ${tTR16(g.bit)}</small></td><td><button class="btn blue sm" data-v21="sonuc:${esc(g.id)}:basarili">✓ Başardı</button> <button class="btn alt sm" data-v21="sonuc:${esc(g.id)}:kismen">½ Kısmen</button> <button class="link" data-v21="sonuc:${esc(g.id)}:iptal">İptal</button></td></tr>`).join('')}</tbody></table>` : '<p class="note">Aktif görev yok.</p>'}
+      <p class="note">“Başardı” dediğinizde öğrencinin davranış dosyasına olumlu davranış (ödül) kaydı eklenir.</p></div>
+    ${bitti.length ? `<details class="card"><summary><b>Tamamlanan görevler (${bitti.length})</b></summary><table class="ytab"><tbody>${bitti.map(g => `<tr><td>${esc(g.ad)}</td><td>${esc(g.gorev)}</td><td>${tTR16(g.bas)}</td><td>${{ basarili: '✓ Başardı', kismen: '½ Kısmen', iptal: 'İptal' }[g.durum] || ''}</td></tr>`).join('')}</tbody></table></details>` : ''}
+    ${ozet.length ? `<details class="card"><summary><b>Gözlem özeti</b> <small class="note">olumlu / olumsuz / net</small></summary><table class="ytab"><thead><tr><th>Öğrenci</th><th>⭐ Olumlu</th><th>Olumsuz</th><th>Net olumsuz</th></tr></thead><tbody>${ozet.map(([o, p, n, net]) => `<tr><td>${esc(o[2] + ' ' + adOf16(o))}</td><td class="n">${p}</td><td class="n">${n}</td><td class="n"><b>${net}</b></td></tr>`).join('')}</tbody></table></details>` : ''}`;
+}
+function gorevB21(sube) {
+  const a = gorevler21(sube).filter(g => g.durum === 'aktif');
+  return bas18(`${sube} SINIFI GÖREV VE SORUMLULUK ÇİZELGESİ`, [['t', [['Öğrenci', 'Görev / sorumluluk', 'Tarih', 'Öğrenci imzası']].concat(a.map(g => [g.ad, g.gorev, tTR16(g.bas) + '–' + tTR16(g.bit), ''])), { w: [2600, 4400, 1500, 1138] }], ['imza', [[mfAyar().ogretmen || '........................', 'Öğretmen']]]]);
+}
+const _dav21 = EKRAN11.dav;
+EKRAN11.dav = function () {
+  if (V21.ekran) return gorevEkran21();
+  const h = _dav21(); if (!S.sinifF || V16.kim || V16.belge) return h;
+  return `<div class="card"><div class="bar-row"><button class="btn blue sm" data-v21="gorev:${esc(S.sinifF)}">🎖️ Gözleme göre görev ve sorumluluk önerileri</button><small class="note">Davranış çizelgesindeki olumlu ve olumsuz işaretlerden öğrencilere görev önerir.</small></div></div>` + h;
+};
+document.addEventListener('change', ev => { const t = ev.target; if (t.dataset && t.dataset.v21c !== undefined) V21.sec[t.dataset.v21c] = t.checked; });
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-v21]'); if (!b) return; ev.preventDefault();
+  const [a, x, y] = b.dataset.v21.split(':');
+  if (a === 'esle') { const r = mfRows().find(z => z[1] === 'cz' && z[2] === x); if (r) { await mfKaydet('cz', x, eslestir21(r[5]), 'Olumlu karşılıklar eklendi.'); V15.msj = '⭐ Olumlu karşılıklar eklendi.'; } }
+  else if (a === 'gorev') { V21.ekran = x; V21.sec = {}; V21.msj = ''; S.sekme = 'dav'; window.scrollTo(0, 0); }
+  else if (a === 'kapat') { V21.ekran = null; }
+  else if (a === 'donem') { V21.donem = +x; V21.sec = {}; }
+  else if (a === 'hepsi') { oneriler21(V21.ekran).liste.forEach((z, i) => { if (!z.var_) V21.sec[i] = true; }); }
+  else if (a === 'ver') {
+    const l = oneriler21(V21.ekran).liste.filter((z, i) => V21.sec[i] && !z.var_); if (!l.length) { V21.msj = 'Önce öneri seçin.'; return mfTazele11(); }
+    const bas = bugun16(), bit = g18(Date.now() + 6 * 864e5), kim = new Set();
+    for (const z of l) { if (kim.has(z.o[0])) continue; kim.add(z.o[0]); await mfKaydet('gorev21', 'g' + Date.now().toString(36) + z.o[2], { kim: z.o[0], sube: z.o[1], ad: z.o[2] + ' ' + adOf16(z.o), gorev: z.gorev, tur: z.tur, neden: z.neden, bas, bit, durum: 'aktif' }, 'Görev verildi.'); }
+    V21.sec = {}; V21.msj = `${kim.size} öğrenciye görev verildi. “Sınıf görev çizelgesi” ile yazdırabilirsiniz.`;
+  }
+  else if (a === 'sonuc') {
+    const r = mfRows().find(z => z[1] === 'gorev21' && z[2] === x); if (!r) return; const v = Object.assign({}, r[5], { durum: y, sonuc: bugun16() });
+    await mfKaydet('gorev21', x, v, 'Görev güncellendi.');
+    if (y === 'basarili') { const o = ogr16(v.kim); if (o) { const id = 'd' + Date.now().toString(36), d = { tur: 'odul', tarih: bugun16(), odul: 'Sorumluluklarını eksiksiz yerine getirme', aciklama: `Verilen “${v.gorev}” görevini başarıyla yerine getirdi.`, maddeler: [], kim: o[0], ad: adOf16(o), sube: o[1], no: o[2], olusturma: Date.now() }; await mfKaydet('dav', id, d, 'Ödül kaydı eklendi.'); } V21.msj = 'Görev tamamlandı; davranış dosyasına ödül kaydı eklendi.'; }
+  }
+  else if (a === 'yazdir') { const B = gorevB21(V21.ekran); const d = document.createElement('div'); d.className = 'yaz21'; d.style.display = 'none'; d.innerHTML = html18(B); M.appendChild(d); mfYazdir('.yaz21 .belge16'); setTimeout(() => d.remove(), 3000); return; }
+  mfTazele11();
+});
+if (typeof MOCK !== 'undefined' && typeof demo17 === 'function') {
+  /* tanıtım: 6A davranış çizelgesine örnek işaretler */
+  const _demo21 = demo17;
+  demo17 = function () { const ilk = !V17.demo; _demo21(); if (!ilk || !S.maarif || mfRows().some(r => r[1] === 'cz' && r[5] && r[5].sablon === 'davranis')) return;
+    const T = CZ15.find(t => t.k === 'davranis'), id = 'czdemo21', cols = T.cols.map(([ad, tip, ek], i) => Object.assign({ id: 'c' + i, ad, tip }, ek && ek.olumlu ? { olumlu: 1 } : {}, ek && ek.karsi != null ? { karsi: 'c' + ek.karsi } : {}));
+    S.maarif.push([Date.now(), 'cz', id, '', '6A', { ad: T.ad + ' · 6A', sube: '6A', sablon: 'davranis', gunluk: 1, cols, olusturma: Date.now() }]);
+    const g = n => g18(Date.now() - n * 864e5), ornek = { 3: { c7: 2, c9: 1 }, 4: { c0: 2, c1: 1 }, 5: { c5: 1, c12: 2 }, 6: { c8: 1, c4: 1 } };
+    [6, 4, 2, 1].forEach((n, i) => S.maarif.push([Date.now(), 'czg', id + '|' + g(n), '', '6A', JSON.parse(JSON.stringify(ornek)) ])); };
+}
 
 
 /* ---------- Olaylar ---------- */
