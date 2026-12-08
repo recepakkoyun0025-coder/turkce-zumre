@@ -727,6 +727,7 @@ tr.cik13 td{opacity:.55}
 .belge16 .bb16{text-align:center;margin-bottom:14px}.belge16 h2{font:700 17px Georgia,serif;margin:10px 0 4px;letter-spacing:.3px}.belge16 p{margin:6px 0}
 .belge16 table{width:100%;border-collapse:collapse;margin:8px 0}.belge16 th,.belge16 td{border:1px solid #888;padding:5px 7px;text-align:left;vertical-align:top;font-size:14px}.belge16 th{background:#f1f3f1;width:34%}
 .imza16{display:flex;justify-content:space-around;gap:16px;margin-top:26px;flex-wrap:wrap}.imza16 div{display:grid;text-align:center;min-width:150px}.imza16 small{color:#444}.imza16 i{font-style:normal;color:#999;margin-top:26px;border-top:1px dotted #999;padding-top:2px;font-size:12px}
+.tek16{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed #e8c46a}.tek16:first-of-type{border-top:0}
 
 
 </style>
@@ -10460,8 +10461,8 @@ const ADIM16 = [['uyari', '①', 'Sözlü uyarı', 'Öğrenciyle görüşülür,
   ['sozlesme', '②', 'Öğrenci sözleşmesi (EK-9)', 'Davranış sürerse öğrenci, davranışını değiştireceğine dair sözleşmeyi imzalar.'],
   ['veli', '③', 'Veli görüşmesi', 'Veli okula çağrılır; okul yöneticisi ve rehber öğretmenle görüşülür. Veli gelmezse tutanak tutulur.'],
   ['sevk', '④', 'ÖDDK\'ya sevk', 'Davranış sürerse belgeler raporla birlikte Öğrenci Davranışlarını Değerlendirme Kuruluna verilir.']];
-const TURAD16 = { olay: 'Olay kaydı', uyari: 'Sözlü uyarı', sozlesme: 'Öğrenci sözleşmesi', velidavet: 'Veli davet yazısı', veli: 'Veli görüşmesi', veligelmedi: 'Veli gelmedi tutanağı', sevk: 'ÖDDK\'ya sevk', odul: 'Ödül / olumlu davranış', foto: 'Belge fotoğrafı', not: 'Not' };
-const IK16 = { olay: '📝', uyari: '🗣️', sozlesme: '✍️', velidavet: '📨', veli: '👪', veligelmedi: '🚫', sevk: '⚖️', odul: '🏅', foto: '📷', not: '🗒️' };
+const TURAD16 = { olay: 'Olay kaydı', rehber: 'Rehberlik servisine yönlendirme', uyari: 'Sözlü uyarı', sozlesme: 'Öğrenci sözleşmesi', velidavet: 'Veli davet yazısı', veli: 'Veli görüşmesi', veligelmedi: 'Veli gelmedi tutanağı', sevk: 'ÖDDK\'ya sevk', odul: 'Ödül / olumlu davranış', foto: 'Belge fotoğrafı', not: 'Not' };
+const IK16 = { rehber: '🧭', olay: '📝', uyari: '🗣️', sozlesme: '✍️', velidavet: '📨', veli: '👪', veligelmedi: '🚫', sevk: '⚖️', odul: '🏅', foto: '📷', not: '🗒️' };
 
 const davRows16 = kim => mfRows().filter(r => r[1] === 'dav' && r[5] && (!kim || r[5].kim === kim)).sort((a, b) => String(a[5].tarih).localeCompare(String(b[5].tarih)) || a[0] - b[0]);
 const in16 = s => { const v = (String(s).toLocaleLowerCase('tr').match(/[aeıioöuü]/g) || ['e']).pop(), x = { a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[v]; return s + (/[aeıioöuü]$/i.test(s) ? "'n" + x + 'n' : "'" + x + 'n'); };
@@ -10474,7 +10475,8 @@ function durum16(kim) {
   const yap = { uyari: son('uyari'), sozlesme: son('sozlesme'), veli: son('veli') || son('veligelmedi'), sevk: son('sevk') };
   const olaylar = l.filter(v => v.tur === 'olay'), agir = olaylar.flatMap(v => v.maddeler || []).map(m => (MAD16[m] || {}).g);
   const sonraki = ADIM16.find(a => !yap[a[0]]);
-  return { yap, olay: olaylar.length, odul: l.filter(v => v.tur === 'odul').length, sonraki: sonraki && olaylar.length ? sonraki[0] : null, c: agir.includes('c'), b: agir.includes('b') };
+  const sonTarih = ['uyari', 'sozlesme', 'veli', 'sevk'].map(t => yap[t] && yap[t].tarih).filter(Boolean).sort().pop() || '';
+  return { yap, sonTarih, olay: olaylar.length, odul: l.filter(v => v.tur === 'odul').length, sonraki: sonraki ? sonraki[0] : null, baslar: olaylar.length > 0 || !!yap.uyari, c: agir.includes('c'), b: agir.includes('b') };
 }
 function cizelgeSayi16(sube) {
   const sinir = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10), say = {};
@@ -10492,6 +10494,31 @@ function cizelgeOzet16(o) {
   return out.sort((a, b) => a[0].localeCompare(b[0]));
 }
 
+/* ---------- Çizelgede aynı davranışın 3 kez tekrarı → uyarma sürecinde sıradaki belge ---------- */
+const CZMAP16 = [[/izinsiz konuşma/, 's1'], [/bozma/, 'b2'], [/ödev/, 's3'], [/araç|gereç|defter|kitab|sözlük/, 's4'], [/rahatsız/, 's2'], [/katılım|katılma/, 's7']];
+const czMadde16 = ad => { const k = String(ad).toLocaleLowerCase('tr'); return (CZMAP16.find(([r]) => r.test(k)) || [0, 's5'])[1]; };
+function tekrar16(sube) {
+  const out = {}, ogr = (S.ogrt ? S.ogrt.ogrenciler : []).filter(o => o[1] === sube && !cikar11().has(o[0]));
+  mfRows().filter(r => r[1] === 'cz' && r[5] && r[5].sube === sube && ['davranis', 'odev', 'defter', 'sozluk', 'katilim'].includes(r[5].sablon)).forEach(cz => {
+    const cols = (cz[5].cols || []).filter(c => !/olumlu|düzen|temizlik|sayısı|cümle/i.test(c.ad));
+    const gunler = mfRows().filter(r => r[1] === 'czg' && r[2].startsWith(cz[2] + '|')).map(r => [r[2].slice(cz[2].length + 1), r[5] || {}]).sort((a, b) => a[0].localeCompare(b[0]));
+    ogr.forEach(o => { const d = durum16(o[0]); cols.forEach(c => {
+      let n = 0; const tar = [];
+      gunler.forEach(([g, v]) => { if (g === '_' || g <= d.sonTarih) return; const x = (v[o[2]] || {})[c.id]; const k = c.tip === 'sayac' ? +x || 0 : x === 'y' ? 1 : 0; if (k) { n += k; tar.push(g); } });
+      if (n >= 3 && d.sonraki) { const key = o[0] + '|' + c.ad, e = out[key]; if (!e || e.n < n) out[key] = { o, col: c.ad, n, tarihler: tar, madde: czMadde16(c.ad), sonraki: d.sonraki }; }
+    }); });
+  });
+  return Object.values(out).sort((a, b) => b.n - a.n);
+}
+function tekrarKart16(sube) {
+  const l = tekrar16(sube); if (!l.length) return '';
+  return `<div class="card uyari16"><b>🔔 Aynı davranış en az 3 kez tekrarlandı</b><p class="note">Uyarma sürecinde sıradaki belgeyi tek dokunuşla hazırlayabilirsiniz. Son yapılan adımdan sonraki işaretler sayılır.</p>
+    ${l.map(t => { const a = ADIM16.find(x => x[0] === t.sonraki); return `<div class="tek16"><span><b>${esc(t.o[2] + ' ' + adOf16(t.o))}</b> · ${esc(t.col)} · ${t.n} kez <small>(${t.tarihler.slice(-4).map(tTR16).map(x => x.slice(0, 5)).join(', ')})</small></span>
+      <button class="btn blue sm" data-d16="tekrar:${esc(t.o[0])}|${esc(t.madde)}|${esc(t.sonraki)}|${esc(t.col)}|${esc(t.tarihler.join(','))}">${a[1]} ${esc(a[2])} hazırla</button></div>`; }).join('')}</div>`;
+}
+const _czEkran16 = EKRAN11.cz;
+EKRAN11.cz = function () { const h = _czEkran16(); return S.sinifF && !V15.ozet ? tekrarKart16(S.sinifF) + h : h; };
+
 /* ---------- Sekme ---------- */
 SEKME11.splice(Math.max(SEKME11.findIndex(s => s[0] === 'cz') + 1, 0), 0, ['dav', '⚖️ Davranış dosyası']);
 YENI11.push('dav');
@@ -10501,9 +10528,8 @@ EKRAN11.dav = function () {
   if (V16.kim && ogr16(V16.kim)) return V16.form ? formEkran16() : dosyaEkran16();
   V16.kim = null;
   const cs = cizelgeSayi16(S.sinifF), ogr = _ogrs11x().filter(o => !cikar11().has(o[0])).sort((a, b) => +a[2] - +b[2]);
-  const oneri = ogr.filter(o => (cs[o[2]] || 0) >= 5 && !durum16(o[0]).olay);
   return `<div class="card">${konus('dusun', 'Bir öğrencinin adına dokunun: olay kaydı, uyarma süreci, belgeler, fotoğraflar ve ödüller onun dosyasında toplanır. Kayıtlar yalnızca sizde görünür.')}</div>
-    ${oneri.length ? `<div class="card uyari16"><b>🔔 Davranış çizelgesinden öneri</b><p class="note">Son iki haftada 5 ya da daha fazla olumsuz işaret alan öğrenciler. Önce öğrenciyle konuşmak çoğu zaman yeterlidir.</p>${oneri.map(o => `<button class="btn alt sm" data-d16="ac:${esc(o[0])}">${esc(o[2] + ' ' + adOf16(o))} · ${cs[o[2]]} işaret</button>`).join(' ')}</div>` : ''}
+    ${tekrarKart16(S.sinifF)}
     <div class="card tw15"><table class="ytab t15"><thead><tr><th>No</th><th>Öğrenci</th><th>Olay</th><th>Süreç</th><th>🏅</th><th>Çizelge (14 gün)</th></tr></thead><tbody>
     ${ogr.map(o => { const d = durum16(o[0]), adim = ADIM16.filter(a => d.yap[a[0]]).at(-1);
       return `<tr><td>${esc(o[2])}</td><td class="ad15"><button class="link" data-d16="ac:${esc(o[0])}">${esc(adOf16(o))}</button></td><td>${d.olay || ''}</td><td>${adim ? `<span class="chip16">${adim[1]} ${esc(adim[2])}</span>` : d.olay ? '<span class="chip16 g">Kayıt var</span>' : ''}${d.c ? ' <span class="chip16 k">Ağır</span>' : ''}</td><td>${d.odul || ''}</td><td>${cs[o[2]] || ''}</td></tr>`; }).join('')}</tbody></table></div>`;
@@ -10511,17 +10537,17 @@ EKRAN11.dav = function () {
 
 function dosyaEkran16() {
   const o = ogr16(V16.kim), d = durum16(o[0]), l = davRows16(o[0]);
-  const adimlar = ADIM16.map(a => { const v = d.yap[a[0]]; return `<div class="adim16 ${v ? 'ok' : a[0] === d.sonraki ? 'sira' : ''}"><b>${a[1]} ${esc(a[2])}</b><small>${v ? '✓ ' + tTR16(v.tarih) : a[0] === d.sonraki ? 'Sıradaki adım' : ''}</small></div>`; }).join('');
+  const adimlar = ADIM16.map(a => { const v = d.yap[a[0]]; return `<div class="adim16 ${v ? 'ok' : a[0] === d.sonraki && d.baslar ? 'sira' : ''}"><b>${a[1]} ${esc(a[2])}</b><small>${v ? '✓ ' + tTR16(v.tarih) : a[0] === d.sonraki && d.baslar ? 'Sıradaki adım' : ''}</small></div>`; }).join('');
   let oneri = '';
   if (d.c) oneri = `<div class="card uyari16 k"><b>⚠️ Ağır davranış kaydı var</b><p>Okul değiştirme gerektirebilecek davranışlar uyarma sürecini beklemeden okul yönetimine yazılı olarak bildirilir. Olay tutanağı ile sevk dilekçesini hazırlayıp müdür yardımcısına teslim edin.</p><button class="btn blue sm" data-d16="yeni:sevk">⚖️ Sevk dilekçesi ve raporu hazırla</button></div>`;
-  else if (d.sonraki) { const a = ADIM16.find(x => x[0] === d.sonraki); oneri = `<div class="card oneri16"><b>Önerilen sonraki adım: ${a[1]} ${esc(a[2])}</b><p>${esc(a[3])}${d.b ? ' Kınama gerektirebilecek bir davranış da kayıtlı; okulunuzun uygulamasına göre doğrudan ÖDDK\'ya sevk de edebilirsiniz.' : ''}</p>
+  else if (d.sonraki && (d.baslar || tekrar16(o[1]).some(t => t.o[0] === o[0]))) { const a = ADIM16.find(x => x[0] === d.sonraki); oneri = `<div class="card oneri16"><b>Önerilen sonraki adım: ${a[1]} ${esc(a[2])}</b><p>${esc(a[3])}${d.b ? ' Kınama gerektirebilecek bir davranış da kayıtlı; okulunuzun uygulamasına göre doğrudan ÖDDK\'ya sevk de edebilirsiniz.' : ''}</p>
     <div class="bar-row">${d.sonraki === 'veli' ? '<button class="btn alt sm" data-d16="yeni:velidavet">📨 Önce veli davet yazısı</button>' : ''}<button class="btn blue sm" data-d16="yeni:${d.sonraki}">${a[1]} ${esc(a[2])} kaydını oluştur</button></div></div>`; }
   const cz = cizelgeOzet16(o);
   return `<div class="card"><div class="olc11b"><button class="link" data-d16="geri">← ${esc(S.sinifF)} listesi</button><small>${esc(o[1])} · No ${esc(o[2])}</small></div><h2 style="margin:6px 0">${esc(adOf16(o))}</h2>
     <div class="adimlar16">${adimlar}</div></div>${oneri}
     <div class="card"><div class="bar-row"><button class="btn blue sm" data-d16="yeni:olay">📝 Olay kaydet</button><button class="btn alt sm" data-d16="yeni:odul">🏅 Ödül / olumlu davranış</button>
       <label class="btn alt sm" for="foto16" data-d16="hedef:">📷 Tutanak fotoğrafı ekle</label><input type="file" id="foto16" accept="image/*,application/pdf" capture="environment" hidden>
-      <button class="btn alt sm" data-d16="yeni:not">🗒️ Not</button><button class="btn alt sm" data-d16="tumword">📄 Bütün dosya (Word)</button></div>
+      <button class="btn alt sm" data-d16="yeni:rehber">🧭 Rehberlik servisine yönlendir</button><button class="btn alt sm" data-d16="yeni:not">🗒️ Not</button><button class="btn alt sm" data-d16="tumword">📄 Bütün dosya (Word)</button></div>
       ${V16.fotoYuk ? '<p class="note">Fotoğraf yükleniyor…</p>' : ''}${V16.msj ? `<p class="note">${esc(V16.msj)}</p>` : ''}</div>
     <h3>Dosya</h3>${l.length ? l.slice().reverse().map(r => kayitKart16(r)).join('') : '<div class="card"><p class="note">Bu öğrencinin dosyası boş.</p></div>'}
     ${cz.length ? `<details class="card"><summary><b>📋 Çizelgelerdeki işaretler</b> <small class="note">${cz.length} gün</small></summary><table class="ytab"><tbody>${cz.slice(-30).reverse().map(([g, t]) => `<tr><td>${tTR16(g)}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table></details>` : ''}`;
@@ -10542,7 +10568,7 @@ function formEkran16() {
     <div class="satir16"><label>Tarih <input type="date" data-f16="tarih" value="${esc(F.tarih)}"></label>${['olay', 'uyari'].includes(t) ? `<label>Ders saati <select data-f16="saat"><option value="">–</option>${[1, 2, 3, 4, 5, 6, 7, 8].map(i => `<option ${F.saat == i ? 'selected' : ''}>${i}</option>`).join('')}</select></label>` : ''}
     ${t === 'olay' ? `<label>Yer <select data-f16="yer">${['Sınıf', 'Koridor', 'Bahçe', 'Kantin', 'Laboratuvar / atölye', 'Spor salonu', 'Okul dışı etkinlik'].map(y => `<option ${F.yer === y ? 'selected' : ''}>${y}</option>`).join('')}</select></label>` : ''}</div>`;
   let ic = '';
-  if (t === 'olay' || t === 'uyari' || t === 'sozlesme') {
+  if (t === 'olay' || t === 'uyari' || t === 'sozlesme' || t === 'rehber') {
     const onceki = davRows16(V16.kim).filter(r => r[5].tur === 'olay').flatMap(r => r[5].maddeler || []);
     ic = `<p class="note">${t === 'olay' ? 'Olayda görülen davranışları işaretleyin; birden fazla seçebilirsiniz.' : 'Görüşmenin konusu olan davranışlar (önceki olay kayıtlarından işaretlendi).'}</p>
       ${MADDE16.map(g => `<details class="grup16 g-${g[0]}" ${g[0] === 's' || g[3].some(m => (F.maddeler || []).includes(m[0])) ? 'open' : ''}><summary><b>${esc(g[1])}</b> <small>${esc(g[2])}</small></summary>
@@ -10591,18 +10617,29 @@ function bel16(r) {
     Y('Tespit edilen davranışlar:', { b: 1 }); md.forEach(m => Y('• ' + m)); if (v.aciklama) { Y('Olayın açıklaması:', { b: 1 }); Y(v.aciklama); }
     Y(`Yukarıda belirtilen davranışlar tarafımızdan tespit edilmiş olup işbu tutanak ${tTR16(v.tarih)} tarihinde düzenlenerek imza altına alınmıştır.`);
     imza([[ogrt, 'Türkçe Öğretmeni']].concat(v.tanik ? v.tanik.split(',').map(t => [t.trim(), 'Tanık']) : [['........................', 'Tanık']])); }
-  if (v.tur === 'uyari') { baslik = 'ÖĞRENCİ GÖRÜŞME (SÖZLÜ UYARI) TUTANAĞI';
-    T(kim.concat([['Görüşme tarihi', tTR16(v.tarih)], ['Görüşmeyi yapan', ogrt + ' (Türkçe Öğretmeni)']]));
-    Y('Görüşmenin konusu olan davranışlar:', { b: 1 }); (md.length ? md : ['........................']).forEach(m => Y('• ' + m));
-    Y('Öğrenciyle yapılan görüşmede beklenen olumlu davranışlar açıklanmış, olumsuz davranışlarının sürmesi hâlinde Millî Eğitim Bakanlığı Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliğinin 54. maddesi gereğince öğrenci sözleşmesi, veli görüşmesi ve Öğrenci Davranışlarını Değerlendirme Kuruluna sevk aşamalarının uygulanacağı bildirilmiştir.');
-    if (v.aciklama) Y(v.aciklama); imza([[ad, 'Öğrenci'], [ogrt, 'Türkçe Öğretmeni']]); }
-  if (v.tur === 'sozlesme') { baslik = 'ÖĞRENCİ SÖZLEŞMESİ';
-    T(kim.concat([['Tarih', tTR16(v.tarih)]]));
-    Y(`Ben, ${v.sube} sınıfı ${v.no} numaralı öğrencisi ${ad}, aşağıda belirtilen davranışlarımın okulumun ve sınıfımın kurallarına aykırı olduğunu, arkadaşlarımın ve öğretmenlerimin haklarını olumsuz etkilediğini anladım.`);
-    (md.length ? md : ['........................']).forEach(m => Y('• ' + m));
-    Y('Bu davranışlarımı değiştireceğime, ders ve okul kurallarına uyacağıma, öğretmenlerime ve arkadaşlarıma saygılı davranacağıma söz veriyorum. Sözümü tutmamam hâlinde velimin okula çağrılacağını ve hakkımda Öğrenci Davranışlarını Değerlendirme Kuruluna başvurulabileceğini biliyorum.');
-    Y('Öğretmenimden beklediklerim: ................................................................................................');
-    imza([[ad, 'Öğrenci'], [ogrt, 'Türkçe Öğretmeni']]); Y('Not: Bu sözleşme Yönetmeliğin EK-9 Öğrenci Sözleşme Örneği esas alınarak hazırlanmıştır.', { sz: 18 }); }
+  if (v.tur === 'uyari') { baslik = 'SÖZLÜ UYARI TUTANAĞI';
+    T(kim.concat([['Tarih / ders saati', tTR16(v.tarih) + (v.saat ? ' · ' + v.saat + '. ders' : '')], ['Uyarıyı yapan öğretmen', ogrt + ' (Türkçe Öğretmeni)']]));
+    Y('Uyarıya konu olan olumsuz davranış(lar):', { b: 1 }); (md.length ? md : ['........................']).forEach(m => Y('• ' + m));
+    if (v.aciklama) Y(v.aciklama);
+    Y(`Yukarıda kimliği yazılı öğrenciyle görüşülmüş, öğrenciden beklenen olumlu davranışlar anlatılmış, olumsuz davranışlarının devamı hâlinde kendisine uygulanabilecek diğer yaptırımlar konusunda uyarılmıştır (Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği md. 54/3-a). İşbu tutanak ${tTR16(v.tarih)} tarihinde düzenlenmiştir.`);
+    imza([[ad, 'Öğrenci'], [ogrt, 'Türkçe Öğretmeni']]); }
+  if (v.tur === 'rehber') { baslik = 'REHBERLİK SERVİSİNE ÖĞRENCİ YÖNLENDİRME FORMU';
+    T(kim.concat([['Yönlendirme tarihi', tTR16(v.tarih)], ['Yönlendiren', ogrt + ' (Türkçe Öğretmeni)']]));
+    Y('Yönlendirme nedeni olan davranış(lar):', { b: 1 }); (md.length ? md : ['........................']).forEach(m => Y('• ' + m));
+    const once = davRows16(v.kim).filter(x => x[5].tarih <= v.tarih && ['uyari', 'sozlesme', 'veli', 'veligelmedi'].includes(x[5].tur));
+    if (once.length) { Y('Daha önce yapılan çalışmalar:', { b: 1 }); once.forEach(x => Y(`• ${tTR16(x[5].tarih)} – ${TURAD16[x[5].tur]}`)); }
+    Y('Açıklama / gözlemler:', { b: 1 }); Y(v.aciklama || '................................................................................................');
+    imza([[ogrt, 'Türkçe Öğretmeni'], ['........................', 'Rehber Öğretmen (teslim alan)']]); }
+  if (v.tur === 'sozlesme') { baslik = 'ÖĞRENCİ SÖZLEŞME ÖRNEĞİ';
+    const uy = davRows16(v.kim).filter(x => x[5].tur === 'uyari' && x[5].tarih <= v.tarih).pop();
+    Y('EK-9', { b: 1, r: 1 });
+    Y(`Ben ${ad}; ${uy ? tTR16(uy[5].tarih) : '..../..../........'} tarihinde,`);
+    Y(`Öğretmenim ${ogrt} tarafından uyarıldım.`); Y('Hatalı olduğumu anladım.');
+    Y('Olumsuz davranışlarımın yinelenmesi durumunda uygulanabilecek yaptırımlar konusunda bilgilendirildim.');
+    Y('Aynı tür davranışı bir kez daha yapmayacağıma söz veriyorum.');
+    if (md.length) { Y('Sözleşmeye konu davranış(lar):', { b: 1 }); md.forEach(m => Y('• ' + m)); }
+    T([['Öğrencinin adı soyadı', ad], ['Sınıfı / No', v.sube + ' / ' + v.no], ['Tarih', tTR16(v.tarih)]]);
+    imza([[ad, 'Öğrenci'], [ogrt, 'Türkçe Öğretmeni']]); }
   if (v.tur === 'velidavet') { baslik = 'VELİ DAVET YAZISI';
     Y(`Sayın ${v.veli || 'Veli'},`); Y(`Velisi bulunduğunuz ${v.sube} sınıfı ${v.no} numaralı öğrencimiz ${ad} hakkında görüşmek üzere ${v.randevu ? tTR16(v.randevu) : '..../..../........'} tarihinde saat ${v.rsaat || '........'}'da okulumuza gelmenizi rica ederim.`);
     Y('Gereğini bilgilerinize sunarım.'); imza([[ogrt, 'Türkçe Öğretmeni'], [mud, 'Okul Müdürü']]);
@@ -10619,7 +10656,8 @@ function bel16(r) {
     imza([[ogrt, 'Türkçe Öğretmeni'], ['........................', 'Müdür Yardımcısı'], ['........................', 'Rehber Öğretmen']]); }
   if (v.tur === 'sevk') { baslik = `${okul.toLocaleUpperCase('tr')} MÜDÜRLÜĞÜNE`;
     const olaylar = davRows16(v.kim).filter(x => x[5].tur === 'olay'), tumMd = [...new Set(olaylar.flatMap(x => x[5].maddeler || []))].map(m => MAD16[m] ? MAD16[m].ad : m);
-    Y(`Okulumuz ${v.sube} sınıfı ${v.no} numaralı öğrencisi ${in16(ad)} aşağıda belirtilen olumsuz davranışları, Millî Eğitim Bakanlığı Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliğinin 54. maddesinde belirtilen uyarma sürecine rağmen devam etmektedir. Öğrencinin durumunun Öğrenci Davranışlarını Değerlendirme Kurulunda görüşülmesi için gereğini arz ederim.`);
+    const yapilan = ['uyari', 'sozlesme', 'veli', 'veligelmedi', 'rehber'].filter(t => davRows16(v.kim).some(x => x[5].tur === t)).map(t => ({ uyari: 'sözlü uyarı', sozlesme: 'öğrenci sözleşmesi', veli: 'veli görüşmesi', veligelmedi: 'veli daveti', rehber: 'rehberlik servisine yönlendirme' }[t]));
+    Y(`Okulumuz ${v.sube} sınıfı ${v.no} numaralı öğrencisi ${ad} hakkında olumsuz davranışları nedeniyle ${yapilan.length ? yapilan.join(', ') + ' aşamaları uygulanmış' : 'gerekli uyarılar yapılmış'}; ancak öğrenci olumsuz davranışlarını sürdürmektedir. Öğrencinin Öğrenci Davranışlarını Değerlendirme Kuruluna sevkini arz ederim. (Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği md. 54/3)`);
     Y(tTR16(v.tarih), { r: 1 }); imza([[ogrt, 'Türkçe Öğretmeni']]);
     Y('ÖĞRETMEN RAPORU', { b: 1, c: 1, sz: 24 }); T(kim);
     Y('Tekrarlanan olumsuz davranışlar:', { b: 1 }); tumMd.forEach(m => Y('• ' + m));
@@ -10688,7 +10726,9 @@ document.addEventListener('click', async ev => {
   ev.preventDefault();
   if (a === 'ac') { V16.kim = x; V16.form = null; V16.belge = null; V16.msj = ''; }
   else if (a === 'geri') { V16.kim = null; V16.msj = ''; }
-  else if (a === 'yeni') { const d = durum16(V16.kim), son = davRows16(V16.kim).filter(r => r[5].tur === 'olay').at(-1); V16.form = { tur: x, tarih: bugun16(), maddeler: x === 'olay' ? [] : son ? son[5].maddeler : [] }; V16.msj = ''; if (x !== 'olay' && x !== 'odul' && x !== 'not' && !son && x !== 'sevk') V16.msj = d.olay ? '' : 'İpucu: önce bir olay kaydı oluşturursanız belgede davranışlar kendiliğinden yer alır.'; }
+  else if (a === 'yeni') { const d = durum16(V16.kim), son = davRows16(V16.kim).filter(r => ['olay', 'uyari', 'sozlesme', 'rehber'].includes(r[5].tur) && (r[5].maddeler || []).length).at(-1); V16.form = { tur: x, tarih: bugun16(), maddeler: x === 'olay' ? [] : son ? son[5].maddeler : [] }; V16.msj = ''; if (x !== 'olay' && x !== 'odul' && x !== 'not' && !son && x !== 'sevk') V16.msj = d.olay ? '' : 'İpucu: önce bir olay kaydı oluşturursanız belgede davranışlar kendiliğinden yer alır.'; }
+  else if (a === 'tekrar') { const [kim, md, tur, col, tar] = x.split('|'), tl = tar.split(',').map(tTR16).join(', ');
+    V16.kim = kim; V16.belge = null; S.sekme = 'dav'; V16.form = { tur, tarih: bugun16(), maddeler: [md], aciklama: `Ders çizelgesine göre “${col}” davranışı ${tl} ${tar.includes(',') ? 'tarihlerinde' : 'tarihinde'} tekrarlanmıştır.` }; V16.msj = ''; }
   else if (a === 'iptal') { V16.form = null; V16.msj = ''; }
   else if (a === 'ekle') { formOku16(); V16.form.aciklama = (V16.form.aciklama ? V16.form.aciklama + ' ' : '') + x; }
   else if (a === 'kaydet') return kaydet16();
