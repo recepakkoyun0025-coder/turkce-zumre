@@ -779,6 +779,7 @@ tr.yp19>td{background:#fbfcff;padding:10px 12px}.dp19{display:grid;gap:8px}
 .ol15{display:block;font-weight:600;color:#1f7a4d;font-size:11px;line-height:1.25;margin-top:2px}
 tr.pasif21 td{opacity:.55}
 .cift15 .s15n{padding:2px 4px;border-radius:8px;background:#fdf0ee}.cift15 .s15p{padding:2px 4px;border-radius:8px;background:#e9f6ee;display:flex;align-items:center;gap:2px;font-size:12px}
+.yon24{display:flex;gap:12px;align-items:center;border:2px solid #2d3a8c;background:#f5f6fd}.yon24>span{font-size:28px}.yon24>div{flex:1}.yon24 small{display:block;color:#4d5470}.uz24{color:#b3261e;font-weight:700}
 
 .nav22{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.nav22 button{border:1.5px solid #cfe3d6;background:#f4fbf6;border-radius:10px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}.nav22 button.on{background:#1f7a4d;border-color:#1f7a4d;color:#fff;font-weight:700}
 .agac22{display:flex;gap:14px;align-items:center}.agacik22{font-size:48px;line-height:1}.agac22>div:last-child{flex:1}
@@ -15568,6 +15569,121 @@ Anlama düzeyleri: sözcük – çıkarım – eleştirel – yaratıcı.`,
 İyi bir yazı: açık fikir, düzenli yapı, doğru sözcük, akıcı cümle, kurallara uygun yazım.`,
   kaynak: ['Flower ve Hayes, A Cognitive Process Theory of Writing', 'Culham, 6+1 Traits of Writing', 'Graham ve Perin, Writing Next', 'Akyol, Türkçe Öğretim Yöntemleri', 'MEB, Ortaokul Türkçe Dersi Öğretim Programı (2026)'] }
 );
+
+/* ===================== v24 ÖĞRETMEN: 🧭 Rehberlik servisine yönlendirme (okul RS formu, otomatik doldurma) =====================
+   Okul rehberlik servisinin Google Formu: alanlar panel verisinden (risk haritası, görüşmeler, davranış kayıtları, tedbirler, görevler) hazırlanır,
+   öğretmen düzeltir, form önceden doldurulmuş olarak açılır; gönderimi öğretmen yapar. Kayıt: 'ryon' (sube = rehberlik şubesi). */
+const RS24 = { url: 'https://docs.google.com/forms/d/e/1FAIpQLScua8iLYTmPvCeb18b2prUYGbl86He_EQeNjcergDJJZxaJWw/viewform',
+  sinif: 'entry.1928756545', ad: 'entry.1313768075', neden: 'entry.851623051', gozlem: 'entry.1234629108', calisma: 'entry.44381582', ogretmen: 'entry.462926660' };
+const V24 = { kim: null, F: null, msj: '' };
+const SINIR24 = 900;
+const sinif24 = s => String(s || '').replace(/^(\d)([A-ZÇĞİÖŞÜ])$/, '$1-$2');
+const kisa24 = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+function veri24(kim) {
+  const o = ogrler17().find(x => x[0] === kim), d = durum17(kim), R = d.R || {};
+  const gor = (typeof rhk18 === 'function' ? rhk18('gorusme') : []).filter(r => r[5].kim === kim).map(r => r[5]).sort((a, b) => String(a.tarih).localeCompare(String(b.tarih)));
+  const dav = (typeof davRows16 === 'function' ? davRows16(kim) : []).map(r => r[5]);
+  const ted = (d.ks || []).map(k => [k, (R.ted || {})[k]]).filter(([, t]) => t && t.ok);
+  const gorev = mfRows().filter(r => (r[1] === 'agorev' && r[5] && (r[5].hedef || []).includes(kim)) || (r[1] === 'gorev21' && r[5] && r[5].kim === kim)).map(r => r[5]);
+  let cz = []; try { const bas = new Date(Date.now() - 56 * 864e5).toISOString().slice(0, 10), x = (davSayim21(o[1], bas) || {})[o[2]] || {}; cz = Object.entries(x).filter(([, v]) => v && typeof v === 'object' && v.net > 0).sort((a, b) => b[1].net - a[1].net).slice(0, 4).map(([k, v]) => `${k} (${v.net} kez)`); } catch (e) {}
+  let destek = []; try { if (typeof profil22 === 'function') destek = profil22(o).destek || []; } catch (e) {}
+  return { o, d, R, gor, dav, ted, gorev, cz, destek };
+}
+function oner24(kim) {
+  const V = veri24(kim), { d, R, gor, dav, ted, gorev, cz, destek } = V;
+  const konu = new Set(); gor.forEach(g => (g.konular || []).forEach(k => konu.add(k)));
+  if (dav.some(x => ['olay', 'uyari'].includes(x.tur))) konu.add('Davranış');
+  const nedenSec = (d.ks || []).map(k => 'r' + k).concat([...konu].map(k => 'k' + k));
+  return { V, nedenSec, gozlemSec: [], calismaSec: [] };
+}
+function nedenMetin24(F, V) {
+  const r = F.nedenSec.filter(x => x[0] === 'r').map(x => RAD17[+x.slice(1)] || RISK17.find(y => String(y[0]) === x.slice(1))?.[1]).filter(Boolean);
+  const k = F.nedenSec.filter(x => x[0] === 'k').map(x => x.slice(1).toLocaleLowerCase('tr-TR'));
+  const p = [];
+  if (k.length) p.push(`Öğrenci ${k.join(', ')} konularında rehberlik desteğine ihtiyaç duymaktadır.`);
+  if (r.length) p.push(`Sınıf risk haritasında işaretlenen durumlar: ${r.join('; ')}.`);
+  if (F.nedenEk) p.push(F.nedenEk);
+  return p.join(' ');
+}
+function gozlemMetin24(V) {
+  const p = [];
+  if (V.cz.length) p.push(`Sınıf içi gözlem çizelgelerinde son iki ayda öne çıkan davranışlar: ${V.cz.join(', ')}.`);
+  const olay = V.dav.filter(x => ['olay', 'uyari'].includes(x.tur)).slice(-3);
+  olay.forEach(x => p.push(`${tr18(x.tarih)}: ${kisa24([(x.maddeler || []).join(', '), x.aciklama].filter(Boolean).join(' – '), 160)}`));
+  if (V.destek.length) p.push(`Desteklenmesi gereken alanlar: ${V.destek.slice(0, 3).join('; ')}.`);
+  V.gor.filter(g => g.ozet).slice(-2).forEach(g => p.push(`${tr18(g.tarih)} görüşmesinde: ${kisa24(g.ozet, 200)}`));
+  if (V.R.not) p.push(kisa24(V.R.not, 200));
+  return p.join('\n');
+}
+function calismaMetin24(V) {
+  const p = [];
+  V.gor.forEach(g => p.push(`${tr18(g.tarih)} – ${g.kimle || 'Öğrenci'} ile görüşme${(g.konular || []).length ? ' (' + g.konular.join(', ') + ')' : ''}${g.karar ? ': ' + kisa24(g.karar, 140) : ''}`));
+  V.dav.filter(x => ['veli', 'velidavet', 'uyari', 'sozlesme'].includes(x.tur)).forEach(x => p.push(`${tr18(x.tarih)} – ${({ veli: 'Veli görüşmesi', velidavet: 'Veli okula davet edildi', uyari: 'Sözlü uyarı', sozlesme: 'Davranış sözleşmesi' })[x.tur]}${x.aciklama ? ': ' + kisa24(x.aciklama, 120) : ''}`));
+  V.ted.forEach(([k, t]) => p.push(`Tedbir (${RAD17[k] || 'madde ' + k}): ${kisa24(t.not || t.metin || 'uygulandı', 120)}`));
+  V.gorev.slice(-3).forEach(g => p.push(`Sorumluluk görevi verildi: ${g.baslik || g.ad || ''}`));
+  return p.join('\n');
+}
+function yeni24(kim) {
+  const s = oner24(kim), V = s.V, F = { nedenSec: s.nedenSec, nedenEk: '' };
+  F.neden = nedenMetin24(F, V); F.gozlem = gozlemMetin24(V); F.calisma = calismaMetin24(V);
+  F.ogretmen = (mfAyar().ogretmen || '').trim();
+  V24.kim = kim; V24.F = F; V24.msj = '';
+}
+function url24(F, o) {
+  const q = new URLSearchParams({ usp: 'pp_url' });
+  q.set(RS24.sinif, sinif24(o[1])); q.set(RS24.ad, o[3] + ' ' + o[4]);
+  q.set(RS24.neden, F.neden); q.set(RS24.gozlem, F.gozlem); q.set(RS24.calisma, F.calisma); q.set(RS24.ogretmen, F.ogretmen);
+  return RS24.url + '?' + q.toString();
+}
+function yonEkran24() {
+  const kim = V24.kim, o = ogrler17().find(x => x[0] === kim); if (!o) { V24.kim = null; return ''; }
+  const F = V24.F, V = veri24(kim);
+  const secenek = (V.d.ks || []).map(k => ['r' + k, `${k}. ${RAD17[k] || ''}`]).concat(KONU18.map(k => ['k' + k, k]));
+  const say = t => `<small class="${t.length > SINIR24 ? 'uz24' : 'note'}">${t.length}/${SINIR24}</small>`;
+  const ta = (k, et, ip) => `<label class="s18">${et} ${say(F[k] || '')}<textarea rows="5" data-y24="${k}">${esc(F[k] || '')}</textarea>${ip ? `<small class="note">${ip}</small>` : ''}<button class="link" data-y24b="kopya:${k}">Kopyala</button></label>`;
+  const gecmis = mfRows().filter(r => r[1] === 'ryon' && r[5] && r[5].kim === kim).sort((a, b) => String(b[5].tarih).localeCompare(String(a[5].tarih)));
+  return `<div class="card"><div class="olc11b"><button class="link" data-y24b="geri">← ${esc(o[3] + ' ' + o[4])}</button><b>🧭 Rehberlik servisine yönlendirme</b></div>
+    <p class="note">Okul rehberlik servisinin "Öğrenci Yönlendirme Formu" bu bilgilerle dolu olarak açılır. Metinler panelinizdeki risk haritası, görüşme, davranış ve tedbir kayıtlarından hazırlandı; gözden geçirip düzeltin. Formu gönderme işini siz yaparsınız.</p>
+    <table class="ytab"><tbody><tr><th>Sınıfı</th><td>${esc(sinif24(o[1]))}</td></tr><tr><th>Adı soyadı</th><td>${esc(o[3] + ' ' + o[4])}</td></tr></tbody></table>
+    <div class="s18">Yönlendirme nedeni (seçin)<div class="sec18">${secenek.map(([k, ad]) => `<label><input type="checkbox" data-y24s="${esc(k)}" ${F.nedenSec.includes(k) ? 'checked' : ''}> ${esc(ad)}</label>`).join('')}</div></div>
+    ${ta('neden', 'Öğrencinin rehberlik servisine yönlendirilme nedeni', 'Seçtikleriniz bu metni yeniden oluşturur; sonra elle düzeltebilirsiniz.')}
+    ${ta('gozlem', 'Öğrenci ile ilgili gözlem, düşünceler ve edinilen bilgiler')}
+    ${ta('calisma', 'Yönlendirmeye neden olan durumla ilgili yapılan çalışmalar')}
+    <label class="s18">Yönlendirmeyi yapan öğretmenin adı soyadı<input type="text" data-y24="ogretmen" value="${esc(F.ogretmen)}"></label>
+    ${V24.msj ? `<p class="note">${esc(V24.msj)}</p>` : ''}
+    <div class="bar-row"><button class="btn blue" data-y24b="ac">📝 Formu doldurulmuş aç</button><button class="btn alt sm" data-y24b="bos">Formu boş aç</button></div>
+    <p class="note">Bir alan boşsa formda zorunlu olduğu için doldurmanız istenir. Formu gönderdikten sonra bu sayfaya dönüp "Gönderdim" diyerek kaydı dosyanıza işleyin.</p>
+    <div class="bar-row"><button class="btn alt sm" data-y24b="kaydet">✅ Gönderdim, dosyaya kaydet</button></div></div>
+    ${gecmis.length ? `<div class="card"><h3>Önceki yönlendirmeler</h3><table class="ytab"><tbody>${gecmis.map(r => `<tr><td>${tr18(r[5].tarih)}</td><td>${esc(kisa24(r[5].neden, 160))}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+}
+/* öğrenci rehberlik sayfasına düğme */
+const _ogrEkran24 = ogrEkran17;
+ogrEkran17 = function () {
+  const h = _ogrEkran24(), kim = V17.kim, n = mfRows().filter(r => r[1] === 'ryon' && r[5] && r[5].kim === kim).length;
+  const kart = `<div class="card yon24"><span>🧭</span><div><b>Rehberlik servisine yönlendir</b><small>Okulun yönlendirme formu bu öğrencinin kayıtlarıyla doldurulmuş olarak açılır.${n ? ` Daha önce ${n} kez yönlendirildi.` : ''}</small></div><button class="btn blue sm" data-y24b="ac24:${esc(kim)}">Yönlendir</button></div>`;
+  const i = h.indexOf('<div class="card"><h3 style="margin-top:0">');
+  return i > 0 ? h.slice(0, i) + kart + h.slice(i) : h + kart;
+};
+const _rehber24 = EKRAN11.rehber;
+EKRAN11.rehber = function () { if (V24.kim) return nav18() + yonEkran24(); return _rehber24(); };
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-y24b]'); if (!b) return; ev.preventDefault();
+  const [a, x] = b.dataset.y24b.split(/:(.*)/s), o = V24.kim && ogrler17().find(y => y[0] === V24.kim);
+  if (a === 'ac24') { yeni24(x); window.scrollTo(0, 0); }
+  else if (a === 'geri') { V17.kim = V24.kim; V24.kim = null; }
+  else if (a === 'kopya') { const t = V24.F[x] || ''; try { await navigator.clipboard.writeText(t); b.textContent = 'Kopyalandı ✓'; } catch (e) {} return; }
+  else if (a === 'bos') { window.open(RS24.url, '_blank', 'noopener'); return; }
+  else if (a === 'ac') {
+    const F = V24.F, eksik = [['neden', 'Yönlendirme nedeni'], ['gozlem', 'Gözlemler'], ['calisma', 'Yapılan çalışmalar'], ['ogretmen', 'Öğretmen adı']].filter(([k]) => !String(F[k] || '').trim()).map(([, ad]) => ad);
+    const uzun = ['neden', 'gozlem', 'calisma'].some(k => (F[k] || '').length > SINIR24);
+    V24.msj = (eksik.length ? `Boş alanlar: ${eksik.join(', ')}. Formda bunları doldurmanız gerekecek. ` : '') + (uzun ? `Bazı metinler ${SINIR24} karakterden uzun; form adresi çok uzarsa açılmayabilir. Gerekirse kısaltın ya da "Kopyala" ile yapıştırın.` : 'Form yeni sekmede açıldı.');
+    window.open(url24(F, o), '_blank', 'noopener');
+  }
+  else if (a === 'kaydet') { const F = V24.F; if (!String(F.neden || '').trim()) { V24.msj = 'Kaydetmeden önce yönlendirme nedenini yazın.'; return mfTazele11(); } await mfKaydet('ryon', 'y' + Date.now().toString(36), { kim: V24.kim, sube: o[1], tarih: g18(Date.now()), neden: F.neden, gozlem: F.gozlem, calisma: F.calisma }, 'Yönlendirme dosyaya kaydedildi.'); V24.msj = 'Yönlendirme öğrencinin dosyasına kaydedildi.'; }
+  mfTazele11();
+});
+document.addEventListener('input', ev => { const t = ev.target; if (t.dataset && t.dataset.y24 && V24.F) { V24.F[t.dataset.y24] = t.value; const s = t.closest('label') && t.closest('label').querySelector('small'); if (s && t.tagName === 'TEXTAREA') { s.textContent = t.value.length + '/' + SINIR24; s.className = t.value.length > SINIR24 ? 'uz24' : 'note'; } } });
+document.addEventListener('change', ev => { const t = ev.target; if (t.dataset && t.dataset.y24s && V24.F) { const F = V24.F, k = t.dataset.y24s; F.nedenSec = F.nedenSec.filter(z => z !== k).concat(t.checked ? [k] : []); F.neden = nedenMetin24(F, veri24(V24.kim)); mfTazele11(); } });
 
 
 /* ---------- Olaylar ---------- */
