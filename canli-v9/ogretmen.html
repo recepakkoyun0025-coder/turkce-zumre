@@ -803,6 +803,7 @@ tr.pasif21 td{opacity:.55}
 .k23tab .simdi{background:#fff6df}.k23def{background:#fffdf3;border:1.5px dashed #e0c36a;border-radius:12px;padding:10px 14px;margin:18px 0}
 @media print{.nav11,.nav18,.k23sayfa .olc11b,.k23sayfa .bar-row,.k23def button{display:none!important}}
 .k23ch{display:flex;gap:6px;align-items:center;font-size:14px;white-space:nowrap}
+.ka25{margin-top:14px;border:2px solid #2d3a8c;border-radius:12px;padding:8px 12px;background:#fff}.ka25>summary{cursor:pointer;font-size:15px}.kb25{border-top:1px solid #e6e8f2;padding:6px 0}.kb25>summary{cursor:pointer;font-weight:700;color:#2d3a8c}
 
 
 </style>
@@ -12383,7 +12384,8 @@ const DURUM23 = { a: ['Bu kademenin konusu', 'k23a'], t: ['Tekrar ve derinleşti
 const V23 = { kad: null, id: null, ara: '', yalniz: true };
 const kad23 = () => V23.kad || (['5', '6', '7', '8'].includes(String(SINIF)) ? String(SINIF) : '6');
 const bic23 = s => esc(String(s || '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(\/"'«“:;,—–])_([^_\n]+?)_/g, '$1<i>$2</i>');
-const par23 = s => String(s || '').split(/\n\s*\n/).map(p => p.trim() ? (/^- /m.test(p) ? `<ul>${p.split('\n').filter(x => x.trim()).map(x => `<li>${bic23(x.replace(/^- /, ''))}</li>`).join('')}</ul>` : `<p>${bic23(p).replace(/\n/g, '<br>')}</p>`) : '').join('');
+const par23 = s => String(s || '').split(/\n\s*\n/).map(p => { if (!p.trim()) return ''; let o = '', ul = [], tx = []; const fl = () => { if (tx.length) { o += `<p>${tx.map(bic23).join('<br>')}</p>`; tx = []; } if (ul.length) { o += `<ul>${ul.map(x => `<li>${bic23(x)}</li>`).join('')}</ul>`; ul = []; } };
+  p.split('\n').forEach(l => { if (!l.trim()) return; if (/^- /.test(l)) { if (tx.length) fl(); ul.push(l.replace(/^- /, '')); } else { if (ul.length) fl(); tx.push(l); } }); fl(); return o; }).join('');
 const lis23 = a => a && a.length ? `<ul>${a.map(x => `<li>${bic23(x)}</li>`).join('')}</ul>` : '';
 const dz23 = (k, kad) => (k.kad && k.kad[kad]) || ['', ''];
 SEKME11.splice(Math.max(SEKME11.findIndex(s => s[0] === 'yplan') + 1, 0), 0, ['konu23', '📚 Konu anlatımı']);
@@ -14072,6 +14074,298 @@ document.addEventListener('click', async ev => {
 });
 document.addEventListener('input', ev => { const t = ev.target; if (t.dataset && t.dataset.y24 && V24.F) { V24.F[t.dataset.y24] = t.value; const s = t.closest('label') && t.closest('label').querySelector('small'); if (s && t.tagName === 'TEXTAREA') { s.textContent = t.value.length + '/' + SINIR24; s.className = t.value.length > SINIR24 ? 'uz24' : 'note'; } } });
 document.addEventListener('change', ev => { const t = ev.target; if (t.dataset && t.dataset.y24s && V24.F) { const F = V24.F, k = t.dataset.y24s; F.nedenSec = F.nedenSec.filter(z => z !== k).concat(t.checked ? [k] : []); F.neden = nedenMetin24(F, veri24(V24.kim)); mfTazele11(); } });
+
+/* DERS6: 6. sınıf ders kitabı (1. kitap) metin bazında öğretmen konu anlatımı. Anahtar: yıllık plandaki metin adı. */
+window.DERS6 = window.DERS6 || {}; var DERS6 = window.DERS6;
+DERS6['Ova Çocuk'] = {
+  tema: '3. Tema: Farklı Dünyalar', sayfa: '116-129', tur: 'Şiir', yazar: 'Fazıl Hüsnü Dağlarca',
+  bolum: [
+['Temaya giriş (s. 117)', `Tema, farklı ülkelerin yaşayışını, görgü kurallarını, el sanatlarını, mutfak kültürünü, giyim kuşamını ve halk danslarını tanıtarak öğrencide **merak, empati ve açık fikirlilik** geliştirmeyi amaçlar. Kitabın temaya verdiği anahtar kavramlar, temanın dil ve beceri hedeflerini de gösterir: _çıkarım, karşılaştırma, tartışma, görsel okuma, düşünceyi geliştirme yolları, çoklu ortam ögeleri, yorumlama, sınıflandırma, yaratıcılık._
+
+Temanın metinleri: **Ova Çocuk** (şiir), **Mısır - İspanya - Norveç**, **Çocuklar Neredeyse Okulları Orada** (dinleme/izleme), **Ay Avcısı Eskimolar**, **Gelin "Türk Dünyasını" Keşfedelim** (Okumak Gibisi Yok!).
+
+Temaya girerken öğrencilere şu çerçeve verilebilir: Farklı kültürleri tanımak, kendi kültürümüzü daha iyi anlamamızı sağlar. Bir toplumun coğrafyası (ovası, denizi, iklimi) onun yemeğini, oyununu, ulaşımını, giyimini ve hatta sanatını biçimlendirir. Bu temada her metinde "Bu insanlar nasıl yaşıyor, neden böyle yaşıyor, bizimle benzer ve farklı yönleri neler?" sorularını soracağız.`],
+['Haydi, başlayalım! (s. 118) ve cevapları', `**1. soru:** Uçsuz bucaksız yeşil ovalardan oluşan bir ülkede çocukların oyunları, yemekleri ve ulaşımı nasıl etkilenir?
+- Oyunlar: Açık alanda koşma, top, uçurtma, bisiklet gibi geniş alan isteyen oyunlar yaygınlaşır.
+- Yemekler: Ova hayvancılığa ve tarıma elverişli olduğu için süt, peynir, tereyağı, et ve tahıl ürünleri öne çıkar. (Şiirdeki "Bir elleri süt / Bir elleri peynir" dizeleri bu durumu anlatır.)
+- Ulaşım: Yokuş olmadığı için bisiklet yaygınlaşır; düz arazide yol ve demir yolu yapımı kolaydır.
+
+**2. soru (İsim-şehir, "d" harfi):** İsim: Deniz, Defne, Duygu · Ülke: Danimarka · Bitki: defne, dut, dereotu · Hayvan: dana, deve, doğan · Eşya: dolap, defter, davul.
+
+**3. soru:** Hiç dağı olmayan, her yerin denize en fazla 52 km uzaklıkta olduğu ülke **Danimarka**dır. Danimarka, Kuzey Avrupa'da, Jutland (Yutland) Yarımadası ve çevresindeki yüzlerce adadan oluşur; başkenti Kopenhag'dır. En yüksek noktası yalnızca 170 metre kadardır. Bu yüzden dünyanın en düz ülkelerinden biri sayılır.`],
+['Metin: "Ova Çocuk" (s. 118)', `**Şair:** Fazıl Hüsnü Dağlarca (1914, İstanbul - 2008, İstanbul). Cumhuriyet dönemi Türk şiirinin en üretken ve en özgün şairlerinden biridir. Askerî okulları bitirip uzun yıllar subaylık yaptı, sonra memurluğa geçti. İlk şiir kitabı _Havaya Çizilen Dünya_ (1935); öteki önemli eserlerinden bazıları _Çocuk ve Allah_ (1940), _Çakırın Destanı_ (1945), _Üç Şehitler Destanı_ (1949). Şiirlerinde çocuk, doğa, vatan, insan ve evren temalarını yoğun ve özgün imgelerle işler; çocuklar için de çok sayıda şiir yazmıştır. "Ova Çocuk" bu çocuk şiirlerinin sade, ritmik ve imge yüklü dilini yansıtır.
+
+**Türü:** Şiir (lirik, çocuk şiiri).
+**Konusu:** Danimarkalı çocukların ovalarda, denizlerde, adalarda; hayvanlarla, doğayla iç içe, bolluk içinde ve mutlu yaşaması.
+**Ana duygu / tema:** Mutluluk, doğayla uyum, bolluk ve bereket; farklı ülkelerin çocuklarına duyulan sevgi ve onlarla dostluk ("Hepsi çağırır bizi").
+
+**Dörtlüklerin anlamı:**
+- 1. dörtlük: Danimarkalı çocuklar çok mutludur; şehirlerden çok ovaları severler. Elleri süt ve peynirle doludur, yani bolluk içindedirler.
+- 2. dörtlük: Çocuklar adalar arasında denizlerle gülerek oynar. Danimarka'nın bir adalar ülkesi olduğuna gönderme yapılır.
+- 3. dörtlük: Kuzey Yıldızı onların "yakınlarından geçer". Danimarka kuzeyde olduğu için Kuzey Yıldızı gökyüzünde daha yüksekte görünür; şair bu bilgiyi çocukların gökyüzüyle iç içe yaşadığı bir imgeye dönüştürür.
+- 4. dörtlük: Çocuklar yemyeşil düzlüklerde koyunlarla, ineklerle oynar; hayvancılık ve ova yaşamı anlatılır.
+- 5. dörtlük: Danimarkalı çocukların hepsi bizi (okuru, Türk çocuklarını) çağırır; şiir dostluk ve paylaşma çağrısıyla biter.
+
+**İmge ve anlatım:** "Bir elleri süt / Bir elleri peynir" dizeleri gerçek anlamda değil, **mecaz** anlamda kullanılmıştır: Danimarka'nın süt ürünleriyle ünlü olmasını ve çocukların bolluk içinde yaşamasını anlatır. "Kuzey yıldızı yakınlarından geçer onların" dizesinde gerçekte imkânsız bir durum anlatılarak çocukların gökyüzüne ne kadar yakın yaşadığı vurgulanır; bu, **abartma** (mübalağa) niteliği taşıyan bir imgedir. "Yemyeşil" sözcüğü **pekiştirmeli sıfattır** (yeşil → yem-yeşil).
+
+**Doğrusunu Bilelim kutusu:** Kitap, şiirin yazımında orijinaline bağlı kalındığını, günümüz kurallarına göre "kuzey yıldızı" ifadesinin **Kuzey Yıldızı** biçiminde büyük harfle yazılması gerektiğini belirtir. Gerekçe: Gök cisimlerinin özel adları büyük harfle başlar (Kuzey Yıldızı, Samanyolu, Merkür).`],
+['Şiirin biçim özellikleri: konu anlatımı (1. Anlayalım)', `Şiir, duygu, düşünce ve hayallerin **ahenkli, yoğun ve imgeli** bir dille anlatıldığı edebî türdür. Şiiri öteki metinlerden ayıran biçim özellikleri şunlardır:
+
+**Dize (mısra):** Şiirin her bir satırıdır. "Ova Çocuk" şiirinde 20 dize vardır.
+
+**Dörtlük (kıta, bent):** Şiiri oluşturan dize gruplarının her biridir. Dört dizeden oluşan bölüme **dörtlük** denir. İki dizeli bölüme **beyit**, üç dizeli bölüme **üçlük** denir. "Ova Çocuk" 5 dörtlükten oluşur.
+
+**Ölçü:** Dizelerdeki hece sayılarının eşit olması **hece ölçüsüdür**. "Ova Çocuk"ta dizelerin hece sayıları birbirine **eşit değildir** (ör. "Bir elleri süt" 5 hece, "Ovaları severler kentlerden çok" 11 hece). Bu tür şiirlere **serbest ölçülü şiir** denir.
+
+**Ahenk:** Şiirdeki ses uyumu ve müzikalitedir. Ahenk; uyak (kafiye), redif, ses tekrarları, sözcük ve dize tekrarları, nakarat ve ritimle sağlanır. "Ova Çocuk"ta ahenk, her dörtlüğün sonunda tekrarlanan **"Bir elleri süt / Bir elleri peynir"** dizeleriyle sağlanmıştır. Bir şiirde bölüm sonlarında aynen tekrarlanan dizelere **nakarat** denir. Nakarat hem ritim oluşturur hem de şiirin ana duygusunu pekiştirir.
+
+**Biçim ve içerik ilişkisi:** Nakaratın her dörtlükte tekrarlanması, şiirde anlatılan **bolluk ve bereket** kavramlarını pekiştirir. Okur her dörtlükte aynı görüntüyle (süt, peynir) karşılaşınca, bu bolluğun Danimarkalı çocukların hayatının sürekli bir parçası olduğunu hisseder.
+
+**1. Anlayalım cevapları:**
+- a) Metin **şiir** türünde yazılmıştır. Metnin her bir satırının adına **dize (mısra)** denir. Metin **yirmi** mısradan oluşmuştur. Metni oluşturan bölümlerin her birine **dörtlük (kıta)** denir. Metin **beş** dörtlükten oluşmuştur. Mısralardaki hece sayıları birbirine **eşit** değildir. Metinde ahenk, bölüm sonlarındaki **tekrar** ile sağlanmıştır.
+- b) Şiirde her **dörtlüğün** sonunda tekrarlanan ifadeler şiirde anlatılan **bolluk** ve **bereket** kavramlarını pekiştirmiştir.`],
+['Görsel okuma (2. Anlayalım)', `Görsel okuma, bir fotoğraf, resim, harita, grafik ya da afişteki bilgileri ve iletiyi anlamlandırmaktır. Görsel okurken şu sorular sorulur: Görselde neler var (kişiler, yer, nesneler, renkler)? Görsel hangi duyguyu uyandırıyor? Görsel metinle nasıl bir ilişki içinde: metni destekliyor mu, tek başına yeni bir anlam mı taşıyor?
+
+**Cevap önerisi (a):** Görselde yeşil ovalar, deniz, bisikletler, rüzgâr türbinleri ya da renkli evler gibi unsurlar varsa öğrenciler Danimarka'da insanların doğayla iç içe yaşadığını, ulaşımda bisikletin yaygın olduğunu, enerjinin rüzgârdan elde edildiğini çıkarabilir.
+
+**(b) Simge önerileri:** süt şişesi, peynir dilimi, inek, koyun, yıldız (Kuzey Yıldızı), ada, gülen çocuk yüzü. Öğrenci simgeyi seçerken şiirdeki hangi dizeye dayandığını söylemelidir.`],
+['Düşünceyi geliştirme yolları: konu anlatımı (3. Anlayalım: "Kuzey Yıldızı")', `Yazar ya da konuşmacı, bir düşünceyi açıklamak, okuru inandırmak ve anlatımı güçlendirmek için bazı yollara başvurur. Bunlara **düşünceyi geliştirme yolları** denir. Ortaokulda öğretilen başlıcaları şunlardır:
+
+**1. Tanımlama:** Bir varlığın, kavramın ya da durumun ne olduğunu, temel özelliklerini belirterek açıklamaktır. "... nedir?" sorusunun cevabıdır. Tanım cümleleri çoğunlukla "... -dır", "... denir", "... adı verilir" yapılarıyla kurulur. Örnek: _"Kuzey Yıldızı, denizcilerin ve gezginlerin yönlerini bulmak için kullandıkları bir gök cismidir."_
+
+**2. Örneklendirme:** Soyut ya da genel bir düşünceyi somut bir örnekle açıklamaktır. "Örneğin, mesela, sözgelimi" gibi ifadelerle kurulur.
+
+**3. Karşılaştırma:** İki ya da daha çok varlığın, kavramın benzer ve farklı yönlerini ortaya koymaktır. "Daha, en, -e göre, -e kıyasla, oysa, ise, benzer şekilde" gibi ifadeler kullanılır. Örnek: _"Danimarka gibi kuzey ülkelerinde Kuzey Yıldızı, Türkiye'den baktığımızdaki konumuna kıyasla gökyüzünde çok daha yüksekte yer alır."_
+
+**4. Benzetme:** Bir varlığı ya da durumu, daha iyi anlaşılması için ortak özellik taşıdığı başka bir şeye benzetmektir. "Gibi, kadar, sanki" sözcükleri sık kullanılır. Örnek: _"Çıplak gözle tek bir ışık noktası gibi görsek de..."_ Düşünceyi geliştirme yolu olarak benzetmenin amacı süslemek değil, **anlaşılırlığı artırmaktır**; söz sanatı olan benzetmeden bu yönüyle ayrılır.
+
+**5. Tanık gösterme (alıntı yapma):** Düşünceyi güçlendirmek için o konuda uzman ya da tanınmış birinin sözünü kaynak göstererek aktarmaktır. Atasözleri ve özdeyişler de bu amaçla kullanılabilir.
+
+**6. Sayısal verilerden yararlanma:** Düşünceyi sayı, oran, yüzde, tarih, istatistik gibi verilerle desteklemektir. Sayısal veri, anlatımı nesnel ve inandırıcı kılar. Örnek: _"Kuzey Yıldızı parlaklık sıralamasında 48. sıradadır; bize uzaklığı yaklaşık 430 ışık yılıdır."_
+
+Bir metinde birden çok düşünceyi geliştirme yolu birlikte kullanılabilir; bu tür metinlerin anlatım biçimi çoğunlukla **açıklayıcı** (bilgilendirici) anlatımdır.
+
+**"Kuzey Yıldızı" metni hakkında öğretmene bilgi:** Kuzey Yıldızı (Polaris, Kutup Yıldızı), Küçük Ayı takımyıldızının en parlak yıldızıdır. Dünya'nın dönme ekseninin uzantısına çok yakın bulunduğu için gece boyunca gökyüzünde neredeyse yer değiştirmez; bu nedenle yüzyıllardır kuzey yönünü bulmak için kullanılır. Kuzey Yarım Küre'de bir yerden bakıldığında Kuzey Yıldızı'nın ufuktan yüksekliği, yaklaşık olarak o yerin enlemine eşittir. Bu yüzden kuzeye gidildikçe yıldız daha yüksekte görünür.
+
+**Cevaplar:**
+- b) **Tanımlama, sayısal verilerden yararlanma, karşılaştırma.** Metinde "tek bir ışık noktası gibi" ifadesinde **benzetme** de vardır; öğrenciler işaretlerse gerekçeleriyle kabul edilebilir.
+- c) Kuzey Yıldızı'nın ne olduğu anlatılırken **tanımlama** yapılmıştır. Parlaklığı ve uzaklığından söz edilirken **sayısal verilerden yararlanmaya** başvurulmuştur. Danimarka'da daha yüksekte göründüğü ifade edilirken **karşılaştırma** yapılmıştır.`],
+['Dinleme/izleme: "Kentler ve Gölgeler - Kopenhag" ve biyografi (4. ve 5. Anlayalım)', `İzlenen içerik, Danimarka'nın başkenti Kopenhag ve bu şehirle özdeşleşen masal yazarı **Hans Christian Andersen** üzerinedir. Cevaplar videoya göre işaretlenmelidir; öğretmenin bilmesi gerekenler şunlardır:
+
+**Hans Christian Andersen (1805-1875):** Danimarkalı masal yazarıdır. Odense şehrinde yoksul bir ailede doğdu; babası ayakkabıcı, annesi çamaşırcıydı. Babasını küçük yaşta kaybetti, çocuk yaşta çalışmak zorunda kaldı. 14 yaşında oyuncu ve şarkıcı olma hayaliyle Kopenhag'a gitti. Sahne sanatlarında umduğu başarıyı bulamadı ama pes etmedi; çevresinin desteğiyle okudu ve yazarlığa yöneldi. _Çirkin Ördek Yavrusu, Küçük Deniz Kızı, Kibritçi Kız, Kralın Yeni Giysileri, Kar Kraliçesi, Bezelye Prenses_ gibi masallarıyla dünya edebiyatının en tanınmış masal yazarlarından biri oldu. Kopenhag'daki Küçük Deniz Kızı heykeli onun masalından esinlenmiştir. Andersen'in hayatı, "Çirkin Ördek Yavrusu" masalının kendi hayatını yansıttığı yorumlarına konu olur: Hor görülen bir yavrunun güzel bir kuğuya dönüşmesi gibi, yoksul ve başarısız görülen bir çocuk dünyaca ünlü bir yazara dönüşmüştür.
+
+**Ç maddesi için tartışma ekseni:** Hayal kırıklıkları, kişiyi gerçek yeteneğine yöneltebilir. Andersen sahne sanatçısı olsaydı belki başarılı olurdu, ama masal yazarlığındaki eşsiz yeteneği ortaya çıkmayabilirdi. Ulaşılabilecek yargı örneği: _"Başarısızlıklar bazen insanı asıl yeteneğini keşfetmeye götürür; önemli olan pes etmemektir."_
+
+**Biyografi (yaşam öyküsü) bilgisi:** Bir kişinin hayatının başka biri tarafından, belgelere ve tanıklara dayanarak anlatıldığı metin türüdür. Kişi kendi hayatını anlatırsa **otobiyografi (öz yaşam öyküsü)** olur. İyi bir biyografinin özellikleri:
+- Gerçek bilgilere, belgelere, fotoğraflara dayanır.
+- Olaylar genellikle **kronolojik** (zaman sırasıyla) anlatılır.
+- Kişinin yaşamındaki **dönüm noktalarına** ve karşılaştığı zorluklara yer verilir.
+- Kişinin eserlerinden, sözlerinden alıntılar yapılabilir.
+- Dili açık, akıcı ve nesneldir; yazarın kişisel yorumu sınırlıdır.
+5. Anlayalım'da öğrenciler bu özelliklerden ikisini seçip içeriği bu ölçütlere göre değerlendirir. Değerlendirme cümlesi kalıbı: _"İçerik belirlediğim normlar açısından yeterlidir / kısmen yeterlidir, çünkü..."_`],
+['Sınıflandırma: konu anlatımı (6. Anlayalım)', `**Sınıflandırma (tasnif)**, varlıkları ya da kavramları ortak özelliklerine göre gruplara ayırmaktır. Her sınıflandırmanın bir **ölçütü** vardır. Ölçüt, gruplamanın neye göre yapıldığını gösterir. Doğru bir sınıflandırmada:
+- Tek bir ölçüt kullanılır (renge göre mi, türe göre mi?).
+- Her öge yalnızca bir gruba girer, gruplar birbirine karışmaz.
+- Gruplara ölçütü yansıtan bir ad verilir.
+
+Sınıflandırma dili: _-e göre, -bakımından, ... olarak gruplandırılır, ikiye / üçe ayrılır, türleri, çeşitleri._
+
+**Şiirdeki unsurlar:** Danimarkalı çocuklar, ovalar, kentler, süt, peynir, denizler, adalar, Kuzey Yıldızı, koyunlar, inekler, yemyeşil düzlükler.
+
+**Örnek ölçüt ve tablolar:**
+- _Canlılar / cansızlar:_ çocuklar, koyunlar, inekler / ova, kent, deniz, ada, süt, peynir, yıldız.
+- _Yer bildirenler / yiyecekler / hayvanlar / gök cisimleri:_ ova, kent, deniz, ada, düzlük / süt, peynir / koyun, inek / Kuzey Yıldızı.
+- _Doğal unsurlar / insan yapımı unsurlar:_ ova, deniz, ada, yıldız, hayvanlar / kent, peynir.
+Tablolara ölçütü gösteren adlar verilir: "Hayvanlar", "Yerler", "Yiyecekler"...`],
+['Karşılaştırma metin yapısı (7. Anlayalım: Konya Küflü Peyniri ve Danish Blue)', `**Karşılaştırma-zıtlık metin yapısı**, iki ya da daha fazla konunun benzer ve farklı yönlerini ortaya koyan metin düzenidir. İpucu sözcükler: _benzer şekilde, aynı şekilde, her ikisi de, -e benzer olarak, fakat, ama, oysa, ise, buna karşılık, -den farklı olarak._ Bu yapıyı düzenlemek için **Venn şeması** ya da iki sütunlu karşılaştırma tablosu kullanılır.
+
+**Benzer yönleri:**
+- İkisi de sütten yapılan, içinde mavi-yeşil küf bulunan küflü peynirlerdir.
+- İkisinde de süt mayalanıp pıhtılaştırılır, peynirin suyu süzülür.
+- İkisi de serin ve nemli bir ortamda, aylar süren bir olgunlaştırma döneminden geçer.
+
+**Farklı yönleri:**
+- Süt: Konya küflü peynirinde taze inek ya da koyun sütü; Danish Blue'da tam yağlı, pastörize inek sütü kullanılır.
+- Küfün oluşumu: Konya küflü peynirinde küf **kendiliğinden** oluşur; Danish Blue'da süte **mavi küf kültürü eklenir**.
+- Kap: Konya küflü peyniri geleneksel **deri tulumlara** basılır; Danish Blue **kalıplara** alınır.
+- Ortam ve süre: Konya küflü peyniri mahzen ya da mağaralarda **4-6 ay** bekletilir; Danish Blue %80-90 nem ve 8-10 °C'de **yaklaşık 90 gün** olgunlaştırılır.
+- İşlem: Danish Blue birkaç gün tuzlanır ve küfün içeride gelişmesi için steril iğnelerle delinir; Konya küflü peynirinde bu işlemler yoktur.
+- Saklama: Konya küflü peyniri kese kâğıdına sarılarak saklanır.
+- Genel fark: Konya küflü peyniri **geleneksel**, Danish Blue **endüstriyel ve kontrollü** bir yöntemle üretilir.
+
+**Öğretmene bilgi:** Konya Küflü Peyniri (Konya Küflü Tulum Peyniri), coğrafi işaretle tescilli yöresel bir peynirimizdir. Danish Blue (Danablu) da Danimarka'nın Avrupa'da coğrafi işaretle korunan mavi küflü peyniridir.`],
+['Sebep-sonuç ilişkisi ve "çünkü": konu anlatımı (8. Anlayalım)', `Cümleler arasındaki anlam ilişkilerinden ikisi sık karıştırılır:
+- **Sebep (neden):** Bir olayın ya da durumun ortaya çıkmasına yol açan durumdur. Sebep gerçekleşmiştir ya da gerçektir. "Neden? Niçin?" sorusunun cevabıdır.
+- **Amaç:** Eylemin gerçekleşmesi istenen hedefidir; henüz gerçekleşmemiştir. "Ne için? Ne amaçla?" sorusunun cevabıdır. "-mak için, -mak amacıyla, -sın diye" yapılarıyla kurulur.
+Ayırt etme ölçütü: Cümleye "amacıyla" getirebiliyorsak amaç vardır. "Ders çalışmak için kütüphaneye gitti." → amaç. "Yağmur yağdığı için ıslandı." → sebep.
+
+**"Çünkü" bağlacı:** Kendinden önceki yargının sebebini bildiren cümleyi bağlar. "Çünkü"den önceki bölüm **sonuç**, sonraki bölüm **sebeptir**. "Çünkü" kalıplaşmış bir sözcüktür ve **bitişik yazılır** (ç-ü-n-k-ü). Aynı anlamı veren ifadeler: **zira, -dığı için, -den dolayı, nedeniyle, sebebiyle, -dığından, yüzünden** (yüzünden çoğunlukla olumsuz sonuçlarda kullanılır).
+
+**Anlatım bozukluğu uyarısı:** Sebep bildiren iki ifade aynı cümlede birlikte kullanılmaz: _"Bunun nedeni, ülkenin düz olması **yüzündendir**."_ ya da _"Gelmedi **çünkü** hasta olduğu **için**."_ → gereksiz sözcük kullanımı.
+
+**Cevaplar:**
+- a) **Bir durumun sebebi bildirilmiştir.** (Rüzgâr enerjisinin yaygın olmasının temel nedeni ülkenin düz olması ve rüzgârı kesecek dağların bulunmamasıdır.)
+- b) Örnek: _"Danimarka'da rüzgâr enerjisi yaygındır çünkü ülke çok düzdür ve açık denizden gelen rüzgârı kesecek dağ sırası yoktur. Ulaşımda bisiklet de yaygındır çünkü yollarda yokuş yoktur."_ "Çünkü" kullanıldığında **"temel nedeni ... -dır"** ifadesine gerek kalmaz; çünkü "çünkü" bağlacı sebep anlamını zaten taşır.
+- c) "Türkistan'a gidecek" → **sonuç**; "orayı çok merak ediyor" → **sebep**.
+- ç) Bulmacadaki ifadeler: **zira, için, dolayı, nedeniyle** (kitaptaki bulmacaya göre kontrol ediniz). Örnek cümleler: _Bu akşam erken yatacağım, zira yarın yolculuğa çıkacağız. Yağmur yağdığı için maç ertelendi. Hastalığından dolayı okula gelemedi. Kar nedeniyle yollar kapandı._
+
+**Danimarka hakkında öğretmene bilgi:** Danimarka, elektriğinin önemli bir bölümünü rüzgâr türbinlerinden üreten ülkelerin başında gelir. Başkent Kopenhag, dünyada bisikletin en yaygın kullanıldığı şehirlerden biridir.`],
+['Hazırlıklı konuşma: yemek tarifi anlatma (1. Anlatalım)', `**Hazırlıklı konuşma**, konusu ve amacı önceden belirlenen, plan yapılarak hazırlanan konuşmadır. Bir tarifi anlatmak, **sıralı (kronolojik) yapıda** bir konuşmadır.
+
+**Konuşmanın bölümleri ve kalıp ifadeler:**
+- **Hitap ve selam (giriş):** "Değerli arkadaşlarım, merhaba / Öğretmenim, arkadaşlar, iyi günler."
+- **Konuyu tanıtma:** "Size bugün Danimarka ve Türk mutfağını buluşturan ... adlı yemeğin tarifini anlatacağım."
+- **Malzemeler:** Liste hâlinde sayılır.
+- **Yapılış aşamaları:** Sıralama ifadeleriyle anlatılır: _önce, ilk olarak, ardından, daha sonra, sonra, bu arada, en sonunda._ Tariflerde fiiller genellikle emir (_doğrayın, ekleyin_) ya da geniş zamanla (_doğranır, eklenir_) kullanılır.
+- **Dinleyicinin ilgisini canlı tutma:** "Sizce bu aşamada ne eklemeliyiz?" gibi sorular.
+- **Sonlandırma:** "Beni dinlediğiniz için teşekkür ederim. Sorusu olan arkadaşlarımı dinleyebilirim."
+
+**Örnek tarif (öğrencilere model):** _Dereotlu Patates Salatası_ — Patatesler haşlanır, kabukları soyulup küp küp doğranır. Soğan ince ince doğranır. Yoğurt, dereotu ve karabiberle karıştırılır, patateslerin üzerine dökülür. Yanında çavdar ekmeğiyle servis edilir.
+
+**Öz değerlendirme (yıldızlı çizelge) ölçütleri:** uygun selam, hitap ve sonlandırma; adımları sıralı ve net anlatma; uygun zamanda söz verme; soruları açık, net ve saygılı cevaplama. Çizelgeden sonra öğrenci, güçlü olduğu bölümü, gelişmeye açık bölümü ve bir dahaki konuşmada dikkat edeceklerini yazar.`],
+['Konuşma türleri ve amaçları (2. Anlatalım)', `**Hazırlıksız konuşma:** Önceden plan yapılmadan, o anda gelişen konuşmadır (sohbet, soru cevaplama, tartışmaya katılma).
+**Hazırlıklı konuşma:** Konu, amaç ve plan önceden belirlenir; bilgi toplanır; giriş-gelişme-sonuç düzeni kurulur.
+
+**Konuşma amaçları:**
+- **Bilgi vermek:** Tanımlama, açıklama, örnekleme yapılır (ör. "Renklerin anlamları kültürden kültüre değişir mi?").
+- **Bir olay anlatmak:** Olaylar zaman sırasıyla, kişi-yer-zaman unsurlarıyla anlatılır.
+- **Mizahi konuşma:** Güldürerek düşündürmeyi amaçlar. Bu konuşmada **anı** (yaşanmış olay), **fıkra** (kısa, güldürücü ve düşündürücü olay) ya da **anekdot** (ünlü kişilerin hayatından alınmış kısa, ilginç ve gerçek olay) kullanılır.
+
+**Seçilebilecek konulara örnek düşünceler:** Nasreddin Hoca'nın Mısır piramitlerini ziyaret etmesi (mizahi, olay anlatma) · Keloğlan'ın Japon masal kahramanı olması (yaratıcı konuşma) · başka ülkede yaşamak (karşılaştırma) · renklerin kültürden kültüre farklı anlamlar taşıması (bilgi verme). Örneğin beyaz renk bazı Doğu Asya kültürlerinde yası simgelerken bizim kültürümüzde temizlik ve saflığı simgeler.`],
+['Düşünceyi geliştirme yollarıyla konuşma: kültür unsurlarımız (3. Anlatalım)', `Bu etkinlik, düşünceyi geliştirme yollarının konuşmada bilinçli kullanılmasını ister. Konuşma planı:
+- **Giriş - Tanımlama:** Kültür unsuru nedir? (Ör. _"Türk kahvesi, özel olarak öğütülmüş kahvenin cezvede, telvesiyle birlikte pişirilmesiyle hazırlanan bir içecektir."_)
+- **Gelişme - Karşılaştırma, benzetme, örnekleme:** Başka ülkelerin kahvesiyle karşılaştırma (filtre kahve telvesizdir, Türk kahvesi telvesiyle içilir), bir nesneye benzetme, kullanıldığı ortamlardan örnek verme (kız isteme, misafir ağırlama, fal).
+- **Sonuç - Tanık gösterme:** Bir söz ya da atasözüyle bitirme: _"Bir fincan kahvenin kırk yıl hatırı vardır."_
+
+**Öğretmene bilgi:** Türk kahvesi kültürü ve geleneği, 2013'te UNESCO İnsanlığın Somut Olmayan Kültürel Mirası Temsilî Listesi'ne alınmıştır. "Bir fincan kahvenin kırk yıl hatırı vardır" bir **atasözüdür**. Atasözü söyleyeni belli olmayan, halka mal olmuş sözdür. **Özdeyiş (vecize)** ise söyleyeni belli olan özlü sözdür. Kitap sonuç bölümünde "özdeyiş"ten söz eder; öğrenciler atasözü de kullanabilir, ama ikisinin farkı belirtilmelidir.
+
+Diğer kültür unsurları için kısa bilgiler:
+- **Çay:** Ülkemizde Rize ve Doğu Karadeniz'de yetişir; ince belli bardakta, demlikte demlenerek içilir.
+- **Türk kilimi:** Düz dokuma yaygıdır; motifleri (elibelinde, koçboynuzu, bereket) anlam taşır.
+- **Lokum:** Nişasta ve şekerle yapılan geleneksel tatlı; ikram kültürünün simgesidir.
+- **Nazar boncuğu:** Kötü gözden korunma inancıyla kullanılan mavi cam boncuk.
+- **El öpme:** Büyüklere saygının, özellikle bayramlarda gösterilen bir ifadesidir.`],
+['Yaratıcı yazma (4. Anlatalım)', `Öğrenciler gerçek ya da hayalî bir yerde yaşayan bir karakter yaratır ve yazıyı şiir, hikâye, mektup ya da kendi seçtiği türde yazar.
+
+**Hikâyenin dört temel unsuru (öğrencilere hatırlatılacak):**
+- **Kişiler (karakterler):** Olayları yaşayan ya da yaşatan varlıklar. Ana karakterin adı, görünüşü, kişilik özellikleri, hayali belirlenmelidir.
+- **Yer (mekân):** Olayların geçtiği yer; betimlemeyle canlandırılır.
+- **Zaman:** Olayların geçtiği zaman (mevsim, gün, çağ).
+- **Olay (olay örgüsü):** Serim (giriş, kişilerin ve yerin tanıtılması), düğüm (sorunun ortaya çıkması, merakın arttığı bölüm), çözüm (sorunun çözülmesi).
+
+Mektup seçilirse yer ve tarih, hitap, giriş, gelişme, sonuç (dilek, selam), imza unsurları bulunmalıdır. Şiir seçilirse dize, dörtlük ve ahenk unsurları (tekrar, nakarat, uyak) hatırlatılır.`],
+['Örf, âdet, gelenek ve kültürler arası karşılaştırma (5. ve 6. Anlatalım)', `Bu kavramlar birbirine yakındır; öğretmen farklarını şöyle açıklayabilir:
+- **Gelenek:** Bir toplumda eskiden kalmış olduğu için saygı gösterilen, **kuşaktan kuşağa aktarılan** alışkanlık, bilgi ve davranışların bütünü (bayramlaşma, düğün gelenekleri).
+- **Görenek:** Bir toplumda görülüp benimsenmiş, uyulan davranış biçimi; gelenekle birlikte "gelenek görenek" biçiminde kullanılır.
+- **Âdet:** Toplumda yaygınlaşmış, yerleşmiş alışkanlık (misafire kahve ikram etmek, yeni taşınana yemek götürmek).
+- **Örf:** Toplumca benimsenmiş, **yazısız kural (yasa)** niteliği kazanmış âdet ve gelenekler. Örfe uymayan kişi toplum tarafından kınanır.
+
+**Kültür** ise bir toplumun dil, din, sanat, gelenek, görenek, yemek, giyim gibi maddi ve manevi değerlerinin tamamıdır. Kültürler arası karşılaştırma yapılırken kültürler "üstün" ya da "aşağı" diye değerlendirilmez; **empati ve açık fikirlilik** ilkeleri gözetilir.
+
+**6. Anlatalım'daki ölçütler:**
+- _Değerleri yansıtma durumu:_ Gelenek hangi değeri (saygı, misafirperverlik, dayanışma, yardımlaşma) yansıtıyor ve gelecek kuşaklara aktarıyor?
+- _Günlük yaşama yakınlık:_ Gelenek günlük hayatta ne sıklıkla yaşanıyor (her gün: selamlaşma, yemek adabı; yılda bir: bayram, nevruz)?
+Öğrenciler benzerlik ve farklılıkları bu ölçütlerle tasnif eder ve sonuçları bir paragrafta yazar. Paragraf; ana düşünce cümlesi, destekleyici cümleler (örnekler, karşılaştırma) ve sonuç cümlesinden oluşmalıdır. Gerekirse tablo ya da grafikle desteklenebilir (çoklu ortam ögeleri).`],
+['Yardımcı (kaynaştırma) ünsüzler: konu anlatımı (7. Anlatalım)', `**Temel kural:** Türkçe kökenli sözcüklerde iki ünlü yan yana gelmez. Ünlüyle biten bir sözcüğe ünlüyle başlayan bir ek getirildiğinde, iki ünlünün arasına bir ünsüz girer. Bu ünsüzlere **yardımcı ünsüz** (kaynaştırma ünsüzü) denir: **y, s, ş, n.** Bu ses bilgisi kuralı, Türkçenin hece yapısından kaynaklanır: Türkçede bir hece en fazla bir ünlü taşır ve iki ünlü arka arkaya söylenmez.
+
+**1. y yardımcı ünsüzü:** En yaygın olanıdır. Ünlüyle biten sözcüklere ünlüyle başlayan hâl ekleri (-a/-e, -ı/-i), kip ekleri ve fiilimsi ekleri gelirken kullanılır.
+- Danimarka + -a → Danimarka'**y**a · kullanma + -ı → kullanma**y**ı · oku + -an → oku**y**an · bekle + -ecek → bekle**y**ecek · kapı + -ı → kapı**y**ı
+- Ek fiilde de görülür: hasta**y**dı, kapı**y**mış.
+
+**2. s yardımcı ünsüzü:** Yalnızca **3. tekil kişi iyelik ekinde** (-ı, -i, -u, -ü) görülür. Ünlüyle biten sözcüklerde iyelik eki -sı/-si/-su/-sü biçimini alır.
+- bahçe + -i → bahçe**s**i · kapı + -ı → kapı**s**ı · Oslo'nun müze**s**i · Danimarka mutfağının vazgeçilmez**i** (vazgeçilmez ünsüzle bittiği için s gelmez)
+
+**3. ş yardımcı ünsüzü:** Yalnızca **üleştirme sayı sıfatı** yapan -ar/-er ekinde görülür. Ünlüyle biten sayılara ek gelirken araya ş girer.
+- iki + -er → iki**ş**er · altı + -ar → altı**ş**ar · yedi + -er → yedi**ş**er
+- Ünsüzle biten sayılarda ş görülmez: üç-er, beş-er, dört-er, on-ar.
+Kitaptaki "üçer çeşit malzeme" ve "ikişer saatlik aralıklar" örnekleri tam bu karşılaştırmayı gösterir: aynı ek (-er), biri ünsüzle (üç), diğeri ünlüyle (iki) biten sözcüğe gelmiştir.
+
+**4. n yardımcı ünsüzü:**
+- Ünlüyle biten sözcüklere **ilgi eki** (-ın, -in) gelirken: Danimarka + -ın → Danimarka'**n**ın · Oslo'**n**un · kedi**n**in.
+- **3. kişi iyelik ekinden sonra** hâl ekleri gelirken: mutfak + -ı + -ın → mutfağı**n**ın · kapısı**n**a · bahçesi**n**de · evi**n**den.
+- **İşaret zamirlerinden** sonra: bu**n**u, şu**n**a, o**n**dan.
+
+**Kitaptaki cümlelerin açıklaması:**
+- "Danimarka'**n**ın başkentinde": ilgi eki, n.
+- "bisiklet kullanma**y**ı": belirtme hâl eki, y.
+- "Norveç'**in**": Norveç ünsüzle bittiği için yardımcı ünsüz yoktur. Danimarka'nın ile karşılaştırılınca aynı ekin iki biçimi görülür.
+- "Danimarka'**y**a": yönelme hâl eki, y.
+- "mutfağı**n**ın vazgeçilmez**i**": mutfağının = mutfak + ı (iyelik) + n + ın (ilgi); vazgeçilmezi = ünsüzle bittiği için yalnızca -i.
+- "üçer" / "iki**ş**er": ş yardımcı ünsüzü.
+
+**b maddesinin cevabı:** Aynı eki alan sözcüklerden ünlüyle bitenlerde ekten önce bir ünsüz (y, s, ş, n) vardır, ünsüzle bitenlerde yoktur. Bu farkın sebebi, Türkçede iki ünlünün yan yana gelmemesidir.
+
+**c maddesinin cevabı:** _"Türkçe kelimelerde iki ünlü **yan yana** gelmez. **Ünlü** harflerle biten kelimeler **ünlü** harflerle başlayan ekler alırken "y, s, ş, n" **yardımcı** ünsüzleri araya girer."_
+
+**ç maddesi için örnek cevaplar:**
+- y: _Son durağımız **Danimarka'ya** doğru yola çıktık._
+- s: _Festivale **annesi** onunla gelecekmiş._
+- ş: _Her ülke için **altışar** kişilik gruplara ayrıldık._
+- n: _**Danimarka'nın** yemeklerini çok sevdik._
+
+**Dikkat edilecek noktalar:**
+- Kök bulurken yardımcı ünsüz köke katılmaz: kapı-s-ı → kök "kapı".
+- Özel adlarda yardımcı ünsüz kesme işaretinden sonra yazılır: Danimarka'ya, Oslo'nun (Danimarkay'a yazılmaz).
+- Ünsüzle biten sözcüklerde yardımcı ünsüz aranmaz: okul-a, ev-i, kitab-ın.
+- Alıntı sözcüklerde de kural geçerlidir: radyo-y-a, piyano-s-u.
+- Bazı dil bilimciler -sı, -ya biçimlerini yardımcı ünsüz değil, ekin ünlüyle biten sözcüklerden sonraki biçimi olarak açıklar; okulda "yardımcı ünsüz" terimi kullanılır.`]
+  ],
+  defter: `3. TEMA: FARKLI DÜNYALAR · OVA ÇOCUK (Fazıl Hüsnü Dağlarca)
+Tür: Şiir · Konu: Danimarkalı çocukların doğayla iç içe, bolluk içinde, mutlu yaşamı.
+
+ŞİİRİN BİÇİM ÖZELLİKLERİ
+- Dize (mısra): Şiirin her bir satırı. Şiirde 20 dize var.
+- Dörtlük (kıta): Dört dizelik bölüm. Şiir 5 dörtlükten oluşuyor.
+- Hece sayıları eşit değil: serbest ölçülü şiir.
+- Ahenk: Şiirdeki ses uyumu. Bu şiirde her dörtlük sonunda tekrarlanan "Bir elleri süt / Bir elleri peynir" dizeleriyle (nakarat) sağlanmış. Tekrar, bolluk ve bereket duygusunu pekiştiriyor.
+
+DÜŞÜNCEYİ GELİŞTİRME YOLLARI
+- Tanımlama: Bir şeyin ne olduğunu açıklama ("... bir gök cismidir").
+- Örneklendirme: Düşünceyi örnekle açıklama ("örneğin").
+- Karşılaştırma: Benzer ve farklı yönleri gösterme ("-e kıyasla, daha").
+- Benzetme: Bir şeyi başka bir şeye benzeterek anlatma ("gibi").
+- Tanık gösterme: Bir uzmanın ya da ünlü birinin sözünü aktarma.
+- Sayısal verilerden yararlanma: Sayı, oran, tarih kullanma ("430 ışık yılı").
+
+SEBEP-SONUÇ
+"Çünkü"den önceki bölüm sonuç, sonraki bölüm sebeptir. "Çünkü" ile aynı anlamda: zira, -dığı için, -den dolayı, nedeniyle.
+Örnek: Danimarka'da bisiklet yaygındır (sonuç) çünkü ülke çok düzdür (sebep).
+
+YARDIMCI (KAYNAŞTIRMA) ÜNSÜZLER: y, s, ş, n
+Türkçe kelimelerde iki ünlü yan yana gelmez. Ünlüyle biten kelimeye ünlüyle başlayan ek gelirse araya y, s, ş, n girer.
+- y: Danimarka'ya, okuyan, kapıyı
+- s: bahçesi, kapısı (3. kişi iyelik eki)
+- ş: ikişer, altışar (üleştirme sayısı) — ama üçer, beşer
+- n: Danimarka'nın, kapısına, bunu`
+};
+
+/* v25: Yıllık plan haftasının altında kitaba dayalı ayrıntılı konu anlatımı ve deftere yazdırılacaklar (DERS5/DERS6/DERS7) */
+function dersBul25(x) {
+  const D = window['DERS' + SNF]; if (!D) return null;
+  const L = (typeof YPLAN !== 'undefined' ? YPLAN[SNF] : []) || [], i = L.findIndex(h => h.no === x.no && !h.tatil);
+  for (let j = i < 0 ? -1 : i; j >= 0; j--) { const m = L[j] && L[j].metin; if (!m) continue; const k = Object.keys(D).filter(k => m.includes(k)); if (k.length) return k.map(a => [a, D[a]]); if (j < i) break; }
+  if (x.metin) { const k = Object.keys(D).filter(k => x.metin.includes(k)); if (k.length) return k.map(a => [a, D[a]]); }
+  return null;
+}
+const _haftaDetay25 = haftaDetay19;
+haftaDetay19 = function (x) {
+  const h = _haftaDetay25(x), l = dersBul25(x); if (!l) return h;
+  const ek = l.map(([ad, d]) => `<details class="ka25" open><summary><b>📖 ${esc(ad)}</b> <small class="note">${esc(d.tema)} · kitap s. ${esc(d.sayfa)} · ${esc(d.tur)}${d.yazar ? ' · ' + esc(d.yazar) : ''}</small></summary>
+    <div class="bar-row"><button class="btn alt sm" data-k25="word:${esc(ad)}">📄 Word</button><button class="btn alt sm" data-k25="kopya:${esc(ad)}">📋 Deftere yazdırılacakları kopyala</button></div>
+    ${d.bolum.map(([b, m]) => `<details class="kb25"><summary>${esc(b)}</summary><div class="k23sayfa">${par23(m)}</div></details>`).join('')}
+    <div class="k23def"><b>📒 Deftere yazdırılacaklar</b>${par23(d.defter)}</div></details>`).join('');
+  return h.replace(/<\/div><\/td><\/tr>\s*$/, ek + '</div></td></tr>');
+};
+const duz25 = s => String(s || '').replace(/\*\*/g, '').replace(/(^|[\s(\/"'«“:;,—–])_([^_\n]+?)_/g, '$1$2');
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-k25]'); if (!b) return; ev.preventDefault();
+  const [a, ad] = b.dataset.k25.split(/:(.*)/s), d = (window['DERS' + SNF] || {})[ad]; if (!d) return;
+  if (a === 'kopya') { try { await navigator.clipboard.writeText(duz25(d.defter)); b.textContent = 'Kopyalandı ✓'; } catch (e) { prompt('Kopyalayın:', duz25(d.defter)); } return; }
+  if (a === 'word') { const P = [['p', ad.toLocaleUpperCase('tr-TR') + (d.yazar ? ' (' + d.yazar + ')' : ''), { b: 1, c: 1 }], ['p', `${d.tema} · Kitap s. ${d.sayfa} · ${d.tur}`, {}]];
+    d.bolum.forEach(([bb, m]) => { P.push(['p', bb, { b: 1 }]); String(m).split(/\n\s*\n|\n(?=- )/).forEach(x => x.trim() && P.push(['p', duz25(x.replace(/^- /gm, '• '))])); });
+    P.push(['p', 'DEFTERE YAZDIRILACAKLAR', { b: 1 }]); String(d.defter).split('\n').forEach(x => x.trim() && P.push(['p', duz25(x.replace(/^- /, '• '))]));
+    indir(docx18([bas18(`${SNF}. SINIF TÜRKÇE · KONU ANLATIMI`, P)]), dosyaAdi(`${SNF}. sınıf ${ad} konu anlatımı`) + '.docx'); }
+});
 
 
 /* ---------- Olaylar ---------- */
