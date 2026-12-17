@@ -828,6 +828,7 @@ tr.pasif21 td{opacity:.55}
 .rf26{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rf26 img{width:100%;max-height:300px;object-fit:cover;border-radius:6px}
 @media print{.ys26{break-before:page}.rf26 img{max-height:240px}}
 .ilce26{display:flex;flex-wrap:wrap;gap:6px}.ilce26 a{border:1.5px solid #c3d3ca;border-radius:10px;padding:7px 11px;font-size:14px;color:#1d4f40;text-decoration:none;background:#fff}
+.gorev26{display:flex;flex-direction:column;gap:8px}.gorev26 label{display:flex;gap:10px;align-items:flex-start;font-size:15px}.gorev26 input{width:20px;height:20px;flex:none;margin-top:1px}
 
 
 </style>
@@ -16043,9 +16044,9 @@ YENI11.push('dzp26');
 EKRAN11.dzp26 = function () {
   if (!V26.rows) { if (!V26.yuk && !V26.hata) setTimeout(() => yukle26(), 0); return `<div class="card"><p class="note">${V26.hata ? esc(V26.hata) + ' <button class="link" data-d26="yenile">Yeniden dene</button>' : 'Proje kayıtları getiriliyor…'}</p></div>`; }
   const bek = etk26().filter(e => e.onay === false).length;
-  const alt = [['pano', '🏠 Pano'], ['yeni', '➕ Etkinlik ekle'], ['liste', `🗂️ Kayıtlar${bek ? ` <b class="bek26">${bek}</b>` : ''}`], ['rapor', '📄 Raporlar'], ['link', '🔗 Öğretmen bildirim linki']];
+  const alt = [['pano', '🏠 Pano'], ['yeni', '➕ Etkinlik ekle'], ['liste', `🗂️ Kayıtlar${bek ? ` <b class="bek26">${bek}</b>` : ''}`], ['koor', '📋 Koordinatör işleri'], ['rapor', '📄 Raporlar'], ['link', '🔗 Öğretmen bildirim linki']];
   const nav = `<div class="nav26">${alt.map(([k, a]) => `<button class="${V26.ekran === k ? 'on' : ''}" data-d26="ekr:${k}">${a}</button>`).join('')}</div>${V26.msj ? `<div class="card msj26"><p>${esc(V26.msj)}</p></div>` : ''}`;
-  return nav + ({ pano: pano26, yeni: form26, liste: liste26, rapor: rapor26, link: link26 }[V26.ekran] || pano26)();
+  return nav + ({ pano: pano26, yeni: form26, liste: liste26, koor: koor26, rapor: rapor26, link: link26 }[V26.ekran] || pano26)();
 };
 function pano26() {
   const b = bugun26(), o = oran26(), E = onayli26(), ay = b.slice(0, 7), buAy = E.filter(e => String(e.tarih).slice(0, 7) === ay);
@@ -16053,7 +16054,7 @@ function pano26() {
   const simdi = PLAN26.filter(p => p[5] !== 'dis' && p[1] <= b && b <= p[2]), sonra = PLAN26.filter(p => p[5] !== 'dis' && p[1] > b).slice(0, 2);
   const kart = p => `<div class="hk26"><b>${p[0]}. ${esc(p[3])}</b><small>${tr26(p[1]).slice(0, 5)} – ${tr26(p[2])} · ${esc(p[4])}</small>${p[7] ? `<p>${esc(p[7])}</p>` : ''}${p[5] === 'idari' ? `<button class="btn alt sm" data-d26="tamam:${p[0]}">${yapildi26(p[0]) ? '↩ Yapılmadı say' : '✔ Yapıldı olarak işaretle'}</button>` : `<button class="btn blue sm" data-d26="ekle:${p[0]}">➕ Bu etkinliği kaydet</button>`}</div>`;
   const st = (k, v, a) => `<div class="stat"><b>${v}</b><span>${k}</span>${a ? `<small>${a}</small>` : ''}</div>`;
-  return `<div class="card">${konus('dusun', '<b>Dilimizin Zenginlikleri Projesi.</b> Etkinlik yapıldığı gün telefondan kaydedin: sınıf, katılım ve 2–4 fotoğraf yeter. Başka derslerin öğretmenleri kendi etkinliklerini bildirim linkinden gönderir. Aylık rapor, dönem sonu dosyası ve yıl sonu raporu bu kayıtlardan tek tuşla hazırlanır.')}</div>
+  return `<div class="card">${konus('dusun', '<b>Dilimizin Zenginlikleri Projesi · okul koordinatörü paneli.</b> Okuldaki bütün çalışmalar buradan yürür. Etkinlik yapıldığı gün telefondan kaydedin: sınıf, katılım ve 2–4 fotoğraf yeter. Başka derslerin öğretmenleri kendi etkinliklerini bildirim linkinden gönderir. Aylık rapor, dönem sonu dosyası ve yıl sonu raporu bu kayıtlardan tek tuşla hazırlanır.')}</div>
   <div class="stats">${st('eylem planı uygulama oranı', '%' + o.p, `tarihi gelen ${o.t} maddeden ${o.y}`)}${st(ayAd26(ay) + ' etkinlikleri', buAy.length, buAy.reduce((a, e) => a + (+e.katilan || 0), 0) + ' öğrenci katıldı')}${st('e-Okul\'a girilmemiş', eokYok, eokYok ? 'Kayıtlar\'dan işaretleyin' : 'hepsi girilmiş')}${st('onay bekleyen bildirim', bek, bek ? 'öğretmenlerden geldi' : '')}</div>
   ${bek ? `<div class="card uyari26"><b>📥 ${bek} öğretmen bildirimi onayınızı bekliyor.</b> Onayladığınız bildirimler rapora girer. <button class="btn blue sm" data-d26="ekr:liste">Bildirimlere bak</button></div>` : ''}
   <div class="row2"><div class="card"><h3>${simdi.length ? '▶ Bu hafta' : 'Bu hafta planda etkinlik yok'}</h3>${simdi.map(kart).join('') || '<p class="note">Plan dışı bir etkinlik yaptıysanız "Etkinlik ekle"den "Diğer" seçerek kaydedin.</p>'}</div>
@@ -16152,6 +16153,56 @@ function link26() {
   <div class="bar-row"><button class="btn alt sm" data-d26="linkyeni">🔄 Yeni bağlantı</button><button class="btn alt sm" data-d26="linkkapat">⛔ Kapat</button></div></div>`;
 }
 
+/* ---------- Koordinatör işleri: aylık görev listesi, duyuru, web haberi, resmî belgeler ---------- */
+const GOREV26 = [['duyuru', 'Ayın etkinliklerini öğretmenlere duyur (hazır mesaj aşağıda)'], ['materyal', 'Etkinlik materyallerini ve kelime listelerini sınıflara dağıt'], ['kayit', 'Etkinlikleri kaydet; öğretmen bildirimlerini onayla'],
+  ['eokul', 'Her etkinliğin e-Okul Sosyal Etkinlik Modülü\'ne girildiğini kontrol et'], ['pano', 'Okul panosunu ayın ürünleriyle güncelle (veli izni olanlar)'], ['web', 'Okul web sayfasında ayın haberini yayımla (metin aşağıda)'],
+  ['rapor', 'Aylık raporu hazırla, müdüre imzalat, ilçe klasörüne yükle'], ['urun', 'Ürün dosyasına (pano, sözlükçe, metin, çizim) ayın örneklerini ekle']];
+function duyuru26(ay) {
+  const pl = PLAN26.filter(p => p[5] === 'okul' && p[1].slice(0, 7) <= ay && p[2].slice(0, 7) >= ay), y = PLAN26.filter(p => p[5] === 'yar' && p[1].slice(0, 7) <= ay && p[2].slice(0, 7) >= ay), k = kunye26();
+  return `Değerli öğretmenlerimiz,\nDilimizin Zenginlikleri Projesi kapsamında ${ayAd26(ay)} ayında yapılacak çalışmalar:\n${pl.map(p => `• ${tr26(p[1]).slice(0, 5)}–${tr26(p[2]).slice(0, 5)}: ${p[3]}`).join('\n') || '• Bu ay eylem planında sınıf etkinliği yok.'}${y.length ? '\n' + y.map(p => `• Yarışma: ${p[3]} (${tr26(p[1]).slice(0, 5)}–${tr26(p[2]).slice(0, 5)})`).join('\n') : ''}\nEtkinlikler bütün derslerde ve bütün sınıflarda uygulanabilir; her etkinlik sözlükle biter (tahmin et, sözlükten doğrula, cümlede kullan). Yaptığınız etkinliği bildirim bağlantısından 2–4 fotoğrafla bildirmeniz ve e-Okul Sosyal Etkinlik Modülü'ne girmeniz yeterli.${V26.link ? '\nBildirim bağlantısı: ' + V26.link : ''}\n${k.ogretmen} – Okul Koordinatörü`;
+}
+function haber26(ay) {
+  const E = onayli26().filter(e => String(e.tarih).slice(0, 7) === ay), k = kunye26(), kat = E.reduce((a, e) => a + (+e.katilan || 0), 0), sn = [...new Set(E.flatMap(e => e.siniflar || []))];
+  if (!E.length) return `${ayAd26(ay)} ayına ait onaylı etkinlik kaydı yok; haber metni kayıtlar girildikçe oluşur.`;
+  return `Okulumuzda Dilimizin Zenginlikleri Projesi ${ayAd26(ay)} Etkinlikleri\n\nMillî Eğitim Bakanlığının yürüttüğü Dilimizin Zenginlikleri Projesi kapsamında okulumuzda ${ayAd26(ay)} ayında ${E.length} etkinlik gerçekleştirildi. ${sn.length} şubeden ${kat} öğrencimizin katıldığı çalışmalarda ${[...new Set(E.map(e => e.ad))].slice(0, 4).join(', ')} etkinlikleri yapıldı. Öğrencilerimiz yeni öğrendikleri kelimeleri sözlükten araştırarak cümlelerinde kullandı${[...new Set(E.flatMap(e => e.urun || []))].length ? '; ' + [...new Set(E.flatMap(e => e.urun || []))].slice(0, 4).join(', ').toLocaleLowerCase('tr-TR') + ' çalışmaları hazırladı' : ''}.\n\nEmeği geçen öğretmenlerimize ve öğrencilerimize teşekkür ederiz.\n${k.okul} Müdürlüğü`;
+}
+function form1B26() {
+  const k = kunye26(), A = ayar26(), u = A.uyeler || {};
+  return { baslik: 'DİLİMİZİN ZENGİNLİKLERİ PROJESİ OKUL YÜRÜTME KOMİSYONU KURULMA KARARI', dosya: 'Dilimizin Zenginlikleri Form 1 komisyon kararı', B: [
+    { t: 'p', x: `${k.okul.toLocaleUpperCase('tr-TR')} MÜDÜRLÜĞÜNE` }, { t: 'p', x: 'Konu: Dilimizin Zenginlikleri Projesi Okul Yürütme Komisyonu' },
+    { t: 'p', x: 'Millî Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünün 23.09.2026 tarihli yazısı ve 2026-2027 Uygulama Kılavuzu gereğince okulumuzda Dilimizin Zenginlikleri Projesini yürütmek üzere aşağıdaki komisyon kurulmuştur. Komisyon Türkçe zümresiyle eşgüdümlü çalışacak, eylem planındaki faaliyetleri tüm sınıflarda uygulatacak, e-Okul kayıtlarını takip edecek ve yıl sonu raporunu İlçe Yürütme Komisyonuna gönderecektir.' },
+    { t: 't', r: [['Görevi', 'Adı Soyadı', 'Unvanı / Sınıfı', 'İmza'], ['Başkan', A.mudurYrd || '', 'Müdür Yardımcısı', ''], ['Üye (koordinatör, Türkçe zümresi daimi üye)', k.ogretmen, 'Türkçe Öğretmeni', ''], ['Üye', u.ogretmen || '', 'Öğretmen', ''],
+      ['Öğrenci üye', u.o5 || '', '5. sınıf', ''], ['Öğrenci üye', u.o6 || '', '6. sınıf', ''], ['Öğrenci üye', u.o7 || '', '7. sınıf', ''], ['Öğrenci üye', u.o8 || '', '8. sınıf', '']], w: [2900, 2600, 2400, 1738] },
+    { t: 'p', x: `UYGUNDUR\n${A.komisyon ? tr26(A.komisyon) : '…/10/2026'}` }, { t: 'imza', l: [[k.mudur, 'Okul Müdürü']] }] };
+}
+function form2B26() {
+  const k = kunye26(), metin = `${k.okul} tarafından Dilimizin Zenginlikleri Projesi kapsamında yürütülen etkinliklerde çocuğum ……………………………… (sınıfı: ……) tarafından hazırlanan ürünlerin ve etkinlik sırasında çekilen fotoğraf/video kayıtlarının okul panosunda, okulun resmî internet sayfasında ve Millî Eğitim Bakanlığına bağlı birimlerin resmî hesaplarında, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında yalnızca eğitim amacıyla paylaşılmasına:\n\n☐ Onay veriyorum        ☐ Onay vermiyorum\n\nVeli adı soyadı: ……………………………   Tarih: …/…/20…   İmza: ……………`;
+  return { baslik: 'VELİ AÇIK RIZA BEYANI (KVKK) – DİLİMİZİN ZENGİNLİKLERİ PROJESİ', dosya: 'Dilimizin Zenginlikleri Form 2 veli açık rıza', B: [{ t: 'p', x: metin }, { t: 'p', x: '✂ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -' }, { t: 'p', x: 'VELİ AÇIK RIZA BEYANI (KVKK)\n' + metin }] };
+}
+function planB26() {
+  const k = kunye26();
+  return { baslik: `DİLİMİZİN ZENGİNLİKLERİ PROJESİ ${egitimYili()} OKUL YILLIK UYGULAMA PLANI`, dosya: 'Dilimizin Zenginlikleri okul yıllık uygulama planı', B: [
+    { t: 'p', x: 'Plan, Bakanlığın 2026-2027 ortaokul eylem planına göre hazırlanmıştır. Etkinlikler bütün derslerde ve bütün sınıflarda sözlük okuma merkezli yürütülür ve bittiği hafta e-Okul Sosyal Etkinlik Modülü\'ne girilir.' },
+    { t: 't', r: [['#', 'Tarih', 'Çalışma', 'Okulda sorumlu']].concat(PLAN26.map(p => [String(p[0]), `${tr26(p[1]).slice(0, 5)}–${tr26(p[2])}`, p[3], p[4]])), w: [500, 2000, 4938, 2200] },
+    { t: 'p', x: `UYGUNDUR\n…/…/2026` }, { t: 'imza', l: [[k.ogretmen, 'Okul Koordinatörü'], [k.mudur, 'Okul Müdürü']] }] };
+}
+function koor26() {
+  const ay = V26.kay || bugun26().slice(0, 7), A = ayar26(), G = (A.gorev || {})[ay] || {}, u = A.uyeler || {}, n = GOREV26.filter(([k]) => G[k]).length;
+  if (V26.link === null) { V26.link = ''; api('dzpLinki', S.ogrtSifre, false).then(r => { V26.link = r.url || ''; mfTazele11(); }).catch(() => {}); }
+  return `<div class="card"><h3>📋 Koordinatörün aylık iş listesi</h3><div class="cip26">${AYLAR26.map(([k, a]) => `<button class="${k === ay ? 'on' : ''}" data-d26="kay:${k}">${a}</button>`).join('')}</div>
+  <p class="note">${ayAd26(ay)}: ${n}/${GOREV26.length} iş tamam. Her ay aynı sırayla yürüyün; işaretler kaydedilir.</p>
+  <div class="gorev26">${GOREV26.map(([k, t]) => `<label><input type="checkbox" data-d26g="${ay}:${k}" ${G[k] ? 'checked' : ''}> ${esc(t)}</label>`).join('')}</div></div>
+  <div class="card"><h3>📣 ${esc(ayAd26(ay))} öğretmen duyurusu</h3><textarea rows="10" readonly class="wa26 du26">${esc(duyuru26(ay))}</textarea><div class="bar-row"><button class="btn alt sm" data-d26="kopyala:duyuru">Duyuruyu kopyala</button></div></div>
+  <div class="card"><h3>🌐 Okul web sayfası haberi</h3><textarea rows="8" readonly class="wa26 hb26">${esc(haber26(ay))}</textarea><div class="bar-row"><button class="btn alt sm" data-d26="kopyala:haber">Haberi kopyala</button></div><p class="note">Habere yalnızca velisi izin veren öğrencilerin fotoğraflarını ekleyin.</p></div>
+  <div class="card"><h3>🗂️ Koordinatör dosyası belgeleri</h3>
+  <div class="iki26"><div><label class="s26">Komisyon başkanı (müdür yardımcısı)</label><input type="text" data-d26a="mudurYrd" value="${esc(A.mudurYrd || '')}"></div><div><label class="s26">Komisyonun kuruluş tarihi</label><input type="date" data-d26a="komisyon" value="${esc(A.komisyon || '')}"></div></div>
+  <div class="iki26"><div><label class="s26">Üye öğretmen</label><input type="text" data-d26u="ogretmen" value="${esc(u.ogretmen || '')}"></div><div><label class="s26">5. sınıf öğrenci üye</label><input type="text" data-d26u="o5" value="${esc(u.o5 || '')}"></div></div>
+  <div class="iki26"><div><label class="s26">6. sınıf öğrenci üye</label><input type="text" data-d26u="o6" value="${esc(u.o6 || '')}"></div><div><label class="s26">7. sınıf öğrenci üye</label><input type="text" data-d26u="o7" value="${esc(u.o7 || '')}"></div></div>
+  <div class="iki26"><div><label class="s26">8. sınıf öğrenci üye</label><input type="text" data-d26u="o8" value="${esc(u.o8 || '')}"></div><div></div></div>
+  <div class="bar-row"><button class="btn alt" data-d26="belge:form1">📄 Komisyon kurulma kararı (Form 1)</button><button class="btn alt" data-d26="belge:plan">📄 Okul yıllık uygulama planı</button><button class="btn alt" data-d26="belge:form2">📄 Veli açık rıza formu (Form 2)</button></div>
+  <p class="note">Klasör sırası: resmî yazı ve kılavuz · eylem planı ve okul planı · komisyon ve zümre kararı · veli rıza formları · aylık raporlar ve fotoğraflar · yarışma yazışmaları · dönem sonu dosyası · yıl sonu raporu.</p></div>`;
+}
+
 /* ---------- Raporlar ---------- */
 function rapor26() {
   const b = bugun26(), ay = V26.ay || b.slice(0, 7), A = ayar26();
@@ -16164,7 +16215,7 @@ function rapor26() {
   <div class="card"><h3>📤 İlçeye teslim</h3><p class="note">Raporlar, ilçenin paylaştığı okul klasörüne Word olarak tek tuşla yüklenir. Bu yılın klasörü farklıysa bağlantısını buraya yapıştırın.</p><label class="s26">İlçe Drive'ındaki okul klasörü</label><input type="text" data-d26a="ilceKlasor" value="${esc(A.ilceKlasor || ILCEKLASOR26)}"></div>
   <div class="card"><h3>⭐ Dönem sonu iyi örnek dosyası (18–22 Ocak)</h3><p class="note">1. dönemde ⭐ işaretlediğiniz etkinlikler (hiç işaret yoksa bütün etkinlikler), özet tabloyla ve fotoğraflarıyla birlikte toplanır.</p><div class="bar-row"><button class="btn blue" data-d26="donem">⭐ Dönem sonu dosyasını hazırla</button></div></div>
   <div class="card"><h3>🏁 Yıl sonu raporu (Form 4, Haziran)</h3>
-  <div class="iki26"><div><label class="s26">Komisyon başkanı (müdür yardımcısı)</label><input type="text" data-d26a="mudurYrd" value="${esc(A.mudurYrd || '')}"></div><div><label class="s26">Komisyonun kuruluş tarihi</label><input type="date" data-d26a="komisyon" value="${esc(A.komisyon || '')}"></div></div>
+  <p class="note">Komisyon bilgileri "Koordinatör işleri"nden gelir.</p>
   <div class="iki26"><div><label class="s26">Okuldaki şube sayısı</label><input type="number" data-d26a="sube" value="${esc(A.sube || '')}"></div><div><label class="s26">Okuldaki öğrenci sayısı</label><input type="number" data-d26a="ogr" value="${esc(A.ogr || '')}"></div></div>
   <label class="s26">Yarışmalar: katılım ve dereceler</label><textarea rows="2" data-d26a="yarisma">${esc(A.yarisma || '')}</textarea>
   <label class="s26">İş birlikleri (kütüphane, belediye, veli katılımı)</label><textarea rows="2" data-d26a="isbirligi">${esc(A.isbirligi || '')}</textarea>
@@ -16235,7 +16286,7 @@ async function fotoGetir26(R) {
     try { const g = await api('ekGetir', S.ogrtSifre, id); V26.img[id] = g.veri ? 'data:' + g.mime + ';base64,' + g.veri : ''; } catch (e) { V26.img[id] = ''; } }
   V26.msj = ''; mfTazele11();
 }
-async function raporAc26(R) { V26.rapor = R; V26.ekran = 'rapor'; window.scrollTo(0, 0); await fotoGetir26(R); }
+async function raporAc26(R) { V26.rapor = R; V26.donus = V26.ekran; V26.ekran = 'rapor'; window.scrollTo(0, 0); await fotoGetir26(R); }
 const tabHtml26 = (r, w) => `<table class="ytab b18 r26"><tbody>${r.map((s, i) => `<tr>${s.map((c, j) => (r[0].length > 2 && i === 0) || (r[0].length === 2 && j === 0) ? `<th>${esc(c)}</th>` : `<td>${esc(c).replace(/\n/g, '<br>')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 function raporGoster26() {
   const R = V26.rapor, k = kunye26();
@@ -16295,17 +16346,19 @@ document.addEventListener('click', async ev => {
   if (a === 'silevet') { try { await api('dzpSil', S.ogrtSifre, x); V26.rows = V26.rows.filter(r => !(r[1] === 'dzpetk' && r[2] === x)); V26.msj = '✅ Kayıt silindi (fotoğraflar Drive\'daki proje klasöründe kalır).'; } catch (er) { V26.msj = '⚠️ Silinemedi: ' + (er.message || er); } V26.sil = null; return mfTazele11(); }
   if (a === 'lst') { V26.liste = x; return mfTazele11(); }
   if (a === 'ay') { V26.ay = x; return mfTazele11(); }
+  if (a === 'kay') { V26.kay = x; return mfTazele11(); }
+  if (a === 'belge') return raporAc26({ form1: form1B26, form2: form2B26, plan: planB26 }[x]());
   if (a === 'ayrapor') return raporAc26(ayRaporu26(x));
   if (a === 'donem') return raporAc26(donemRaporu26());
   if (a === 'yilsonu') return raporAc26(yilRaporu26());
-  if (a === 'raporkapat') { V26.rapor = null; return mfTazele11(); }
+  if (a === 'raporkapat') { V26.rapor = null; if (V26.donus === 'koor') V26.ekran = 'koor'; return mfTazele11(); }
   if (a === 'yazdir') return mfYazdir('.rap26');
   if (a === 'word') { V26.msj = 'Word dosyası hazırlanıyor…'; mfTazele11(); try { indir(await word26(V26.rapor), dosyaAdi(V26.rapor.dosya) + '.docx'); V26.msj = '✅ Word dosyası indirildi.'; } catch (er) { V26.msj = '⚠️ ' + (er.message || er); } return mfTazele11(); }
   if (a === 'ilce') { V26.msj = 'Word dosyası hazırlanıp ilçe klasörüne yükleniyor…'; mfTazele11();
     try { const bl = await word26(V26.rapor), u = new Uint8Array(await bl.arrayBuffer()); let bin = ''; for (let i = 0; i < u.length; i += 32768) bin += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
       const r2 = await api('dzpIlceYukle', S.ogrtSifre, ayar26().ilceKlasor || ILCEKLASOR26, V26.rapor.dosya, btoa(bin)); V26.msj = `✅ Rapor "${r2.klasor}" klasörüne yüklendi.`; }
     catch (er) { V26.msj = '⚠️ ' + (er.message || er); } return mfTazele11(); }
-  if (a === 'kopyala') { const t = x === 'link' ? V26.link : (M.querySelector('.wa26') || {}).value || ''; const ok = () => { V26.msj = '✅ Kopyalandı.'; mfTazele11(); };
+  if (a === 'kopyala') { const t = x === 'link' ? V26.link : (M.querySelector({ duyuru: '.du26', haber: '.hb26' }[x] || '.wa26') || {}).value || ''; const ok = () => { V26.msj = '✅ Kopyalandı.'; mfTazele11(); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(() => {}); return; }
   if (a === 'linkyeni' || a === 'linkkapat') { try { const r2 = await api('dzpLinki', S.ogrtSifre, a === 'linkyeni' ? true : 'kapat'); V26.link = r2.url || ''; V26.msj = a === 'linkyeni' ? '✅ Yeni bağlantı oluşturuldu; eski bağlantı artık çalışmaz.' : '✅ Bildirim bağlantısı kapatıldı. Yeniden açmak için "Yeni bağlantı"ya basın.'; } catch (er) { V26.msj = '⚠️ ' + (er.message || er); } return mfTazele11(); }
 });
@@ -16316,6 +16369,8 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('change', async ev => {
   const t = ev.target;
+  if (t.dataset && t.dataset.d26g) { const [ay, k] = t.dataset.d26g.split(':'), g = Object.assign({}, ayar26().gorev || {}); g[ay] = Object.assign({}, g[ay] || {}, { [k]: t.checked }); return ayarKaydet26({ gorev: g }, ''); }
+  if (t.dataset && t.dataset.d26u) return ayarKaydet26({ uyeler: Object.assign({}, ayar26().uyeler || {}, { [t.dataset.d26u]: t.value.trim() }) }, 'Kaydedildi.');
   if (t.dataset && t.dataset.d26a) { const [k, ay] = t.dataset.d26a.split(':'); if (k === 'aylik') return ayarKaydet26({ aylik: Object.assign({}, ayar26().aylik || {}, { [ay]: t.value.trim() }) }, 'Değerlendirme kaydedildi.'); return ayarKaydet26({ [k]: t.value.trim() }, 'Kaydedildi.'); }
   if (t.dataset && t.dataset.d26f && t.files && t.files.length) {
     const fs = [...t.files].slice(0, 6 - (V26.f.fotos || []).length - V26.yeniF.length); t.value = '';
