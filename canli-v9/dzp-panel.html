@@ -44,6 +44,13 @@ header.ust{background:var(--ana);color:#fff;padding:14px 16px}header.ust h1{marg
 @media print{.ys26{break-before:page}.rf26 img{max-height:240px}}
 .ilce26{display:flex;flex-wrap:wrap;gap:6px}.ilce26 a{border:1.5px solid #c3d3ca;border-radius:10px;padding:7px 11px;font-size:14px;color:#1d4f40;text-decoration:none;background:#fff}
 .gorev26{display:flex;flex-direction:column;gap:8px}.gorev26 label{display:flex;gap:10px;align-items:flex-start;font-size:15px}.gorev26 input{width:20px;height:20px;flex:none;margin-top:1px}
+.rh26{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #dbe5df;border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer;font:inherit;color:inherit}
+.rh26:hover{border-color:#1d5a4a}.rh26>span:nth-child(2){flex:1}.rh26 small{display:block;color:#5b6b63;font-size:13px}.rh26.gecti{background:#fafbfa}
+.rhno{flex:none;width:30px;height:30px;border-radius:50%;background:#e3f0ea;color:#1d5a4a;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rhs26 h2{margin:8px 0 2px;font-size:20px}.rhs26 h3{margin:16px 0 6px;font-size:16px;color:#1d4f40}.rhs26 ol li,.rhs26 ul li{margin:4px 0}
+.amac26{background:#eef6f1;border-radius:10px;padding:8px 12px;font-weight:600}
+.orn26{border-left:4px solid #1d5a4a;background:#f7faf8;padding:8px 12px;margin:8px 0;border-radius:0 10px 10px 0}.orn26 p{margin:4px 0 0;white-space:pre-line}
+.ben26 td small{display:block;color:#5b6b63;font-size:12px}.ben26 td.ok26{background:#e1f3e7;color:#1f6e45;font-weight:700;white-space:nowrap}.ben26 td.yok26{background:#fff4ef}.ben26 td.ileri26{color:#99a59f;text-align:center}
 </style></head><body>
 <div style="background:#fff3cd;padding:6px 12px;font-size:13px;text-align:center">Tanıtım sürümü: veriler yalnızca bu tarayıcıda tutulur.</div>
 <header class="ust"><h1>🌳 Dilimizin Zenginlikleri Paneli</h1><p>Okul koordinatörü · eylem planı, etkinlikler, öğretmen bildirimleri ve raporlar</p></header>
@@ -176,9 +183,9 @@ async function ayarKaydet26(ek, msj) {
 EKRAN11.dzp26 = function () {
   if (!V26.rows) { if (!V26.yuk && !V26.hata) setTimeout(() => yukle26(), 0); return `<div class="card"><p class="note">${V26.hata ? esc(V26.hata) + ' <button class="link" data-d26="yenile">Yeniden dene</button>' : 'Proje kayıtları getiriliyor…'}</p></div>`; }
   const bek = etk26().filter(e => e.onay === false).length;
-  const alt = [['pano', '🏠 Pano'], ['yeni', '➕ Etkinlik ekle'], ['liste', `🗂️ Kayıtlar${bek ? ` <b class="bek26">${bek}</b>` : ''}`], ['koor', '📋 Koordinatör işleri'], ['rapor', '📄 Raporlar'], ['link', '🔗 Öğretmen bildirim linki'], ['ayar', '⚙️ Ayarlar']];
+  const alt = [['pano', '🏠 Pano'], ['yeni', '➕ Etkinlik ekle'], ['liste', `🗂️ Kayıtlar${bek ? ` <b class="bek26">${bek}</b>` : ''}`], ['rehber', '📚 Etkinlik rehberi'], ['benim', '👤 Benim sınıflarım'], ['koor', '📋 Koordinatör işleri'], ['rapor', '📄 Raporlar'], ['link', '🔗 Öğretmen bildirim linki'], ['ayar', '⚙️ Ayarlar']];
   const nav = `<div class="nav26">${alt.map(([k, a]) => `<button class="${V26.ekran === k ? 'on' : ''}" data-d26="ekr:${k}">${a}</button>`).join('')}</div>${V26.msj ? `<div class="card msj26"><p>${esc(V26.msj)}</p></div>` : ''}`;
-  return nav + ({ pano: pano26, yeni: form26, liste: liste26, koor: koor26, rapor: rapor26, link: link26, ayar: ayarEkr26 }[V26.ekran] || pano26)();
+  return nav + ({ pano: pano26, yeni: form26, liste: liste26, koor: koor26, rehber: rehber26, benim: benim26, rapor: rapor26, link: link26, ayar: ayarEkr26 }[V26.ekran] || pano26)();
 };
 function pano26() {
   const b = bugun26(), o = oran26(), E = onayli26(), ay = b.slice(0, 7), buAy = E.filter(e => String(e.tarih).slice(0, 7) === ay);
@@ -425,7 +432,7 @@ function raporGoster26() {
   const gov = R.B.map(b => b.t === 't' ? tabHtml26(b.r) : b.t === 'h' ? `<h3 class="${b.sayfa ? 'ys26' : ''}">${esc(b.x)}</h3>` : b.t === 'p' ? `<p>${esc(b.x)}</p>`
     : b.t === 'imza' ? `<div class="imza16">${b.l.map(([a, c]) => `<div><span>${esc(a)}</span><small>${esc(c)}</small><i>İmza</i></div>`).join('')}</div>`
     : `<div class="etk26"><h4>${b.no}. ${esc(b.e.ad)}</h4>${tabHtml26(form3Satir26(b.e))}${(b.e.fotos || []).length ? `<p><b>Kanıt (fotoğraflar)</b></p><div class="rf26">${b.e.fotos.map(f => V26.img[f.id] ? `<img src="${V26.img[f.id]}" alt="">` : f.k ? `<img src="data:image/jpeg;base64,${f.k}" alt="">` : '').join('')}</div>` : ''}</div>`).join('');
-  return `<div class="card yazma8"><div class="olc11b"><button class="link" data-d26="raporkapat">← Raporlar</button></div><div class="bar-row"><button class="btn blue" data-d26="yazdir">🖨️ Yazdır / PDF kaydet</button><button class="btn alt" data-d26="word">📄 Word olarak indir</button><button class="btn alt" data-d26="ilce">📤 İlçe klasörüne yükle</button></div><p class="note">PDF için yazdırma ekranında hedef olarak "PDF olarak kaydet"i seçin. Word dosyasında fotoğraflar da yer alır.</p></div>
+  return `<div class="card yazma8"><div class="olc11b"><button class="link" data-d26="raporkapat">← Raporlar</button></div><div class="bar-row"><button class="btn blue" data-d26="yazdir">🖨️ Yazdır / PDF kaydet</button><button class="btn alt" data-d26="word">📄 Word olarak indir</button>${/rapor|dosyası/.test(R.dosya) ? '<button class="btn alt" data-d26="ilce">📤 İlçe klasörüne yükle</button>' : ''}</div><p class="note">PDF için yazdırma ekranında hedef olarak "PDF olarak kaydet"i seçin. Word dosyasında fotoğraflar da yer alır.</p></div>
   <div class="belge16 yaz8 rap26"><div class="bb16"><div>T.C.<br>ÇEKMEKÖY KAYMAKAMLIĞI<br>${esc(k.okul.toLocaleUpperCase('tr-TR'))} MÜDÜRLÜĞÜ</div><h2>${esc(R.baslik)}</h2>${R.alt ? `<p style="text-align:center">${esc(R.alt)}</p>` : ''}</div>${gov}</div>`;
 }
 /* ---------- Word (fotoğraflı) ---------- */
@@ -483,7 +490,11 @@ document.addEventListener('click', async ev => {
   if (a === 'ayrapor') return raporAc26(ayRaporu26(x));
   if (a === 'donem') return raporAc26(donemRaporu26());
   if (a === 'yilsonu') return raporAc26(yilRaporu26());
-  if (a === 'raporkapat') { V26.rapor = null; if (V26.donus === 'koor') V26.ekran = 'koor'; return mfTazele11(); }
+  if (a === 'raporkapat') { V26.rapor = null; if (['koor', 'rehber', 'benim'].includes(V26.donus)) V26.ekran = V26.donus; return mfTazele11(); }
+  if (a === 'rh') { VR26.no = x ? +x : null; V26.ekran = 'rehber'; window.scrollTo(0, 0); return mfTazele11(); }
+  if (a === 'rhbelge') return raporAc26(rehberB26(+x));
+  if (a === 'rhkagit') return raporAc26(kagitB26(+x));
+  if (a === 'ekles') { yeniForm26(+r[0]); V26.f.siniflar = [r[1]]; return mfTazele11(); }
   if (a === 'yazdir') return mfYazdir('.rap26');
   if (a === 'word') { V26.msj = 'Word dosyası hazırlanıyor…'; mfTazele11(); try { indir(await word26(V26.rapor), dosyaAdi(V26.rapor.dosya) + '.docx'); V26.msj = '✅ Word dosyası indirildi.'; } catch (er) { V26.msj = '⚠️ ' + (er.message || er); } return mfTazele11(); }
   if (a === 'ilce') { V26.msj = 'Word dosyası hazırlanıp ilçe klasörüne yükleniyor…'; mfTazele11();
@@ -522,6 +533,237 @@ if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
   dzpIlceYukle(s, k, ad) { return { url: '#', klasor: 'SULTANÇİFTLİĞİ ORTAOKULU (tanıtım)' }; },
   dzpLinki(s, y) { return { url: y === 'kapat' ? '' : 'https://script.google.com/macros/s/ORNEK/exec?dzp=tanitim' + (y === true ? Date.now().toString(36) : '') }; }
 });
+
+/* ===================== Etkinlik rehberi: eylem planındaki her çalışmanın uygulanışı, materyali, çalışma kâğıdı ve örnek ürünleri =====================
+   Alanlar: no, sure, sinif, brans, amac, materyal[], hazirlik[], adimlar[], kelime[[kelime, anlam]], calisma {baslik, yonerge[], tablo[[...]], bos (satır sayısı)},
+   ornek[[başlık, metin]], olcut[[ölçüt, puan]], urun, ipucu[]. Örnek ürünler, öğrencilere model olsun diye öğretmen tarafından yazılmış örneklerdir. */
+const REHBER26 = {
+2: { sure: '1 ders saati (40 dk)', sinif: '5, 6, 7, 8', brans: 'Türkçe (her ders de kullanabilir)',
+  amac: 'Öğrenciler eski ya da yabancı kökenli kelimelerin bugün kullanılan eş anlamlılarını öğrenir, anlamı sözlükten doğrulayıp cümlede kullanır.',
+  materyal: ['Tahta ve kelime listesi (aşağıda)', 'Her sıraya bir sözlük ya da akıllı tahtada TDK Güncel Türkçe Sözlük', 'Çalışma kâğıdı (her öğrenciye bir)'],
+  hazirlik: ['Kelime listesini tahtaya iki sütun hâlinde yazın; eş anlamlı sütununu kapalı tutun ya da yazmayın.', 'Sınıfın yarısı kadar kelime seçin (25 kişilik sınıfa 12–14 kelime yeter).'],
+  adimlar: ['Bütün sınıf ayağa kalkar. Öğretmen listeden bir kelime okur (ör. "mektep").', 'Eş anlamlısını ilk doğru söyleyen öğrenci oturur; doğru cevap tahtaya yazılır.', 'Kimse bilemezse bir öğrenci sözlükten bulur, sınıfa okur; o öğrenci oturur.', 'Ayakta kalan son 3 öğrenci "sözlük bekçisi" olur ve sonraki tura kelimeleri onlar okur.', 'Son 10 dakika: her öğrenci çalışma kâğıdındaki eşleştirmeyi yapar ve iki kelimeyle birer cümle yazar.', 'En güzel 3–4 cümle sınıf panosundaki "Başarı Köşesi"ne asılır.'],
+  kelime: [['mektep', 'okul'], ['muallim', 'öğretmen'], ['lisan', 'dil'], ['sual', 'soru'], ['imtihan', 'sınav'], ['kâinat', 'evren'], ['tabiat', 'doğa'], ['misafir', 'konuk'], ['istikbal', 'gelecek'], ['ehemmiyet', 'önem'], ['mütevazı', 'alçakgönüllü'], ['vakur', 'ağırbaşlı'], ['ahenk', 'uyum'], ['hasret', 'özlem'], ['acemi', 'deneyimsiz'], ['ecdat', 'atalar']],
+  calisma: { baslik: 'Bilen Oturur – Eş anlamlı kelimeler', yonerge: ['Soldaki kelimeleri sağdaki eş anlamlılarıyla eşleştirin.', 'Seçtiğiniz iki kelimeyle birer cümle yazın.'],
+    tablo: [['Kelime', 'Eş anlamlısı', 'Eşleştir'], ['mektep', 'doğa', ''], ['muallim', 'özlem', ''], ['lisan', 'okul', ''], ['tabiat', 'gelecek', ''], ['istikbal', 'öğretmen', ''], ['hasret', 'dil', '']], bos: 4 },
+  ornek: [['Örnek öğrenci cümleleri', '- Dedem, mektep yıllarını anlatırken gözleri parlıyordu.\n- İstikbalimizi okuyarak ve çalışarak biz kuracağız.\n- Ağabeyim yurt dışında okuyor; ona duyduğumuz hasret her bayram artıyor.']],
+  olcut: [['Kelimeyi doğru eşleştirme', 4], ['Anlamı sözlükten doğrulama', 3], ['Kelimeyi anlamına uygun cümlede kullanma', 3]],
+  urun: 'Öğrenci cümleleri (pano), sınıf sözlükçesine eklenen 12–16 kelime', ipucu: ['Sınıf kalabalıksa iki takım hâlinde oynatın: bilen takım puan alır.', 'Fotoğrafı öğrenciler ayaktayken ve tahtadaki kelimeler görünecek şekilde çekin.'] },
+
+3: { sure: 'Kuruluş 1 ders saati, sonra her pazartesi 5 dakika', sinif: '5, 6, 7, 8', brans: 'Sınıf rehber öğretmeni (Türkçe öğretmeniyle)',
+  amac: 'Her sınıfta haftalık kelime öğrenme alışkanlığı kurmak; sözlük kullananları görünür kılmak.',
+  materyal: ['Sınıf panosunda A3 boyutunda bir alan', '"Haftanın Kelimesi" kart şablonu (aşağıda)', '"Sözlük Dedektifleri" listesi'],
+  hazirlik: ['Panonun bir köşesini "Başarı Köşesi" başlığıyla ayırın; iki bölüm açın: Haftanın Kelimesi ve Sözlük Dedektifleri.', 'Kartı her pazartesi farklı bir öğrenci hazırlasın; sıra listesi panoya asılsın.'],
+  adimlar: ['İlk ders: Başarı Köşesi tanıtılır, ilk kart sınıfça hazırlanır.', 'Her pazartesi sıradaki öğrenci, sözlükten seçtiği kelimeyle kartı doldurup panoya asar ve 1 dakikada sınıfa anlatır.', 'Hafta içinde sözlükten yeni kelime getiren öğrenciler "Sözlük Dedektifleri" listesine adını ve kelimesini yazar.', 'Eski kartlar sınıf sözlükçesi klasörüne alfabetik dizilir.', 'Ay sonunda en çok kelime getiren üç öğrenci sınıfta takdir edilir.'],
+  calisma: { baslik: 'Haftanın Kelimesi', yonerge: ['Kartı sözlüğe bakarak doldurun ve panoya asın.'], tablo: [['Kelime', ''], ['Sözlük anlamı', ''], ['Eş anlamlısı', ''], ['Zıt anlamlısı', ''], ['Benim cümlem', ''], ['Hazırlayan / tarih', '']] },
+  ornek: [['Örnek kart: ahenk', 'Kelime: ahenk\nSözlük anlamı: Uyum, düzen; seslerin birbirine uygunluğu.\nEş anlamlısı: uyum\nZıt anlamlısı: uyumsuzluk\nBenim cümlem: Koronun sesleri öyle ahenkliydi ki salon bir anda sustu.']],
+  urun: 'Sınıf panosu, haftalık kelime kartları, sınıf sözlükçesi', ipucu: ['Kartları renkli kartona yazdırın; ay sonunda okul panosuna seçilenler taşınır.'] },
+
+4: { sure: 'İl şartnamesine göre (12 Ekim – 6 Kasım)', sinif: '5–8', brans: 'Koordinatör duyurur',
+  amac: 'İl geneli "Yaşayan Sözlük" tasarım yarışmasına okulun katılımını sağlamak.',
+  adimlar: ['Bu yarışmanın başvuru süresi geçti.', 'Okuldan katılım olduysa eserlerin fotoğrafını ve gönderim yazısını "Yarışma yazışmaları" bölümüne koyun; olmadıysa raporda "katılım olmadı" diye belirtin.', 'Sonuçları ilçe proje grubundan takip edin.'],
+  urun: 'Yarışma başvuru kayıtları' },
+
+5: { sure: '2 ders saati (okuma + yazma)', sinif: '5, 6, 7, 8', brans: 'Türkçe',
+  amac: 'Evliya Çelebi ve Seyahatnâme tanıtılır; öğrenciler eski kelimeleri sözlükten bulur, kendi semtleri için gezi yazısı ve şehir rehberi yazar.',
+  materyal: ['Aşağıdaki uyarlama okuma parçası', 'Kelime listesi ve sözlük', 'Şehir rehberi şablonu'],
+  adimlar: ['1. ders: Evliya Çelebi\'nin 17. yüzyılda yaklaşık 40 yıl boyunca gezip gördüklerini on ciltlik Seyahatnâme\'de anlattığı söylenir.', 'Okuma parçası sesli okunur; altı çizili kelimelerin anlamı önce tahmin edilir, sonra sözlükten doğrulanır.', 'Öğrenciler "Evliya bugün Çekmeköy\'e gelse ne yazardı?" sorusunu konuşur.', '2. ders: Her öğrenci kendi semti için yarım sayfa gezi yazısı ve beş maddelik "Şehir Rehberi" yazar. Ölçüt: listeden en az 5 kelime, en az 3 gerçek mekân, bir "en sevdiğim yer" paragrafı.', 'Gönüllüler yazılarını okur; en iyi üç yazı panoya asılır.'],
+  kelime: [['seyyah', 'gezgin'], ['menzil', 'konak yeri, durak; varılacak yer'], ['kervansaray', 'yolcuların ve kervanların konakladığı büyük yapı'], ['bedesten', 'değerli eşyaların satıldığı kapalı çarşı'], ['han', 'yolcuların konakladığı ya da tüccarların iş yaptığı bina'], ['mesire', 'gezinti ve dinlenme yeri'], ['sebil', 'gelip geçenlere parasız su dağıtılan yapı'], ['iskele', 'gemilerin yanaştığı yer'], ['esnaf', 'aynı işi yapan küçük tüccar ve zanaatkârlar'], ['çarşı', 'dükkânların bir arada bulunduğu yer']],
+  calisma: { baslik: 'Benim Şehir Rehberim', yonerge: ['Semtiniz için beş maddelik bir rehber hazırlayın. Listeden en az beş kelime kullanın.'], tablo: [['#', 'Yer', 'Neden görülmeli?'], ['1', '', ''], ['2', '', ''], ['3', '', ''], ['4', '', ''], ['5', '', '']], bos: 6 },
+  ornek: [['Okuma parçası (Seyahatnâme\'den uyarlama, sadeleştiren: öğretmen)', 'Seyyah, İstanbul\'a döndüğünde şehrin yedi tepesine yayılmış camilerini, kubbelerini, çarşılarını tek tek saydı. Bedestende ipekli kumaşlar, çarşılarda bakırcılar ve kavaflar vardı. Her esnafın kendi hanı, kendi loncası bulunurdu. Halk, bahar gelince mesire yerlerine dağılır; sebillerden su içip ağaçların gölgesinde dinlenirdi. Seyyah, "Dünyayı gezdim, böyle bir şehir görmedim." derdi.'],
+    ['Örnek öğrenci gezi yazısı: "Taşdelen\'den Ömerli\'ye"', 'Cumartesi sabahı babamla Taşdelen\'e gittik. Bir seyyah gibi her şeye dikkatle baktım. Çeşmenin başında sıra bekleyen insanlar, eski bir sebilin önündeki kalabalığı hatırlattı bana. Oradan Ömerli Barajı\'na geçtik. Suyun kıyısı bizim için tam bir mesire yeriydi. Yol üstündeki küçük çarşıda esnaf amcalar bize kızılcık şerbeti ikram etti. En sevdiğim yer barajın kıyısındaki tepe oldu; oradan bütün vadi görünüyordu. Evliya Çelebi buraya gelseydi sanırım defterine "suyu tatlı, insanı güler yüzlü bir menzil" diye yazardı.'],
+    ['Örnek şehir rehberi', '1. Taşdelen Çeşmesi: Suyuyla ünlü, hafta sonu kalabalık.\n2. Ömerli Barajı kıyısı: Piknik ve yürüyüş için bir mesire yeri.\n3. Mahalle çarşısı: Esnafla tanışmak ve yerel tatları denemek için.\n4. Okulumuzun kütüphanesi: Seyahatnâme\'nin çocuk baskısını buradan ödünç alabilirsiniz.\n5. Akşam üstü tepedeki park: Gün batımını izlemek için en güzel yer.']],
+  olcut: [['Listeden en az 5 kelimeyi doğru kullanma', 4], ['En az 3 gerçek mekân', 3], ['"En sevdiğim yer" paragrafı', 2], ['Yazım ve noktalama', 1]],
+  urun: 'Gezi yazıları, şehir rehberleri', ipucu: ['Yazılar Şubat\'taki okul dergisine de aday olur; iyi olanları ⭐ ile işaretleyin.'] },
+
+6: { sure: '1–2 ders saati', sinif: '5, 6, 7, 8', brans: 'Türkçe ve görsel sanatlar',
+  amac: 'Öğrenciler İstanbul\'a ait bir kelimeyi (semt adı, tarihî yapı, esnaf dili, yemek, rüzgâr adı) seçip anlamı ya da kökeniyle tek güçlü bir cümle veya afişle anlatır.',
+  materyal: ['A4 ya da A3 kâğıt, boya kalemleri', 'Kelime havuzu (aşağıda)', 'Sözlük'],
+  adimlar: ['Öğretmen kelime havuzundan 4–5 örneği anlamıyla tanıtır.', 'Her öğrenci bir kelime seçer, sözlükten anlamını ya da kökenini bulur.', 'Öğrenci ya tek bir güçlü cümle yazar ya da afiş hazırlar. Afişte kelime, anlamı ya da kökeni ve kaynak bulunur.', 'Sınıf, cümle ve afişleri dolaşarak okur; her öğrenci en beğendiği ikisine yıldız koyar.', 'En çok yıldız alan çalışma sınıf birincisi olur ve okul seçimine gider (madde 7).'],
+  kelime: [['lodos', 'güneybatıdan esen sıcak ve sert rüzgâr'], ['poyraz', 'kuzeydoğudan esen soğuk rüzgâr'], ['vapur', 'buharla ya da motorla işleyen yolcu gemisi'], ['simit', 'halka biçiminde, susamlı çörek'], ['salep', 'salep otunun köklerinden yapılan sıcak içecek'], ['boza', 'darıdan yapılan, ekşimsi kış içeceği'], ['hamal', 'yük taşıyarak geçimini sağlayan kimse'], ['kayıkçı', 'kayıkla yolcu taşıyan kimse'], ['bedesten', 'kapalı çarşının değerli eşya satılan bölümü'], ['yalı', 'deniz kıyısında yapılmış büyük ev'], ['köşk', 'bahçe içinde, genellikle ahşap büyük ev'], ['Boğaz', 'İstanbul Boğazı; iki denizi birleştiren dar su yolu']],
+  calisma: { baslik: 'Şehrimin Dil Hazineleri – Afiş planı', yonerge: ['Afişinizi çizmeden önce planı doldurun.'], tablo: [['Seçtiğim kelime', ''], ['Sözlük anlamı / kökeni', ''], ['Kaynak', 'TDK Güncel Türkçe Sözlük'], ['Tek güçlü cümlem', ''], ['Afişte çizeceğim görsel', '']] },
+  ornek: [['Örnek güçlü cümleler', '- Lodos esince İstanbul\'un bütün vapurları bekler, bütün martılar susar.\n- Bir simit, Galata\'dan Üsküdar\'a kadar yol arkadaşıdır.\n- Poyraz kapıyı çaldığında annem salep kaynatmaya başlar.'],
+    ['Örnek afiş metni', 'BÜYÜK HARFLE: LODOS\nAnlamı: Güneybatıdan esen sıcak ve sert rüzgâr (TDK).\nCümle: "Lodos esince İstanbul\'un bütün vapurları bekler."\nGörsel: Dalgalı deniz, iskelede bekleyen vapur, uçuşan martılar.\nKaynak: TDK Güncel Türkçe Sözlük']],
+  olcut: [['Kelimenin İstanbul\'la bağı ve doğru anlamı', 4], ['Cümlenin etkisi ve özgünlüğü', 3], ['Afişin düzeni ve kaynak gösterme', 3]],
+  urun: 'Cümle kartları, afişler', ipucu: ['Afişlerde öğrenci yüzü yerine eserin fotoğrafını çekin; veli izni sorunu çıkmaz.'] },
+
+7: { sure: '1 teneffüs + 1 ders (jüri)', sinif: 'Okul geneli', brans: 'Okul Yürütme Komisyonu',
+  amac: 'Her sınıfın birincisi arasından okul birincisini seçip çalışmaları sergilemek.',
+  adimlar: ['Her şubenin birinci çalışması koordinatörde toplanır.', 'Jüri: komisyon başkanı, koordinatör, bir görsel sanatlar öğretmeni ve öğrenci üyeler.', 'Aşağıdaki ölçütlerle puanlanır; okul birincisi belirlenir.', 'Bütün sınıf birincileri okul panosunda sergilenir; okul birincisinin aslı ilçeye gönderilmek üzere saklanır (madde 8).'],
+  calisma: { baslik: 'Jüri puanlama çizelgesi', yonerge: ['Her ölçütü 1–10 arası puanlayın.'], tablo: [['Şube', 'Öğrenci', 'Dil doğruluğu', 'Özgünlük', 'Sözlük kullanımı', 'Görsel düzen', 'Toplam'], ['', '', '', '', '', '', ''], ['', '', '', '', '', '', ''], ['', '', '', '', '', '', '']] },
+  olcut: [['Dil doğruluğu', 10], ['Özgünlük', 10], ['Sözlük kullanımı', 10], ['Görsel düzen', 10]], urun: 'Okul sergisi, okul birincisi' },
+
+10: { sure: '29 Aralık – 12 Ocak', sinif: '5–8', brans: 'Koordinatör duyurur, İl Yürütme Komisyonu yürütür',
+  amac: 'İl geneli yarışmaya okuldan katılım sağlamak.',
+  adimlar: ['Şartname 29 Aralık\'ta ilçe proje grubunda paylaşılınca konusu, türü ve son tarihi buraya not edin.', 'Panelden öğretmenlere tek duyuru gönderin; Türkçe öğretmenleri sınıflarında duyurur.', 'Eserler Türkçe öğretmenlerinde toplanır, koordinatöre toplu verilir.', 'Şartnamedeki yolla gönderilir; gönderim yazısı dosyaya konur.'],
+  ipucu: ['Geçen yıl ilçede sözlük, hitabet ve atasözü-deyim nesne tasarımı yarışmaları yapıldı; benzer bir tür gelebilir. Eski yarışma klasörleri ilçenin paylaştığı Drive\'da duruyor.'], urun: 'Yarışma eserleri ve başvuru yazısı' },
+
+11: { sure: '2 ders saati', sinif: '5, 6, 7, 8', brans: 'Türkçe',
+  amac: 'Hikâye ve şiir okumaları yapılır; öğrenciler çevredeki yabancı kelimelerin Türkçe karşılıklarını bulur ve aile büyüklerinden mahalleye ait sözcükler derler.',
+  materyal: ['Türkçesini Söyleyelim tablosu', 'Mahallemizin Sözcükleri söyleşi formu (eve ödev)'],
+  adimlar: ['1. ders (ilk 15 dk): Kısa bir hikâye ya da şiir sesli okunur; bilinmeyen kelimeler sözlükten bulunur.', 'Türkçesini Söyleyelim: Öğrenciler bir hafta önceden okul yolunda gördükleri yabancı kelimeleri (tabela, reklam, ekran) not eder. Derste tabloya yazılır, Türkçe karşılıkları sözlükten bulunur.', 'Mahallemizin Sözcükleri: Her öğrenci bir aile büyüğüyle konuşup üç kelime getirir. Kelimeler sınıfın ortak sözlüğünde alfabetik toplanır.', '2. ders: Gruplar drama ile bir yabancı kelimenin Türkçesini kullanan kısa bir sahne canlandırır.'],
+  kelime: [['online / offline', 'çevrim içi / çevrim dışı'], ['e-mail', 'e-posta'], ['feedback', 'geri bildirim'], ['selfie', 'özçekim'], ['password', 'parola'], ['download / upload', 'indirmek / yüklemek'], ['follower', 'takipçi'], ['sale', 'indirim'], ['deadline', 'son teslim tarihi'], ['workshop', 'atölye, çalıştay']],
+  calisma: { baslik: 'Mahallemizin Sözcükleri – Söyleşi formu', yonerge: ['Bir aile büyüğünüzle konuşun; ondan duyduğunuz ve bugün az kullanılan üç kelimeyi yazın.'], tablo: [['Kelime', 'Kimden duydum?', 'Anlamı', 'Örnek cümle', 'Sözlükte var mı?'], ['', '', '', '', ''], ['', '', '', '', ''], ['', '', '', '', '']] },
+  ornek: [['Örnek söyleşi satırı', 'Kelime: yük (yatak yükü)\nKimden: Babaannem\nAnlamı: Yorgan ve yatakların gündüz üst üste yığıldığı yer.\nÖrnek cümle: "Misafir gelince yükten bir yatak daha indirdik."\nSözlükte: Var (TDK).']],
+  urun: 'Sınıf ortak sözlüğü, Türkçesini Söyleyelim tablosu' },
+
+13: { sure: 'Ev ödevi + 1 ders saati paylaşım', sinif: '5, 6, 7, 8', brans: 'Türkçe, veliler',
+  amac: 'Öğrenci ailesinden bir atasözü ya da deyim öğrenir; anlamını ve ne zaman söylendiğini yazıp sınıfta paylaşır.',
+  adimlar: ['Pazartesi: Veli notu ve form öğrenciye verilir.', 'Öğrenci evde bir büyüğünden söz öğrenir, formu doldurur.', 'Perşembe/cuma: Her öğrenci sözünü 1 dakikada anlatır; aynı söz getirenler birleştirilir.', 'Sözler "Ailemizin Sözleri" panosunda toplanır; drama haftasında kullanılır (madde 14).'],
+  calisma: { baslik: 'Ailemle Deyim ve Atasözleri', yonerge: ['Ailenizden bir büyüğünüze sorun: "En çok kullandığın atasözü ya da deyim hangisi?"'], tablo: [['Söz', ''], ['Atasözü mü, deyim mi?', ''], ['Anlamı', ''], ['Ne zaman söylenir? (bir olay)', ''], ['Kimden öğrendim?', ''], ['Veli imzası', '']] },
+  ornek: [['Veli notu', 'Sayın velimiz, bu hafta Dilimizin Zenginlikleri Projesi kapsamında çocuğunuzla bir atasözü ya da deyimi konuşmanızı ve formu birlikte doldurmanızı rica ediyoruz. Teşekkür ederiz.'],
+    ['Örnek doldurulmuş form', 'Söz: Damlaya damlaya göl olur.\nTürü: Atasözü\nAnlamı: Küçük birikimler zamanla büyük bir sonuç verir.\nNe zaman söylenir: Annem kumbarama her gün biraz para atmamı isterken söyler.\nKimden öğrendim: Annem']],
+  urun: 'Ailemizin Sözleri panosu' },
+
+14: { sure: '1 ders saati', sinif: '5, 6, 7, 8', brans: 'Türkçe',
+  amac: 'Atasözü ve deyimlerin anlamını beden diliyle canlandırarak kalıcı öğrenmek.',
+  adimlar: ['Sınıf 4–5 kişilik gruplara ayrılır; her grup kapalı bir kart çeker.', 'Grup 2 dakika hazırlanır, sözü konuşmadan canlandırır.', 'Diğer gruplar sözü tahmin eder; bilen grup 1, canlandıran grup doğru anlaşılırsa 2 puan alır.', 'Her canlandırmadan sonra sözün anlamı ve hangi durumda kullanıldığı konuşulur.'],
+  kelime: [['Kırk dereden su getirmek', 'bir işi yapmamak için türlü bahaneler bulmak'], ['Pireyi deve yapmak', 'küçük bir olayı çok büyütmek'], ['Etekleri zil çalmak', 'çok sevinmek'], ['Kulak asmamak', 'söyleneni önemsememek'], ['Gözü yolda kalmak', 'birini çok beklemek'], ['Bir taşla iki kuş vurmak', 'bir işle iki sonuç elde etmek'], ['Dili dolaşmak', 'heyecandan düzgün konuşamamak'], ['Burnu havada olmak', 'kendini beğenmiş olmak'], ['Ağaç yaşken eğilir', 'terbiye küçük yaşta verilir'], ['Ayağını yorganına göre uzat', 'harcamanı gelirine göre yap'], ['İşleyen demir ışıldar', 'çalışan kişi gelişir'], ['Bir elin nesi var, iki elin sesi var', 'birlikte çalışmak başarı getirir']],
+  urun: 'Canlandırma fotoğrafları (yüz görünmeyecek açıdan ya da izinli öğrencilerle)' },
+
+15: { sure: '1–2 ders saati', sinif: '5, 6, 7, 8', brans: 'Türkçe ve görsel sanatlar',
+  amac: 'Bir atasözü ya da deyimi, anlamıyla birlikte resimlemek.',
+  adimlar: ['Öğrenci madde 13 ya da 14\'te öğrendiği bir sözü seçer.', 'A4 kâğıdın üstüne sözü, altına anlamını yazar; ortaya resmini çizer.', 'Resmin sözün gerçek değil mecaz anlamını anlatmasına dikkat edilir (ör. "Pireyi deve yapmak" için küçük bir olayın büyütülmesi).', 'Çalışmalar Şubat sergisine (madde 16) ayrılır.'],
+  calisma: { baslik: 'Söz resimleme şablonu', yonerge: ['Üst bölüme sözü, alta anlamını yazın; ortadaki büyük alana resmi çizin.'], tablo: [['Söz', ''], ['RESİM ALANI', '\n\n\n\n\n\n\n\n'], ['Anlamı', ''], ['Ad soyad / şube', '']] },
+  ornek: [['Örnek tasarım fikri', 'Söz: Bir elin nesi var, iki elin sesi var.\nResim: Tek başına ağır bir masayı kaldıramayan çocuk; yanında aynı masayı gülerek birlikte taşıyan dört arkadaş.\nAnlamı: Birlikte çalışınca zor işler kolaylaşır.']],
+  urun: 'A4 resimler' },
+
+16: { sure: 'Bir hafta (1–5 Mart)', sinif: 'Okul geneli', brans: 'Komisyon, öğrenci üyeler',
+  amac: 'Şubat ürünlerini okulda sergilemek.',
+  adimlar: ['Her şubeden 2–3 resim ve form seçilir (koordinatör ya da öğrenci üyeler toplar).', 'Okul girişinde ya da koridorda "Ailemizin Sözleri" başlıklı sergi kurulur.', 'Sergi fotoğrafı çekilir; okul web sayfası haberi panelden alınan metinle yayımlanır.'], urun: 'Okul sergisi' },
+
+17: { sure: '1–2 ders saati', sinif: '5, 6, 7, 8', brans: 'Türkçe',
+  amac: 'İstiklal Marşı\'ndaki kelimelerin anlamlarını öğrenmek ve anlattıkları değerleri canlandırmak.',
+  materyal: ['Kartona çizilmiş büyük bir ağaç', 'Yaprak şeklinde kâğıtlar', 'İstiklal Marşı metni'],
+  adimlar: ['İstiklal Marşı\'nın ilk iki kıtası birlikte okunur.', 'Her öğrenciye bir yaprak verilir; marştan bir kelime seçer, anlamını sözlükten bulup yaprağa yazar.', 'Yapraklar ağacın dallarına yapıştırılır; köke kelimelerin anlattığı değerler yazılır (özgürlük, vatan sevgisi, fedakârlık, inanç).', 'Gruplar bir değeri 2 dakikalık bir sahneyle canlandırır.'],
+  kelime: [['şafak', 'güneş doğmadan önceki aydınlık'], ['istiklal', 'bağımsızlık'], ['hürriyet', 'özgürlük'], ['âti', 'gelecek'], ['ebedî', 'sonu olmayan, sonsuz'], ['cüda', 'ayrı'], ['siper', 'korunulan yer'], ['irfan', 'bilgi ve anlayış'], ['şüheda', 'şehitler'], ['zulüm', 'haksızlık, eziyet']],
+  ornek: [['Örnek yaprak', 'Kelime: istiklal\nAnlamı: Bağımsızlık\nKökteki değer: Özgürlük'], ['Örnek sahne fikri (fedakârlık)', 'Kar altında Kastamonu yolundan cephane taşıyan bir kadın ve çocuğu; yorulan çocuğa annesinin "Bu yük bizim istiklalimiz" demesiyle biten 2 dakikalık sahne.']],
+  urun: 'Sınıf Değerler Ağacı, canlandırma' },
+
+18: { sure: '1 ders saati', sinif: '5, 6, 7, 8', brans: 'Türkçe',
+  amac: 'Proje boyunca öğrenilen kelimeleri oyunla tekrar etmek.',
+  adimlar: ['İki öğrenci tahtaya çıkar. Biri proje kelimelerinden birini söyler (ör. "seyyah").', 'Diğeri bu kelimenin son harfiyle başlayan başka bir proje kelimesi söyler (ör. "hasret").', '10 saniyede söyleyemeyen yerini sıradakine bırakır. Yalnız bu yıl öğrenilen kelimeler geçerlidir.', 'Söylenen her kelimenin anlamını sınıf hep birlikte hatırlar.'],
+  kelime: [['Kelime havuzu', 'seyyah, hasret, tabiat, ahenk, kervansaray, yalı, istiklal, lodos, salep, poyraz, zulüm, menzil, mesire, ecdat, irfan, şafak, kâinat, iskele, esnaf, ebedî, imtihan, muallim, bedesten, sebil, lisan, âti, cüda, siper, hürriyet']],
+  urun: 'Oyun (fotoğraf: tahta ve kelime zinciri)' },
+
+19: { sure: '1 hafta (şiir okumaları) + 1 ders dinleti', sinif: '5, 6, 7, 8', brans: 'Türkçe',
+  amac: 'Millî ve kültürel şiirleri okumak, bilinmeyen kelimeleri öğrenmek, şiir dinletisi yapmak.',
+  materyal: ['Memleket Şiirleri Antolojisi, Safahat, Yunus Emre Divanı (okul kütüphanesi)', 'Şiir kartı şablonu'],
+  adimlar: ['Hafta boyunca derslerin ilk 10 dakikasında birer şiir okunur.', 'Her öğrenci bir şiir seçip "şiir kartı" hazırlar.', 'Cuma günü sınıfta şiir dinletisi yapılır; her öğrenci şiirinden en sevdiği dizeleri okur.'],
+  calisma: { baslik: 'Şiir Kartı', yonerge: ['Seçtiğiniz şiir için kartı doldurun.'], tablo: [['Şiirin adı', ''], ['Şair', ''], ['Bilmediğim iki kelime ve anlamı', ''], ['En sevdiğim dize', ''], ['Şiir bana ne hissettirdi?', '']] },
+  ornek: [['Örnek şiir kartı (Yunus Emre)', 'Şiir: Gelin tanış olalım\nŞair: Yunus Emre (13.–14. yüzyıl)\nBilmediğim kelime: "tanış" – tanıdık, bildik\nEn sevdiğim dize: "Gelin tanış olalım / İşi kolay kılalım / Sevelim sevilelim / Dünya kimseye kalmaz"\nBana hissettirdiği: Kırgın olduğum arkadaşımla barışmak istedim.']],
+  urun: 'Şiir kartları, dinleti' },
+
+20: { sure: '1 ders saati', sinif: '5, 6, 7, 8', brans: 'Türkçe',
+  amac: 'İpucundan ve son harften proje kelimelerini bulmak.',
+  adimlar: ['Öğretmen ipucunu okur ve kelimenin son harfini söyler.', 'Gruplar 20 saniyede cevabı yazar; doğru cevap 2 puan.', 'Son tur: Her grup sınıfa kendi "Bu Nedir?" sorusunu sorar.'],
+  calisma: { baslik: 'Bu Nedir?', yonerge: ['İpucunu okuyun, son harfi verilen kelimeyi bulun.'], tablo: [['İpucu', 'Son harf', 'Cevap'], ['Kelimelerin anlamlarını veren kitap', 'K', ''], ['Bağımsızlık anlamına gelen kelime', 'L', ''], ['Gezip gördüklerini yazan kimse', 'H', ''], ['Kervanların konakladığı büyük yapı', 'Y', ''], ['Dede Korkut\'un çaldığı telli çalgı', 'Z', ''], ['Atalardan kalan, öğüt veren kısa söz', 'Ü', ''], ['Güneş doğmadan önceki aydınlık', 'K', ''], ['"Gelecek" anlamındaki eski kelime', 'İ', ''], ['Güneybatıdan esen sert rüzgâr', 'S', ''], ['Gelip geçene su dağıtılan yapı', 'L', ''], ['Uyum, düzen', 'K', ''], ['Özlem', 'T', '']] },
+  ornek: [['Cevap anahtarı', 'sözlük, istiklal, seyyah, kervansaray, kopuz, atasözü, şafak, âti, lodos, sebil, ahenk, hasret']],
+  urun: 'Oyun kâğıtları' },
+
+21: { sure: '19–23 Nisan (il şartnamesine göre)', sinif: '5–8', brans: 'Koordinatör duyurur; Türkçe öğretmenleri yazdırır',
+  amac: 'İl geneli 23 Nisan mektup yazma yarışmasına katılım.',
+  adimlar: ['Şartname gelince konu, alıcı ve sayfa sınırı not edilir.', 'Türkçe derslerinde mektup planı çalışılır (aşağıda).', 'Mektuplar Türkçe öğretmenlerinde toplanır, her şubeden en iyi 1–2 mektup koordinatöre verilir.'],
+  calisma: { baslik: 'Mektup planı', yonerge: ['Mektubunuzu yazmadan önce planı doldurun.'], tablo: [['Yer ve tarih', ''], ['Hitap', ''], ['Giriş (neden yazıyorum?)', ''], ['Gelişme (anlatmak istediklerim)', ''], ['Sonuç (dilek, selam)', ''], ['İmza', '']] },
+  ornek: [['Örnek mektup (öğretmen örneği)', 'Çekmeköy, 20 Nisan 2027\n\nSevgili Atatürk\'üm,\nBu sabah okulumuzun bahçesinde bayrağımız göndere çekilirken sizi düşündüm. Bize bir bayram armağan eden ilk lider olduğunuzu öğrendiğimde çok şaşırmıştım; çünkü çocukların da bir ülkenin geleceği olduğunu herkesten önce görmüşsünüz.\nBu yıl okulumuzda dilimizin zenginliklerini araştırdık. Sözlükte "istiklal" kelimesinin anlamına baktığımda, onu bize sizin kazandırdığınızı düşündüm. Ben de büyüyünce bu kelimeyi korumak için çok çalışacağım.\nBayramınız kutlu olsun; sizi hiç unutmayacağız.\nSevgiyle,\n6/A sınıfından bir öğrenci']],
+  urun: 'Yarışma mektupları' },
+
+22: { sure: '2 ders saati (hazırlık + gösteri)', sinif: '5 (Ömer Seyfettin), 6–8 (Dede Korkut)', brans: 'Türkçe',
+  amac: 'Hikâye okumaları yapmak ve seçilen hikâyeyi canlandırmak.',
+  adimlar: ['6–8. sınıflar Dede Korkut Hikâyeleri\'nden "Basat\'ın Tepegöz\'ü Öldürdüğü Boy"u, 5. sınıflar Ömer Seyfettin\'in "Kaşağı" ya da "Pembe İncili Kaftan" hikâyesini okur.', 'Hikâye 4–5 sahneye bölünür; her gruba bir sahne düşer.', 'Gruplar repliklerini kendi cümleleriyle yazar ve prova eder (1. ders).', '2. ders: Sahneler sırayla canlandırılır; sonunda hikâyedeki eski kelimeler (ör. boy, ozan, oba, kopuz) konuşulur.'],
+  ornek: [['Örnek sahne planı: Basat ile Tepegöz', '1. sahne: Oğuz obası Tepegöz\'ün zulmünden bıkar.\n2. sahne: Dede Korkut Tepegöz\'le anlaşma yapmaya gider.\n3. sahne: Basat gurbetten döner, kardeşinin öldüğünü öğrenir.\n4. sahne: Basat aklını kullanarak Tepegöz\'ü yener.\n5. sahne: Oba bayram eder; Dede Korkut kopuzuyla destan söyler.\nRoller: Anlatıcı, Dede Korkut, Basat, Tepegöz, obadan kişiler.']],
+  kelime: [['boy', 'Dede Korkut\'ta her bir hikâye'], ['oba', 'göçebelerin topluluk hâlinde konakladığı yer'], ['ozan', 'saz çalıp şiir söyleyen halk şairi'], ['kopuz', 'eski Türklerin telli çalgısı']], urun: 'Tiyatro gösterisi' },
+
+23: { sure: '1 ders saati', sinif: '6, 7, 8 (5. sınıfta öğretmen gösterir)', brans: 'Türkçe ve bilişim',
+  amac: 'Yapay zekâdan alınan kelime bilgisini sözlükle doğrulayarak eleştirel kullanmak.',
+  adimlar: ['Yapay zekâ aracı yalnızca öğretmenin bilgisayarında, sınıfın göreceği şekilde açılır. Öğrenciler kişisel bilgi yazmaz.', 'Her grup bir kelime seçer ve öğretmen aracılığıyla sorar: "Bu kelimenin anlamı, eş ve zıt anlamlısı nedir?"', 'Grup cevabı TDK Güncel Türkçe Sözlük\'le karşılaştırır; yanlış ya da eksik bilgiyi kırmızıyla işaretler.', 'Grup "Sözcük Kartı"nı doğrulanmış bilgiyle doldurur.', 'Ders sonunda konuşulur: "Yapay zekâ ne zaman yanıldı? Neden her bilgiyi kaynaktan doğrulamalıyız?"'],
+  calisma: { baslik: 'Sözcük Kartı', yonerge: ['Yapay zekânın cevabını sözlükle karşılaştırın; yalnızca doğrulanmış bilgiyi yazın.'], tablo: [['Kelime', ''], ['Yapay zekânın verdiği anlam', ''], ['Sözlükteki anlam', ''], ['Doğru muydu?', 'Evet / Kısmen / Hayır'], ['Eş anlamlısı', ''], ['Zıt anlamlısı', ''], ['Örnek cümle', ''], ['Kaynak', 'TDK Güncel Türkçe Sözlük']] },
+  urun: 'Sözcük kartları' },
+
+24: { sure: '3–28 Mayıs', sinif: 'Okul geneli', brans: 'Koordinatör ve dergi ekibi',
+  amac: 'Yıl boyunca üretilen çalışmalardan "Dilimizin Zenginlikleri" konulu okul dergisi hazırlamak.',
+  adimlar: ['Dergi ekibi kurulur (her sınıf düzeyinden 1–2 öğrenci).', 'Panelde ⭐ işaretli çalışmalar dergi adayıdır.', 'Önerilen bölümler: Haftanın kelimeleri, Şehrimin dil hazineleri (afişler), Gezi yazıları, Ailemizin sözleri, Şiir kartları, Değerler ağacı, Bulmaca (Bu Nedir?).', 'Dergi il şartnamesine uygun biçimde hazırlanır ve gönderilir.'], urun: 'Okul dergisi' },
+
+25: { sure: '1 ders saati + aile katılımlı etkinlik', sinif: '5, 6, 7, 8', brans: 'Türkçe ve müzik',
+  amac: 'Dizelerden seçilen kelimeleri anlatmak; türkülerdeki kelimeleri öğrenmek.',
+  adimlar: ['Kelime Anlatma: Kelimeler (şiir ve türkü dizelerinden) katlanmış kâğıtlarda. Öğrenci bir kelime çeker ve hazırlıksız 1 dakika anlatır: anlamı, nerede duydu, bir cümle.', 'Türkü Dinleme Günü: Veliler davet edilir. Kâtibim (Üsküdar\'a Gider İken), Çanakkale Türküsü, Yemen Türküsü, Sarı Gelin gibi türküler dinlenir.', 'Türkülerdeki bilinmeyen kelimeler sözlükten bulunur; veliler türküyle ilgili anılarını anlatır.'],
+  kelime: [['kâtip', 'yazı işlerini yürüten kimse'], ['gurbet', 'doğup büyünülen yerden uzak olma'], ['hasret', 'özlem'], ['yar', 'sevgili, dost'], ['eğlen', 'bekle, dur (türkülerde)']], urun: 'Etkinlik fotoğrafları, kelime listesi' },
+
+26: { sure: '24–28 Mayıs (eleme sınıfta, final okulda)', sinif: '5–8', brans: 'Okul Yürütme Komisyonu',
+  amac: 'Öğrenciler bir türkünün yakılış hikâyesini araştırıp 3 dakikada anlatır.',
+  adimlar: ['Mayıs başında duyurulur; isteyen öğrenci bir türkü seçip hikâyesini araştırır.', 'Sınıf elemesi Türkçe dersinde yapılır; her şubeden bir öğrenci finale kalır.', 'Final okulda yapılır; jüri aşağıdaki ölçütlerle puanlar.', 'Birinciler okul panosunda ve web sayfasında duyurulur.'],
+  calisma: { baslik: 'Jüri puanlama çizelgesi', yonerge: ['Her yarışmacıyı ölçütlere göre puanlayın.'], tablo: [['Öğrenci / şube', 'Türkü', 'Doğru bilgi ve kaynak (40)', 'Kelime ve dil kullanımı (30)', 'Anlatım (30)', 'Toplam'], ['', '', '', '', '', ''], ['', '', '', '', '', ''], ['', '', '', '', '', '']] },
+  olcut: [['Doğru bilgi ve kaynak', 40], ['Kelime ve dil kullanımı', 30], ['Anlatım', 30]],
+  ipucu: ['Türkülerin hikâyeleri çoğu zaman rivayettir; öğrenci "anlatıldığına göre" diyerek kaynağını söylemeli.'], urun: 'Yarışma, ödül töreni' }
+};
+
+/* ---------- 📚 Etkinlik rehberi ve 👤 Benim sınıflarım ---------- */
+const VR26 = { no: null };
+function rehber26() {
+  if (VR26.no) return rehberSayfa26(VR26.no);
+  const b = bugun26();
+  return `<div class="card">${konus('dusun', '<b>Etkinlik rehberi.</b> Eylem planındaki her etkinliğin nasıl yapılacağı, süresi, materyali, kelime listesi, çalışma kâğıdı ve örnek ürünleri burada. Çalışma kâğıtlarını yazdırabilir ya da Word olarak indirebilirsiniz. Aynı rehberi öğretmenler de bildirim formunda "Nasıl yapılır?" altında görür.')}</div>
+  ${AYLAR26.map(([ay, ad]) => { const l = PLAN26.filter(p => p[1].slice(0, 7) === ay); if (!l.length) return '';
+    return `<div class="card"><h3>${esc(ad)}</h3>${l.map(p => { const [k, t] = durum26(p), r = REHBER26[p[0]];
+      return `<button class="rh26 ${p[2] < b ? 'gecti' : ''}" data-d26="rh:${p[0]}"><span class="rhno">${p[0]}</span><span><b>${esc(p[3])}</b><small>${tr26(p[1]).slice(0, 5)}–${tr26(p[2])} · ${esc(p[4])}${r ? ' · ' + esc(r.sure) : ''}</small></span><span class="dz26 ${k}">${t}</span></button>`; }).join('')}</div>`; }).join('')}`;
+}
+const lst26 = a => a && a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+function rehberSayfa26(no) {
+  const p = pl26(no), r = REHBER26[no] || {}, sb = (ayar26().benim || '5H 6A 7D').split(/[\s,;]+/).filter(Boolean);
+  const yap = onayli26().filter(e => +e.madde === +no), on = PLAN26.filter(x => REHBER26[x[0]]).map(x => x[0]), i = on.indexOf(+no);
+  return `<div class="card rhs26"><div class="olc11b"><button class="link" data-d26="rh:">← Bütün etkinlikler</button><span class="dz26 ${durum26(p)[0]}">${durum26(p)[1]}</span></div>
+  <h2>${p[0]}. ${esc(p[3])}</h2><p class="note">${tr26(p[1])} – ${tr26(p[2])} · Sorumlu: ${esc(p[4])}${r.sure ? ' · Süre: ' + esc(r.sure) : ''}${r.sinif ? ' · Sınıflar: ' + esc(r.sinif) : ''}${r.brans ? ' · ' + esc(r.brans) : ''}</p>
+  ${r.amac ? `<p class="amac26">${esc(r.amac)}</p>` : ''}
+  <div class="bar-row">${p[5] === 'okul' ? `<button class="btn blue" data-d26="ekle:${no}">➕ Bu etkinliği kaydet</button>` : ''}<button class="btn alt" data-d26="rhbelge:${no}">🖨️ Rehberi yazdır / Word</button>${r.calisma ? `<button class="btn alt" data-d26="rhkagit:${no}">📝 Çalışma kâğıdı</button>` : ''}</div>
+  ${r.materyal ? `<h3>Materyal</h3>${lst26(r.materyal)}` : ''}${r.hazirlik ? `<h3>Hazırlık</h3>${lst26(r.hazirlik)}` : ''}
+  ${r.adimlar ? `<h3>Uygulama adımları</h3><ol>${r.adimlar.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+  ${r.kelime ? `<h3>Kelimeler</h3><div class="scroll"><table class="ytab"><thead><tr><th>Kelime</th><th>Anlamı</th></tr></thead><tbody>${r.kelime.map(([k, a]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(a)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  ${r.ornek ? `<h3>Örnek çalışmalar</h3>${r.ornek.map(([b2, m]) => `<div class="orn26"><b>${esc(b2)}</b><p>${esc(m)}</p></div>`).join('')}` : ''}
+  ${r.olcut ? `<h3>Değerlendirme ölçütleri</h3><table class="ytab"><tbody>${r.olcut.map(([o, pu]) => `<tr><td>${esc(o)}</td><td class="n">${pu} puan</td></tr>`).join('')}</tbody></table>` : ''}
+  ${r.urun ? `<p><b>Ortaya çıkan ürün:</b> ${esc(r.urun)}</p>` : ''}${r.ipucu ? `<h3>İpuçları</h3>${lst26(r.ipucu)}` : ''}
+  ${p[5] === 'okul' ? `<h3>Benim sınıflarımda</h3><div class="cip26">${sb.map(s => { const e = yap.find(e => (e.siniflar || []).includes(s)); return e ? `<span class="dz26 ok">${esc(s)} ✓ ${tr26(e.tarih).slice(0, 5)}</span>` : `<button data-d26="ekles:${no}:${esc(s)}">${esc(s)} ➕ kaydet</button>`; }).join('')}</div>` : ''}
+  ${yap.length ? `<p class="note">Okulda ${yap.length} kayıt: ${esc([...new Set(yap.flatMap(e => e.siniflar || []))].sort().join(', '))}</p>` : ''}
+  <div class="bar-row">${i > 0 ? `<button class="btn alt sm" data-d26="rh:${on[i - 1]}">← ${on[i - 1]}. madde</button>` : ''}${i < on.length - 1 ? `<button class="btn alt sm" data-d26="rh:${on[i + 1]}">${on[i + 1]}. madde →</button>` : ''}</div></div>`;
+}
+function rehberB26(no) {
+  const p = pl26(no), r = REHBER26[no] || {}, B = [{ t: 't', r: [['Tarih', `${tr26(p[1])} – ${tr26(p[2])}`], ['Sorumlu', p[4]], ['Süre', r.sure || '—'], ['Sınıflar', r.sinif || '—'], ['Amaç', r.amac || '—']] }];
+  if (r.materyal) B.push({ t: 'h', x: 'Materyal' }, { t: 'p', x: r.materyal.map(x => '• ' + x).join('\n') });
+  if (r.hazirlik) B.push({ t: 'h', x: 'Hazırlık' }, { t: 'p', x: r.hazirlik.map(x => '• ' + x).join('\n') });
+  if (r.adimlar) B.push({ t: 'h', x: 'Uygulama adımları' }, { t: 'p', x: r.adimlar.map((x, i) => (i + 1) + '. ' + x).join('\n') });
+  if (r.kelime) B.push({ t: 'h', x: 'Kelimeler' }, { t: 't', r: [['Kelime', 'Anlamı']].concat(r.kelime), w: [3200, 6438] });
+  if (r.ornek) r.ornek.forEach(([b, m]) => B.push({ t: 'h', x: b }, { t: 'p', x: m }));
+  if (r.olcut) B.push({ t: 'h', x: 'Değerlendirme ölçütleri' }, { t: 't', r: [['Ölçüt', 'Puan']].concat(r.olcut.map(([o, x]) => [o, String(x)])), w: [7400, 2238] });
+  return { baslik: `DİLİMİZİN ZENGİNLİKLERİ PROJESİ – ${p[0]}. ${p[3].toLocaleUpperCase('tr-TR')}`, alt: 'Etkinlik uygulama rehberi', dosya: `DZP ${p[0]} ${p[3].replace(/"/g, '')} rehber`, B };
+}
+function kagitB26(no) {
+  const p = pl26(no), c = (REHBER26[no] || {}).calisma; if (!c) return null;
+  const B = [{ t: 't', r: [['Ad soyad', ''], ['Sınıf / no', ''], ['Tarih', '']] }, { t: 'p', x: c.yonerge.join('\n') }];
+  if (c.tablo) B.push({ t: 't', r: c.tablo, w: c.tablo[0].length === 2 ? [3000, 6638] : undefined });
+  if (c.bos) B.push({ t: 'p', x: Array(c.bos).fill('………………………………………………………………………………………………………………').join('\n') });
+  return { baslik: c.baslik.toLocaleUpperCase('tr-TR'), alt: `Dilimizin Zenginlikleri Projesi · ${p[0]}. madde`, dosya: `DZP ${p[0]} çalışma kâğıdı`, B, kagit: true };
+}
+/* Benim sınıflarım */
+function benim26() {
+  const sb = (ayar26().benim || '5H 6A 7D').split(/[\s,;]+/).filter(Boolean), b = bugun26(), L = PLAN26.filter(p => p[5] === 'okul');
+  const hucre = (p, s) => { const e = onayli26().find(e => +e.madde === p[0] && (e.siniflar || []).includes(s));
+    if (e) return `<td class="ok26">✓ ${tr26(e.tarih).slice(0, 5)}</td>`;
+    if (p[1] > b) return `<td class="ileri26">—</td>`;
+    return `<td class="yok26"><button class="link" data-d26="ekles:${p[0]}:${esc(s)}">${p[2] < b ? 'telafi ➕' : 'bu hafta ➕'}</button></td>`; };
+  const eksik = L.filter(p => p[2] < b && sb.some(s => !onayli26().some(e => +e.madde === p[0] && (e.siniflar || []).includes(s))));
+  return `<div class="card">${konus('dusun', `<b>Benim sınıflarım.</b> Koordinatör olarak okulu, öğretmen olarak kendi şubelerinizi buradan izlersiniz. Bir hücreye dokununca o şube ve etkinlik hazır gelmiş bir kayıt açılır.`)}
+  <label class="s26">Benim şubelerim</label><input type="text" class="gir26" data-d26a="benim" value="${esc(sb.join(' '))}"></div>
+  ${eksik.length ? `<div class="card uyari26"><b>Telafi edilecek ${eksik.length} etkinlik var.</b> Önerilen telafi sırası (toplam 4 ders saati): ${esc(telafi26(eksik))}</div>` : ''}
+  <div class="card"><h3>Şube × etkinlik</h3><div class="scroll"><table class="ytab ben26"><thead><tr><th>Etkinlik</th>${sb.map(s => `<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>
+  ${L.map(p => `<tr><td><button class="link" data-d26="rh:${p[0]}">${p[0]}. ${esc(p[3])}</button><small>${tr26(p[1]).slice(0, 5)}–${tr26(p[2]).slice(0, 5)}</small></td>${sb.map(s => hucre(p, s)).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+}
+function telafi26(eksik) {
+  const n = eksik.map(p => p[0]), g = [];
+  if (n.includes(2) || n.includes(3)) g.push('Bilen Oturur ile Başarı Köşesi aynı derste (önce oyun, sonra ilk "Haftanın Kelimesi" kartı)');
+  if (n.includes(5)) g.push('Evliya Çelebi okuması ve gezi yazısı (2 ders)');
+  if (n.includes(6) || n.includes(7)) g.push('Şehrimin Dil Hazineleri afişleri ve sınıf seçimi aynı derste; sergi okul panosunda');
+  n.filter(x => ![2, 3, 5, 6, 7].includes(x)).forEach(x => g.push(pl26(x)[3]));
+  return g.map((x, i) => (i + 1) + ') ' + x).join(' · ');
+}
 
 /* ---------- Ayarlar ---------- */
 function ayarEkr26() {
