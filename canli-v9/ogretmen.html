@@ -827,6 +827,7 @@ tr.pasif21 td{opacity:.55}
 .rap26 h3{margin:18px 0 8px;font-size:16px}.etk26{margin:14px 0 22px;break-inside:avoid-page}.etk26 h4{margin:0 0 6px}
 .rf26{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rf26 img{width:100%;max-height:300px;object-fit:cover;border-radius:6px}
 @media print{.ys26{break-before:page}.rf26 img{max-height:240px}}
+.ilce26{display:flex;flex-wrap:wrap;gap:6px}.ilce26 a{border:1.5px solid #c3d3ca;border-radius:10px;padding:7px 11px;font-size:14px;color:#1d4f40;text-decoration:none;background:#fff}
 
 
 </style>
@@ -14426,7 +14427,12 @@ const PLAN26 = [
   [29, '2027-06-14', '2027-06-18', 'Yıl sonu şöleni', 'İYK', 'dis', '', '']];
 const AYLAR26 = [['2026-10', 'Ekim 2026'], ['2026-11', 'Kasım 2026'], ['2026-12', 'Aralık 2026'], ['2027-01', 'Ocak 2027'], ['2027-02', 'Şubat 2027'], ['2027-03', 'Mart 2027'], ['2027-04', 'Nisan 2027'], ['2027-05', 'Mayıs 2027'], ['2027-06', 'Haziran 2027']];
 const URUN26 = ['Pano', 'Sınıf sözlükçesi', 'Afiş', 'Yazılı metin', 'Çizim / resim', 'Drama / canlandırma', 'Ses / video kaydı', 'Sunum', 'Kelime kartları'];
-const PAYLAS26 = ['Sınıf panosu', 'Okul panosu', 'Okul web sayfası', 'Okul sosyal medya hesabı'];
+const PAYLAS26 = ['Sınıf panosu', 'Okul panosu', 'Okul web sayfası', 'Okul sosyal medya hesabı', 'İlçe proje grubu', 'İl MEM proje hesapları'];
+/* Çekmeköy İlçe proje bağlantıları (ilçe koordinatörü Erdem ÇAKI'nın grup paylaşımı; 2025-26 yılında açıldı) */
+const ILCE26 = [['💬 İlçe proje WhatsApp grubu', '#tanitim'], ['📝 Okul temsilcisi bilgi formu', '#tanitim'],
+  ['📂 Proje dokümanları (eylem planları, kılavuz)', '#tanitim'], ['🏫 Okulların Drive klasörleri', '#tanitim'],
+  ['🗂️ Sultançiftliği Ortaokulu klasörü', '#tanitim'], ['📷 İstanbul İl MEM Kültür – Instagram', 'https://www.instagram.com/istmemkultur/'], ['𝕏 İstanbul İl MEM Kültür – X', 'https://x.com/istmemkultur']];
+const ILCEKLASOR26 = '#tanitim';
 const V26 = { ekran: 'pano', rows: null, yuk: false, hata: '', msj: '', f: null, yeniF: [], ay: null, rapor: null, img: {}, link: null, sil: null, liste: 'hepsi' };
 const bugun26 = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const tr26 = g => g ? g.split('-').reverse().join('.') : '';
@@ -14482,6 +14488,7 @@ function pano26() {
   <div class="row2"><div class="card"><h3>${simdi.length ? '▶ Bu hafta' : 'Bu hafta planda etkinlik yok'}</h3>${simdi.map(kart).join('') || '<p class="note">Plan dışı bir etkinlik yaptıysanız "Etkinlik ekle"den "Diğer" seçerek kaydedin.</p>'}</div>
   <div class="card"><h3>⏭ Sıradaki</h3>${sonra.map(kart).join('') || '<p class="note">Planın sonuna gelindi.</p>'}</div></div>
   <div class="bar-row"><button class="btn blue" data-d26="ekle:">➕ Etkinlik ekle</button><button class="btn alt" data-d26="ayrapor:${ay}">📄 ${esc(ayAd26(ay))} raporu</button></div>
+  <div class="card"><h3>🏛️ Çekmeköy ilçe bağlantıları</h3><p class="note">İlçe proje koordinatörü: Erdem ÇAKI. Okul klasörü bağlantısı Raporlar bölümünde ayarlanır; raporu oraya tek tuşla yükleyebilirsiniz.</p><div class="ilce26">${ILCE26.map(([a, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div></div>
   <div class="card"><h3>🗓️ 2026-2027 eylem planı</h3><p class="note">Geçmiş tarihli ve "Kaydı yok" görünen bir etkinliği yaptıysanız satırdaki ➕ ile şimdi kaydedin; fotoğrafları telefonunuzun galerisinden seçebilirsiniz.</p>
   <div class="scroll"><table class="ytab plan26"><thead><tr><th>#</th><th>Tarih</th><th>Çalışma</th><th>Durum</th><th></th></tr></thead><tbody>${PLAN26.map(p => { const [k, t] = durum26(p), n = onayli26().filter(e => +e.madde === p[0]).length;
     return `<tr class="d26${k}"><td>${p[0]}</td><td>${tr26(p[1]).slice(0, 5)}–${tr26(p[2]).slice(0, 5)}</td><td>${esc(p[3])}<small>${esc(p[4])}</small></td><td><span class="dz26 ${k}">${t}${n > 1 ? ' · ' + n + ' kayıt' : ''}</span></td><td>${p[5] === 'dis' ? '' : p[5] === 'idari' ? `<button class="link" data-d26="tamam:${p[0]}">${yapildi26(p[0]) ? '↩' : '✔ yapıldı'}</button>` : `<button class="link" data-d26="ekle:${p[0]}">➕</button>`}</td></tr>`; }).join('')}</tbody></table></div></div>`;
@@ -14583,6 +14590,7 @@ function rapor26() {
   <div class="cip26">${AYLAR26.map(([k, a]) => `<button class="${k === ay ? 'on' : ''}" data-d26="ay:${k}">${a}${say(k) ? ` <b>${say(k)}</b>` : ''}</button>`).join('')}</div>
   <label class="s26">Ayın genel değerlendirmesi (rapora eklenir; boşsa otomatik yazılır)</label><textarea rows="4" data-d26a="aylik:${ay}" placeholder="${esc(ayDeg26(ay, true))}">${esc((A.aylik || {})[ay] || '')}</textarea>
   <div class="bar-row"><button class="btn blue" data-d26="ayrapor:${ay}">📄 ${esc(ayAd26(ay))} raporunu hazırla</button></div></div>
+  <div class="card"><h3>📤 İlçeye teslim</h3><p class="note">Raporlar, ilçenin paylaştığı okul klasörüne Word olarak tek tuşla yüklenir. Bu yılın klasörü farklıysa bağlantısını buraya yapıştırın.</p><label class="s26">İlçe Drive'ındaki okul klasörü</label><input type="text" data-d26a="ilceKlasor" value="${esc(A.ilceKlasor || ILCEKLASOR26)}"></div>
   <div class="card"><h3>⭐ Dönem sonu iyi örnek dosyası (18–22 Ocak)</h3><p class="note">1. dönemde ⭐ işaretlediğiniz etkinlikler (hiç işaret yoksa bütün etkinlikler), özet tabloyla ve fotoğraflarıyla birlikte toplanır.</p><div class="bar-row"><button class="btn blue" data-d26="donem">⭐ Dönem sonu dosyasını hazırla</button></div></div>
   <div class="card"><h3>🏁 Yıl sonu raporu (Form 4, Haziran)</h3>
   <div class="iki26"><div><label class="s26">Komisyon başkanı (müdür yardımcısı)</label><input type="text" data-d26a="mudurYrd" value="${esc(A.mudurYrd || '')}"></div><div><label class="s26">Komisyonun kuruluş tarihi</label><input type="date" data-d26a="komisyon" value="${esc(A.komisyon || '')}"></div></div>
@@ -14663,7 +14671,7 @@ function raporGoster26() {
   const gov = R.B.map(b => b.t === 't' ? tabHtml26(b.r) : b.t === 'h' ? `<h3 class="${b.sayfa ? 'ys26' : ''}">${esc(b.x)}</h3>` : b.t === 'p' ? `<p>${esc(b.x)}</p>`
     : b.t === 'imza' ? `<div class="imza16">${b.l.map(([a, c]) => `<div><span>${esc(a)}</span><small>${esc(c)}</small><i>İmza</i></div>`).join('')}</div>`
     : `<div class="etk26"><h4>${b.no}. ${esc(b.e.ad)}</h4>${tabHtml26(form3Satir26(b.e))}${(b.e.fotos || []).length ? `<p><b>Kanıt (fotoğraflar)</b></p><div class="rf26">${b.e.fotos.map(f => V26.img[f.id] ? `<img src="${V26.img[f.id]}" alt="">` : f.k ? `<img src="data:image/jpeg;base64,${f.k}" alt="">` : '').join('')}</div>` : ''}</div>`).join('');
-  return `<div class="card yazma8"><div class="olc11b"><button class="link" data-d26="raporkapat">← Raporlar</button></div><div class="bar-row"><button class="btn blue" data-d26="yazdir">🖨️ Yazdır / PDF kaydet</button><button class="btn alt" data-d26="word">📄 Word olarak indir</button></div><p class="note">PDF için yazdırma ekranında hedef olarak "PDF olarak kaydet"i seçin. Word dosyasında fotoğraflar da yer alır.</p></div>
+  return `<div class="card yazma8"><div class="olc11b"><button class="link" data-d26="raporkapat">← Raporlar</button></div><div class="bar-row"><button class="btn blue" data-d26="yazdir">🖨️ Yazdır / PDF kaydet</button><button class="btn alt" data-d26="word">📄 Word olarak indir</button><button class="btn alt" data-d26="ilce">📤 İlçe klasörüne yükle</button></div><p class="note">PDF için yazdırma ekranında hedef olarak "PDF olarak kaydet"i seçin. Word dosyasında fotoğraflar da yer alır.</p></div>
   <div class="belge16 yaz8 rap26"><div class="bb16"><div>T.C.<br>ÇEKMEKÖY KAYMAKAMLIĞI<br>${esc(k.okul.toLocaleUpperCase('tr-TR'))} MÜDÜRLÜĞÜ</div><h2>${esc(R.baslik)}</h2>${R.alt ? `<p style="text-align:center">${esc(R.alt)}</p>` : ''}</div>${gov}</div>`;
 }
 /* ---------- Word (fotoğraflı) ---------- */
@@ -14722,6 +14730,10 @@ document.addEventListener('click', async ev => {
   if (a === 'raporkapat') { V26.rapor = null; return mfTazele11(); }
   if (a === 'yazdir') return mfYazdir('.rap26');
   if (a === 'word') { V26.msj = 'Word dosyası hazırlanıyor…'; mfTazele11(); try { indir(await word26(V26.rapor), dosyaAdi(V26.rapor.dosya) + '.docx'); V26.msj = '✅ Word dosyası indirildi.'; } catch (er) { V26.msj = '⚠️ ' + (er.message || er); } return mfTazele11(); }
+  if (a === 'ilce') { V26.msj = 'Word dosyası hazırlanıp ilçe klasörüne yükleniyor…'; mfTazele11();
+    try { const bl = await word26(V26.rapor), u = new Uint8Array(await bl.arrayBuffer()); let bin = ''; for (let i = 0; i < u.length; i += 32768) bin += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
+      const r2 = await api('dzpIlceYukle', S.ogrtSifre, ayar26().ilceKlasor || ILCEKLASOR26, V26.rapor.dosya, btoa(bin)); V26.msj = `✅ Rapor "${r2.klasor}" klasörüne yüklendi.`; }
+    catch (er) { V26.msj = '⚠️ ' + (er.message || er); } return mfTazele11(); }
   if (a === 'kopyala') { const t = x === 'link' ? V26.link : (M.querySelector('.wa26') || {}).value || ''; const ok = () => { V26.msj = '✅ Kopyalandı.'; mfTazele11(); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(() => {}); return; }
   if (a === 'linkyeni' || a === 'linkkapat') { try { const r2 = await api('dzpLinki', S.ogrtSifre, a === 'linkyeni' ? true : 'kapat'); V26.link = r2.url || ''; V26.msj = a === 'linkyeni' ? '✅ Yeni bağlantı oluşturuldu; eski bağlantı artık çalışmaz.' : '✅ Bildirim bağlantısı kapatıldı. Yeniden açmak için "Yeni bağlantı"ya basın.'; } catch (er) { V26.msj = '⚠️ ' + (er.message || er); } return mfTazele11(); }
@@ -14748,6 +14760,7 @@ if (typeof MOCK !== 'undefined') Object.assign(MOCK, {
   dzpKaydet(s, tur, an, veri) { return this._yaz(tur, an, '', '', veri); },
   dzpSil(s, an) { this._mfK(this._mf().filter(r => !(r[1] === 'dzpetk' && r[2] === an))); return true; },
   dzpFotoYukle(s, ay, ad, b64) { return this.ekYukle(s, 'dzp', ad, b64, 'image/jpeg'); },
+  dzpIlceYukle(s, k, ad) { return { url: '#', klasor: 'SULTANÇİFTLİĞİ ORTAOKULU (tanıtım)' }; },
   dzpLinki(s, y) { return { url: y === 'kapat' ? '' : 'https://script.google.com/macros/s/ORNEK/exec?dzp=tanitim' + (y === true ? Date.now().toString(36) : '') }; }
 });
 
