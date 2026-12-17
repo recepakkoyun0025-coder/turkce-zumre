@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dilimizin Zenginlikleri – Etkinlik bildirimi</title>
+<style>
+:root{--ana:#1d5a4a;--zemin:#f3f6f4;--kenar:#cfdcd5;--yazi:#1b2a24;--hata:#a3271a;--ok:#1f6e45}
+*{box-sizing:border-box}body{margin:0;background:var(--zemin);font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif;color:var(--yazi)}
+header{background:var(--ana);color:#fff;padding:18px 16px 24px}header h1{margin:0;font-size:21px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+main{max-width:640px;margin:-14px auto 40px;padding:0 12px}
+section{background:#fff;border:1px solid var(--kenar);border-radius:14px;padding:16px;margin:12px 0}
+label.s{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}label.s:first-child{margin-top:0}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font:inherit;padding:9px 11px;border:1.5px solid #c3d3ca;border-radius:10px;background:#fff}
+textarea{min-height:80px}
+.sec{display:flex;flex-wrap:wrap;gap:6px}.sec label{display:flex;align-items:center;gap:6px;border:1.5px solid #c3d3ca;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14.5px}
+.sec input{margin:0}.sec label:has(input:checked){border-color:var(--ana);background:#e7f1ec;font-weight:700}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.iki{grid-template-columns:1fr}}
+.foto{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.foto img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--kenar)}
+.onay{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:600;font-size:15px}.onay input{width:22px;height:22px;flex:none;margin-top:1px}
+button.ana{width:100%;padding:14px;border:0;border-radius:12px;background:var(--ana);color:#fff;font:700 17px inherit;cursor:pointer;margin-top:12px}button.ana:disabled{opacity:.6}
+.msj{padding:12px 14px;border-radius:10px;margin:10px 0;font-weight:700}.msj.ok{background:#e1f3e9;color:var(--ok)}.msj.h{background:#fde4e1;color:var(--hata)}
+small.n{color:#56665e}.ipucu{font-size:14px;color:#56665e;margin:4px 0 0}
+</style></head><body>
+<header><h1>Dilimizin Zenginlikleri</h1><p id="ust">Etkinlik bildirimi · yükleniyor…</p></header>
+<main>
+<div id="sonuc"></div>
+<form id="f" autocomplete="off">
+<section>
+ <label class="s">Hangi etkinliği yaptınız? *</label><select name="madde" id="madde" required></select>
+ <p class="ipucu" id="aciklama"></p>
+ <div class="iki"><div><label class="s">Tarih *</label><input type="date" name="tarih" id="tarih" required></div>
+ <div><label class="s">Katılan öğrenci sayısı *</label><input type="number" name="katilan" min="1" max="2000" required inputmode="numeric"></div></div>
+ <label class="s">Uyguladığınız sınıflar *</label><input type="text" name="siniflar" required placeholder="Örn. 5A, 7C">
+ <div class="iki"><div><label class="s">Adınız soyadınız *</label><input type="text" name="ogretmen" id="ogretmen" required></div>
+ <div><label class="s">Dersiniz / branşınız *</label><input type="text" name="ders" id="ders" required list="dersler" placeholder="Örn. Sosyal Bilgiler"></div></div>
+ <datalist id="dersler"><option>Türkçe</option><option>Matematik</option><option>Fen Bilimleri</option><option>Sosyal Bilgiler</option><option>İngilizce</option><option>Din Kültürü ve Ahlak Bilgisi</option><option>T.C. İnkılap Tarihi ve Atatürkçülük</option><option>Görsel Sanatlar</option><option>Müzik</option><option>Beden Eğitimi ve Spor</option><option>Teknoloji ve Tasarım</option><option>Bilişim Teknolojileri ve Yazılım</option><option>Rehberlik</option><option>Seçmeli ders</option><option>Sınıf rehberlik saati</option></datalist>
+</section>
+<section>
+ <label class="s">Ortaya çıkan ürünler</label><div class="sec" data-c="urun">Pano|Sınıf sözlükçesi|Afiş|Yazılı metin|Çizim / resim|Drama / canlandırma|Ses / video kaydı|Sunum</div>
+ <label class="s">Öğrenilen kelimelerden örnekler</label><input type="text" name="kelime" placeholder="Örn. seyyah, kervansaray, mesire">
+ <label class="s">Kısa açıklama</label><textarea name="aciklama" placeholder="Etkinlik nasıl geçti, öğrenciler ne yaptı? (isteğe bağlı)"></textarea>
+ <label class="s">e-Okul Sosyal Etkinlik Modülü'ne girdiniz mi?</label><div class="sec" data-r="eokul">evet|hayır</div>
+</section>
+<section>
+ <label class="s">Fotoğraflar (en fazla 4)</label>
+ <input type="file" id="dosya" accept="image/*" multiple>
+ <div class="foto" id="onizle"></div>
+ <label class="onay"><input type="checkbox" name="izin" value="evet" id="izin"> Fotoğraflardaki öğrencilerin velilerinden paylaşım izni (açık rıza) alındı ya da öğrencilerin yüzü görünmüyor.</label>
+ <button class="ana" type="submit" id="gonder">Bildirimi gönder</button>
+ <p><small class="n">Projeye bütün dersler ve bütün sınıflar katılabilir. Bildiriminiz proje koordinatörüne ulaşır; koordinatör onayladıktan sonra aylık rapora girer.</small></p>
+</section>
+</form>
+</main>
+<script>
+const T = 'tanitim';
+const PLAN = [
+[2,'2026-10-12','2026-10-16','"Bilen Oturur" etkinliği','Eş anlamlı kelimeler: bilen oturur, sözlükten doğrulanır.'],
+[3,'2026-10-19','2026-10-23','Sınıf panolarında "Başarı Köşesi"','Haftanın Kelimesi kartı ve Sözlük Dedektifleri listesi.'],
+[4,'2026-10-12','2026-11-06','"Yaşayan Sözlük" tasarım yarışmasına katılım',''],
+[5,'2026-11-23','2026-11-27','Evliya Çelebi\'den seçme metinler; seyahat yazısı ve şehir rehberi','Seyahatname okuma, eski kelimeleri sözlükten bulma, semt için gezi yazısı.'],
+[6,'2026-11-30','2026-12-04','"Şehrimin Dil Hazineleri" cümle veya afiş çalışması','İstanbul\'a ait bir kelimeyi tek cümle ya da afişle anlatma.'],
+[7,'2026-12-03','2026-12-04','Sınıfın en iyi cümle/afişini seçip sergileme',''],
+[10,'2026-12-29','2027-01-12','İl geneli yarışmaya katılım',''],
+[11,'2027-01-11','2027-01-15','Hikâye ve şiir okumaları, drama; "Türkçesini Söyleyelim"; "Mahallemizin Sözcükleri"','Yabancı kelimelerin Türkçe karşılıkları; aile büyüklerinden mahalle sözcükleri.'],
+[13,'2027-02-08','2027-02-12','"Ailemle Deyim ve Atasözleri"','Aileden öğrenilen söz yazılıp sınıfta paylaşılır.'],
+[14,'2027-02-15','2027-02-19','Drama ile atasözü ve deyim','Grup sözü konuşmadan canlandırır, sınıf bulur.'],
+[15,'2027-02-22','2027-02-26','Atasözü ve deyimleri resimleme','A4\'te söz, anlamı ve resmi.'],
+[16,'2027-03-01','2027-03-05','Şubat ürünlerinin okul sergisi',''],
+[17,'2027-03-15','2027-03-19','İstiklal Marşı kelimeleriyle "Değerler Ağacı"','Marştan kelimeler ve anlamları; değer canlandırması.'],
+[18,'2027-03-22','2027-03-26','"Kelime Türetme"',''],
+[19,'2027-03-29','2027-04-02','Millî ve kültürel şiir okumaları, şiir kartları, şiir dinletisi',''],
+[20,'2027-04-12','2027-04-16','"Bu Nedir?"','İpucundan, son harfi verilen kelimeyi bulma.'],
+[21,'2027-04-19','2027-04-23','23 Nisan mektup yazma yarışmasına katılım',''],
+[22,'2027-04-26','2027-04-30','Hikâye okumaları ve tiyatro','Dede Korkut / Ömer Seyfettin canlandırmaları.'],
+[23,'2027-05-03','2027-05-07','"Yapay Zekâ ile Sözcüğünü Keşfet"','Cevaplar Güncel Türkçe Sözlük\'ten doğrulanır; öğrenci kişisel bilgi girmez.'],
+[24,'2027-05-03','2027-05-28','Okul dergisi yarışması',''],
+[25,'2027-05-10','2027-05-14','"Kelime Anlatma"; aile katılımlı "Türkü Dinleme Günü"',''],
+[26,'2027-05-24','2027-05-28','"Köklerden Geleceğe Türkülerimiz ve Öyküleri" okul yarışması',''],
+[0,'','','Diğer (eylem planı dışında bir proje etkinliği)','']];
+const cagir = (fn, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e)))).dzpCagir(fn, a));
+const bugun = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+document.getElementById('tarih').value = bugun;
+const sec = document.getElementById('madde');
+const yakin = PLAN.filter(p => p[0]).map(p => [p, p[1] > bugun ? (Date.parse(p[1]) - Date.parse(bugun)) : p[2] < bugun ? (Date.parse(bugun) - Date.parse(p[2])) : 0]).sort((a, b) => a[1] - b[1])[0][0];
+sec.innerHTML = PLAN.map(p => `<option value="${p[0]}" ${p === yakin ? 'selected' : ''}>${p[0] ? p[0] + '. ' : ''}${p[3]}${p[1] ? ' (' + p[1].slice(8, 10) + '.' + p[1].slice(5, 7) + ')' : ''}</option>`).join('');
+const acik = () => { const p = PLAN.find(x => String(x[0]) === sec.value); document.getElementById('aciklama').textContent = p ? p[4] : ''; }; sec.onchange = acik; acik();
+document.querySelectorAll('[data-r],[data-c]').forEach(d => { const r = d.dataset.r, c = d.dataset.c; d.innerHTML = d.textContent.trim().split('|').map(v => `<label><input type="${r ? 'radio' : 'checkbox'}" name="${r || c}" value="${v}"> ${v}</label>`).join(''); });
+try { document.getElementById('ogretmen').value = localStorage.getItem('dzp_ad') || ''; document.getElementById('ders').value = localStorage.getItem('dzp_ders') || ''; } catch (e) {}
+const msj = (t, ok) => { document.getElementById('sonuc').innerHTML = `<div class="msj ${ok ? 'ok' : 'h'}">${t}</div>`; window.scrollTo(0, 0); };
+cagir('dzpBilgi', T).then(b => { document.getElementById('ust').textContent = `${b.okul || 'Okulumuz'} · etkinlik bildirimi${b.koordinator ? ' · koordinatör ' + b.koordinator : ''}`; })
+  .catch(e => { msj(e.message || 'Bu bağlantı geçerli değil.'); document.getElementById('f').style.display = 'none'; });
+function kucult(f, boy, q) {
+  return new Promise((ok, no) => { const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => { const k = Math.min(1, boy / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', q).split(',')[1]); };
+    img.onerror = () => no(new Error('Fotoğraf okunamadı: ' + f.name)); img.src = u; });
+}
+document.getElementById('dosya').addEventListener('change', e => {
+  const l = [...e.target.files].slice(0, 4); if (e.target.files.length > 4) msj('En fazla 4 fotoğraf eklenebilir; ilk dördü alındı.');
+  document.getElementById('onizle').innerHTML = l.map(f => `<img src="${URL.createObjectURL(f)}" alt="">`).join('');
+});
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, b = document.getElementById('gonder'), v = {};
+  new FormData(f).forEach((x, k) => { if (k in v) v[k] = [].concat(v[k], x); else v[k] = x; });
+  const dosyalar = [...document.getElementById('dosya').files].slice(0, 4);
+  if (dosyalar.length && !document.getElementById('izin').checked) return msj('Fotoğraf göndermek için paylaşım izni kutusunu işaretleyin ya da fotoğrafları kaldırın.');
+  const p = PLAN.find(x => String(x[0]) === String(v.madde)); v.ad = p ? p[3] : '';
+  try { localStorage.setItem('dzp_ad', v.ogretmen || ''); localStorage.setItem('dzp_ders', v.ders || ''); } catch (er) {}
+  b.disabled = true; b.textContent = 'Gönderiliyor…';
+  try {
+    const r = await cagir('dzpGonder', T, v); let n = 0;
+    for (const d of dosyalar) { b.textContent = `Fotoğraf yükleniyor (${++n}/${dosyalar.length})…`; const buyuk = await kucult(d, 1600, .8), kucuk = await kucult(d, 220, .6); await cagir('dzpFoto', T, r.id, buyuk, kucuk); }
+    f.reset(); document.getElementById('onizle').innerHTML = ''; document.getElementById('tarih').value = bugun; acik();
+    try { document.getElementById('ogretmen').value = localStorage.getItem('dzp_ad') || ''; document.getElementById('ders').value = localStorage.getItem('dzp_ders') || ''; } catch (er) {}
+    msj(`Teşekkürler, bildiriminiz koordinatöre ulaştı${dosyalar.length ? ' (' + dosyalar.length + ' fotoğrafla)' : ''}. Başka bir etkinlik için formu yeniden doldurabilirsiniz.`, true);
+  } catch (er) { msj(er.message || String(er)); }
+  b.disabled = false; b.textContent = 'Bildirimi gönder';
+});
+</script></body></html>
