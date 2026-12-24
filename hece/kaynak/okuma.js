@@ -1,0 +1,61 @@
+// Okuma merdiveni: harften cümleye 7 basamak. Her basamakta öğret → birlikte yap → yardımsız yokla → başka gün yeniden yokla.
+export const BAS=[null,
+ {ad:"İki sesi birleştirme",or:"a + n = an",ne:"Yan yana iki harfi tek seste okur.",ev:"Kâğıda “an, al, et” yazın. Parmağını ilk harften ikinciye kaydırırken sesi kesmesin: “aaan”."},
+ {ad:"Seslerin yeri değişince",or:"an ↔ na",ne:"Aynı iki harfin sırası değişince hecenin de değiştiğini bilir.",ev:"İki harf kartını yan yana koyup yerlerini değiştirin: an, na. Her seferinde soldan başlayarak okusun."},
+ {ad:"Bir harfi değiştirme",or:"an → en → in",ne:"Tek harf değişince hangi sesin değiştiğini ve hangisinin kaldığını bilir.",ev:"“an” yazın, yalnız ilk harfi silip değiştirin: en, in, on. “Ne değişti, ne aynı kaldı?” diye sorun."},
+ {ad:"Üç sesli hece",or:"ta + n = tan",ne:"Hazır okuduğu heceye bir ses daha ekleyip okur.",ev:"Önce “ka” okusun, sonra sonuna harf ekleyin: kar, kal, kan. Baştan harf harf başlamasın, “ka”dan sürdürsün."},
+ {ad:"Heceden kelimeye",or:"ne + ne → na + ne = nane",ne:"İki heceyi durmadan birleştirir, çıkan kelimenin anlamını bulur.",ev:"Kelimeyi ortadan kâğıtla kapatın. Önce ilk hece, sonra ikinci, sonra tamamı. Ardından “Bu ne demek?” diye sorun."},
+ {ad:"Uzun kelime",or:"ke + le + bek",ne:"Üç ve daha çok heceli kelimeyi heceleyerek okur.",ev:"Kelimeyi alkışlayarak hecelere ayırın, sonra yazılısını okusun: ke-le-bek."},
+ {ad:"Kelimeden cümleye",or:"Kedi süt içti.",ne:"Cümleyi okur, kim ve ne sorularını cevaplar.",ev:"Her cümleden sonra “Kim?”, “Ne yaptı?” diye sorun. Cevap veremezse cümleyi bir kez de siz okuyun."}];
+BAS[5].or="na + ne = nane";
+export function okumaKur(A){const{$,D,R,RESIM,KEL,kar,kac,bek,sec,biliyor,kelimeler,benzer,yanlisHece,heceli,cumleli,cal,tik,bip,dogruSes,cekme,secmeli,hangiSes,dizme,OY,kaydet,liste,efekt}=A,SES="aeıioöuü",unlu=c=>SES.includes(c);
+const net=()=>D.net.filter(biliyor);
+const HAV={1:()=>net().filter(h=>h.length===2&&unlu(h[0])&&!unlu(h[1])),2:()=>net().filter(h=>h.length===2&&!unlu(h[0])),3:()=>net().filter(h=>h.length===2&&komsu(h).length),4:()=>net().filter(h=>h.length===3&&!unlu(h[0])&&unlu(h[1])&&!unlu(h[2])),5:()=>kelimeler().filter(k=>k.h.length===2),6:()=>kelimeler().filter(k=>k.h.length>2),7:()=>D.cum.filter(c=>biliyor(c.c))};
+const komsu=h=>net().filter(x=>x.length===h.length&&x!==h&&[...x].filter((c,i)=>c!==h[i]).length===1),ad=x=>typeof x==="string"?x:x.w||x.c,yeter=n=>HAV[n]().length>=(n>4?3:4);
+/* durum yalnızca kayıtlardan çıkar: sınavı geçti → başka gün yine geçti → kesin */
+function merdiven(){const d={};for(let n=1;n<8;n++)d[n]={n,durum:yeter(n)?"yeni":"kapali",dog:0,top:0,cesit:new Set,sinav:0};
+  for(const o of liste()){const gun=new Date(o.bas).toDateString(),s={};for(const k of o.k||[]){const e=d[k.a];if(!e)continue;e.top++;e.dog+=k.o;e.cesit.add(k.s);if(e.durum==="yeni")e.durum="calisiyor";if(k.y){(s[k.a]||(s[k.a]=[])).push(k.o)}}
+   for(const n in s){const l=s[n];if(l.length<3)continue;const e=d[n],ok=l.reduce((a,b)=>a+b,0)/l.length>=.79;e.sinav++;e.son=[l.reduce((a,b)=>a+b,0),l.length,o.bas];if(ok){if(e.durum==="gecti"&&e.gun!==gun)e.durum="kesin";else if(e.durum!=="kesin"&&e.durum!=="gecti"){e.durum="gecti";e.gun=gun;e.t=o.bas}}else{e.durum="calisiyor";e.gun=null}}}return d}
+const simdi=()=>{const m=merdiven();for(let n=1;n<8;n++)if(m[n].durum==="yeni"||m[n].durum==="calisiyor")return n;return[7,6,5].find(yeter)||1};
+const tekrarGerek=()=>{const m=merdiven(),b=new Date().toDateString();return[1,2,3,4,5,6,7].filter(n=>m[n].durum==="gecti"&&m[n].gun!==b)};
+let et=null;const etiket=()=>et||{};const ile=async(a,y,f)=>{const e=et;et={a,...(y?{y:1}:{})};try{return await f()}finally{et=e}};
+/* serüvendeki hedef, taş, istiridye soruları: çoğu bu basamaktan, bir kısmı eskilerden */
+function soruAl(){let n=simdi();const m=merdiven(),esk=[1,2,3,4,5,6].filter(i=>i<n&&m[i].durum!=="kapali");if(esk.length&&Math.random()<.3)n=esk[Math.random()*esk.length|0];if(n===7)n=yeter(6)&&Math.random()<.5?6:5;if(!HAV[n]().length)n=[1,2,4,5].find(i=>HAV[i]().length);
+  if(n<5){const h=sec(HAV[n](),"s",1)[0];let y=n===2?[[...h].reverse().join("")]:n===3?kar(komsu(h)):[];y=[...new Set([...y,...yanlisHece(h,{h:[h],w:h},0)])].filter(x=>x!==h).slice(0,2);while(y.length<2){const z=kar(HAV[n]()).find(x=>x!==h&&!y.includes(x));if(!z)break;y.push(z)}return{n,t:"s",dogru:h,dizi:kar([h,...y]),ses:["s:"+h]}}
+  const k=sec(HAV[n](),"k",1,x=>x.w)[0],y=benzer(k,kelimeler()).slice(0,2);return{n,t:"k",dogru:k.w,dizi:kar([k.w,...y.map(x=>x.w)]),ses:["k:"+k.w],k}}
+const soruKaydet=(q,x,i=0)=>ile(q.n,0,()=>kaydet({t:q.t,s:q.dogru,x:x.map(c=>[q.dogru,c]),o:x.length?0:1,i}));
+/* ---------- etkinlikler ---------- */
+const canli=()=>{const t=A.tur();return()=>A.canli(t)};
+// Çevir: aynı iki harf, iki ayrı hece
+async function cevir(h){const c=canli(),t=[...h].reverse().join(""),var_=net().includes(t);
+  await new Promise(b=>{let y=0,n=0;A.soru(`<div class="cek cevir"><div class="cekp" id="cv2">${[...h].map((x,i)=>`<span class="h${i} yan">${x}</span>`).join("")}</div></div><button class="but" id="cvb">Çevir</button><button class="but mini" id="ileri" hidden>Tamam</button>`);cal("s:"+h);
+   $("cvb").onclick=()=>{y=1-y;n++;const s=$("cv2").children,g=s[1].offsetLeft-s[0].offsetLeft;s[0].style.transform=`translateX(${y?g:0}px)`;s[1].style.transform=`translateX(${y?-g:0}px)`;tik();const k=y?t:h;setTimeout(()=>c()&&cal("s:"+k),420);if(n>=3)$("ileri").hidden=false};$("ileri").onclick=()=>b()});if(!c())return;
+  for(const d of kar(var_?[h,t]:[h])){await secmeli({ust:'<div class="soru"><div class="asoz"><b>Hangisi?</b></div></div>',giris:"u:o_hangi",ses:["s:"+d],dizi:kar([h,t]),dogru:d,html:kac,kayit:y=>({t:"s",s:d,x:y.map(z=>[d,z])}),sonra:["s:"+d]});if(!c())return}}
+// Değiştir: tek harf değişir, zincir sürer
+async function degistir(h,adet=3){const c=canli();let s=h;const gor=new Set([h]);A.soru("");for(let i=0;i<adet;i++){const a=kar(komsu(s).filter(x=>!gor.has(x)))[0];if(!a)break;const p=[...a].findIndex((x,j)=>x!==s[j]);gor.add(a);const ben=A.yanlisHarf(a[p]).filter(x=>unlu(x)===unlu(a[p])&&x!==s[p]).slice(0,2);while(ben.length<2){const z=kar(A.ayar().h).find(x=>x!==a[p]&&x!==s[p]&&!ben.includes(x)&&unlu(x)===unlu(a[p]))||kar(A.ayar().h).find(x=>x!==a[p]&&!ben.includes(x));if(!z)break;ben.push(z)}const x=[];
+   await new Promise(b=>{const ses=["s:"+a];A.soru(`<div class="soru"><div class="deg">${[...s].map((q,j)=>`<span class="${j===p?"bos2":""}">${q}</span>`).join("")}</div></div><div class="par">${kar([a[p],...ben]).map(q=>`<button class="sec">${q}</button>`).join("")}</div>`,...ses);cal(...(i?["s:"+s,200]:["s:"+s,250,"u:o_degis"]),...ses);let bt=0,y=0;
+    for(const e of $("alan").querySelectorAll(".sec"))e.onclick=async()=>{if(bt||e.classList.contains("y"))return;if(e.textContent===a[p]){bt=1;const k=$("alan").querySelector(".bos2");k.textContent=a[p];k.className="ok2";e.classList.add("ok");dogruSes();kaydet({t:"d",s:s+" → "+a,x,o:x.length?0:1});await cal("s:"+a,150,"s:"+a);await bek(300);if(c())b()}else{x.push([a[p],e.textContent]);e.classList.add("y");tik();y++;if(y>=2)[...$("alan").querySelectorAll(".sec")].find(q=>q.textContent===a[p]).classList.add("bak");cal("u:tekrar1",...ses)}}});if(!c())return;s=a}}
+// Davul: kaç hece?
+async function say(k){const c=canli();await new Promise(b=>{let n=0,bt=0;A.soru(`<div class="soru">${R(k.w)}<div class="kutu" id="sayk"></div></div><button class="but davul" id="dav" aria-label="Davul">${R("davul")}</button><button class="but mini" id="ileri" disabled>Tamam</button>`,"k:"+k.w);cal("u:o_say","k:"+k.w);const y=[];
+   $("dav").onclick=()=>{if(bt||n>5)return;n++;bip([190,0,.18,.25,"triangle"]);$("sayk").innerHTML="<span>●</span>".repeat(n);$("ileri").disabled=false;$("dav").classList.remove("hop");void $("dav").offsetWidth;$("dav").classList.add("hop")};
+   $("ileri").onclick=async()=>{if(bt)return;if(n===k.h.length){bt=1;dogruSes();kaydet({t:"n",s:k.w,x:y,o:y.length?0:1});$("sayk").innerHTML=k.h.map((h,i)=>`<span class="h${i%2}">${h}</span>`).join("");await cal(...k.h.flatMap(h=>["s:"+h,120]),"k:"+k.w);if(c())b()}else{y.push([String(k.h.length),String(n)]);n=0;$("sayk").innerHTML="";$("ileri").disabled=true;tik();cal("u:tekrar1",...(y.length>1?k.h.flatMap(h=>["s:"+h,350]):["k:"+k.w]))}}})}
+const yazidanSese=h=>hangiSes(h,net().filter(x=>x.length===h.length));
+const kelimeResim=(k,yardim)=>{let ip=0;const p=kelimeler(),s=secmeli({ust:`<div class="soru"><div class="kelime">${heceli(k.w,k.h)}</div>${yardim?A.IPUCU:""}</div>`,dizi:kar([k,...benzer(k,p)]),dogru:k,html:x=>R(x.w),kayit:y=>({t:"k",s:k.w,x:y.map(c=>[k.w,c.w]),i:ip}),sonra:["k:"+k.w]});if(yardim)$("ipucu").onclick=()=>{ip=1;cal(...k.h.flatMap(h=>["s:"+h,150]))};return s};
+const cumleSor=async c=>{const u=`<div class="soru"><div class="cumle">${cumleli(c.c)}</div></div>`,q=canli();for(const[s,dg,yl]of[["kim",c.k,[c.yk,c.n]],["ne",c.n,[c.yn,c.k]]]){await secmeli({ust:u,ses:["u:"+s],dizi:kar([dg,...yl]),dogru:dg,html:x=>R(x),kayit:y=>({t:"a",s:c.c+(s==="kim"?" Kim?":" Ne?"),x:y.map(z=>[dg,z])})});if(!q())return}await cal("c:"+c.c)};
+/* ders: ilkeyi göster, birlikte yap */
+async function ders(n=simdi()){const c=canli();await ile(n,0,async()=>{const al=(m,t="j")=>sec(HAV[n](),t,m,ad);cal("u:o_"+n);
+  if(n===1)for(const h of al(3)){await cekme([...h],"",0);if(!c())return;await cal("s:"+h,300,"s:"+h);if(!c())return;await yazidanSese(h);if(!c())return}
+  if(n===2)for(const h of al(2)){await bek(h?200:0);await cevir(h);if(!c())return}
+  if(n===3)for(const h of al(1)){await degistir(h,4);if(!c())return}
+  if(n===4)for(const h of al(3)){await cal("s:"+h.slice(0,2));await cekme([h.slice(0,2),h[2]],"",0);if(!c())return;await cal("s:"+h,250,"s:"+h);if(!c())return;await yazidanSese(h);if(!c())return}
+  if(n===5||n===6){const l=al(3,"b");await say(l[0]);if(!c())return;for(const k of l.slice(0,2)){await dizme(k,k.h,"b",0);if(!c())return}const k=l[2]||l[0];await cekme(k.h,"",0);if(!c())return;await kelimeResim(k,1)}
+  if(n===7)await OY.adim(true)})}
+/* küçük kilit: serüvende sandık açma */
+async function kilit(m=2){const n=simdi(),c=canli();await ile(n,0,async()=>{const l=sec(HAV[n](),n<5?"j":"k",m,ad);for(const x of l){if(n===2){await cekme([...x],"",0);if(!c())return;await yazidanSese(x)}else if(n===3)await degistir(x,2);else if(n<5){await cekme(n===4?[x.slice(0,2),x[2]]:[...x],"",0);if(!c())return;await yazidanSese(x)}else if(n<7){await cekme(x.h,"",0);if(!c())return;await kelimeResim(x,1)}else await cumleSor(x);if(!c())return}})}
+/* Bilge kapısı: yardımsız yoklama; daha önce sorulmamış öğeler öne alınır ki ezber değil kural ölçülsün */
+async function sinav(){const c=canli(),tk=tekrarGerek().slice(0,1),n=simdi(),m0=merdiven()[n].durum,is=[...tk.map(a=>[a,3]),[n,5]];cal(tk.length?"u:o_tekrar":"u:o_sinav");await bek(300);const g=new Set(liste().flatMap(o=>(o.k||[]).map(k=>k.s)));
+  for(const[a,m]of is){const l=[...kar(HAV[a]().filter(x=>!g.has(ad(x)))),...kar(HAV[a]().filter(x=>g.has(ad(x))))].slice(0,a===7?3:m);await ile(a,1,async()=>{for(const x of l){if(a<5)await yazidanSese(x);else if(a<7)await kelimeResim(x,0);else await cumleSor(x);if(!c())return}});if(!c())return}
+  const m=merdiven()[n];return{n,gecti:m.durum==="gecti"||m.durum==="kesin",ilk:m0!=="gecti"&&m0!=="kesin",son:m.son}}
+function panel(){const m=merdiven(),s=simdi(),A2={kapali:["Yeterli harf açılmadı",""],yeni:["Sırada",""],calisiyor:["Çalışıyor","orta"],gecti:["Geçti, başka gün yeniden yoklanacak","iyi"],kesin:["Kavradı, başka gün de doğruladı","iyi"]};
+  return`<h2>Okuma merdiveni</h2><p>Serüvende çocuk bu basamakları sırayla çıkar. Basamağı geçmesi için günün sonundaki Bilge kapısında yardımsız en az 5 soruda 4 doğru yapması gerekir. Başka bir gün yeniden doğru yaparsa “kavradı” sayılır, yapamazsa basamak yeniden açılır.</p>${[1,2,3,4,5,6,7].map(n=>{const e=m[n],b=BAS[n],[t,k]=A2[e.durum];return`<div class="merd ${k} ${n===s?"sim":""}"><b class="mno">${e.durum==="kesin"?"★":n}</b><div><strong>${b.ad}</strong> <span class="mor">${b.or}</span><small>${b.ne}</small><small><b>${t}</b>${e.top?`. ${e.top} denemede ${e.dog} ilk seferde doğru`:""}${e.son?`. Son yoklama: ${e.son[1]} soruda ${e.son[0]} doğru`:""}</small>${n===s?`<p><b>Evde:</b> ${b.ev}</p>`:""}</div></div>`}).join("")}`}
+return{merdiven,simdi,soruAl,soruKaydet,ders,kilit,sinav,panel,etiket,BAS}}
