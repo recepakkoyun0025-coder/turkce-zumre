@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Sabırmatik 6A</title>
+<meta name="claude:search" content="Nadide Hoca için hazırlanmış şakalı bir ders öncesi uygulaması. Çizilmiş bir zikirmatiğe basıp 99'a kadar sabır sayılır, yolda sürprizler çıkar; sınıfa giriş taraması, sürpriz kutusu, Hocaaam oyunu, ses efektleri ve rütbeler vardır. Sarı ve turkuaz, neşeli görünümlü bir mizah sayfası, sayaç ve hediye uygulaması.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Sabırmatik 6A">
+<meta property="og:description" content="Nadide Hocam, sabır pilinizi doldurmadan 6A'ya girmeyin.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sabırmatik">
+<meta name="theme-color" content="#ffd02e">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=VT323&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffd02e;--t:#0b8a8f;--td:#075e66;--r:#e0234e;--ink:#1b1838;--w:#fffdf5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--y);color:var(--ink);font:500 17px/1.5 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,5vw,42px);line-height:1.08;font-weight:800;text-wrap:balance}
+button{font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;color:inherit;border:0;cursor:pointer;min-height:46px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.b{background:var(--ink);color:#fff;border-radius:14px;padding:12px 22px;box-shadow:0 5px 0 #0006}.b:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
+.band{padding:clamp(36px,6vw,68px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,60px);align-items:center}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{padding-top:18px;padding-bottom:36px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:800;font-size:20px}
+#snd{background:#fff8;border-radius:12px;padding:8px 14px;font-size:15px}
+#hello{margin-top:12px;font-size:18px;max-width:34ch}
+.hava{margin-top:16px;background:var(--w);border-radius:18px;padding:14px 18px;max-width:420px}.hava b{display:block;color:var(--r)}
+.kind{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.kind button{background:var(--w);border-radius:12px;padding:10px 14px;font-size:16px}.kind .on{background:var(--td);color:#fff}
+.dev{position:relative;width:min(100%,400px);margin:auto}.dev svg{display:block;width:100%;height:auto;overflow:visible}
+.dev button{position:absolute;background:none;border-radius:50%;min-height:0;padding:0}
+#push{left:35.5%;top:47%;width:29%;height:23.5%}#rst{left:64%;top:42%;width:12%;height:10%}
+#btn{transition:transform .07s}.press #btn{transform:translateY(5px)}
+#say{background:var(--ink);color:#fff;border-radius:18px;padding:12px 18px;min-height:76px;display:grid;place-items:center;text-align:center;line-height:1.35;max-width:400px;margin:6px auto 0}
+.dance{animation:da .5s 5}@keyframes da{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.shake{animation:sh .1s 6}@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(max-width:640px){.dev{width:min(100%,340px)}#top .two{gap:14px}.hava{max-width:400px;margin:14px auto 0}#hello{margin-top:6px;font-size:16px}.kind{margin-top:10px}.kind button{padding:8px 11px;font-size:15px}}
+</style>
+<header class="band" id="top"><div class="in">
+<div class="bar"><span>Sabırmatik 6A</span><button id="snd" aria-pressed="true">Ses açık</button></div>
+<div class="two">
+<div><h1 id="greet">Hoş geldiniz Nadide Hocam</h1><p id="hello">6A'ya girmeden önce sabır pilinizi dolduralım. Büyük düğmeye basmanız yeterli.</p>
+<div class="kind"><button data-k="33">33'lük</button><button data-k="99">99'luk</button><button data-k="z" class="on">Zikirmatik</button></div>
+<div class="hava"><b>6A hava durumu</b><span id="hava"></span></div></div>
+<div><div class="dev" id="dev">
+<svg viewBox="0 0 400 490" aria-hidden="true">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1fb3b5"/><stop offset="1" stop-color="#087279"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5c78"/><stop offset="1" stop-color="#c3123d"/></linearGradient></defs>
+<ellipse cx="200" cy="212" rx="172" ry="196" fill="none" stroke="#8a5a00" stroke-width="3"/>
+<g id="beads"></g>
+<g stroke="#7d0f2c" stroke-width="3" stroke-linecap="round"><path d="M200 446v36M193 446l-7 34M207 446l7 34M187 445l-13 31M213 445l13 31"/></g>
+<path d="M190 398h20l5 34q-15 9-30 0z" fill="#e0234e"/><ellipse cx="200" cy="440" rx="17" ry="8" fill="#c3123d"/>
+<path d="M115 82q85-40 170 0 34 18 28 90-6 84-46 152-26 40-67 40t-67-40q-40-68-46-152-6-72 28-90z" fill="#064a51" transform="translate(7 9)" opacity=".35"/>
+<path d="M115 82q85-40 170 0 34 18 28 90-6 84-46 152-26 40-67 40t-67-40q-40-68-46-152-6-72 28-90z" fill="url(#g1)"/>
+<path d="M117 92q83-37 166 0" fill="none" stroke="#9ff0ec" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<rect x="112" y="102" width="176" height="92" rx="14" fill="#064a51"/><rect x="120" y="110" width="160" height="76" rx="8" fill="#bfd3a0"/>
+<g id="lcd"></g><text id="lt" x="128" y="178" font-family="VT323,monospace" font-size="19" fill="#1d2b12">SABIR HAZIR</text>
+<circle cx="280" cy="230" r="14" fill="#064a51"/><circle cx="280" cy="228" r="11" fill="#ffd02e"/><text x="280" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#d8fffb">sıfırla</text>
+<circle cx="200" cy="288" r="58" fill="#064a51"/><circle cx="200" cy="294" r="49" fill="#8c0c2b"/>
+<g id="btn"><circle cx="200" cy="286" r="49" fill="url(#g2)"/><path d="M164 268q12-22 38-22" fill="none" stroke="#ffc2cd" stroke-width="6" stroke-linecap="round"/><text id="bt" x="200" y="294" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">SABIR</text></g>
+</svg>
+<button id="push" aria-label="Bir sabır say"></button><button id="rst" aria-label="Sayacı sıfırla"></button></div>
+<div id="say" role="status">Basın bakalım, 99'da büyük sürpriz var.</div></div>
+</div></div></header>
+
+<style>
+#scan{background:var(--td);color:#fff}.con{background:#04272c;border-radius:18px;padding:18px;font:21px/1.3 VT323,monospace;min-height:318px;color:#a9f5cf}
+.con div{display:flex;justify-content:space-between;gap:12px}.con i{font-style:normal;text-align:right;color:var(--y)}#scan p{margin:12px 0 20px}#scan .b{background:var(--y);color:var(--ink)}
+</style>
+<section class="band" id="scan"><div class="in two"><div><h2>Sınıfa giriş taraması</h2><p>Kapıyı açmadan önce sistem kontrolü şart. Her taramada sonuç değişir.</p><button class="b" id="go">Taramayı başlat</button></div>
+<div class="con" id="con" role="log"><div><span>C:\6A&gt; kapi_kontrol.exe</span></div><div><span>Kapıya mesafe</span><i>5 adım</i></div><div><span>Geri dönme ihtimali</span><i>kapalı</i></div><div><span>Komut bekleniyor_</span></div></div></div></section>
+
+<style>
+#gift{background:var(--r);color:#fff}#gift p{margin-top:10px}.box{background:none;width:100%;padding:0}.box svg{width:min(100%,250px);display:block;margin:auto;overflow:visible}
+#lid{transition:transform .35s;transform-origin:220px 90px}.open #lid{transform:translate(18px,-34px) rotate(16deg)}
+.card{background:var(--w);color:var(--ink);border-radius:20px;padding:24px;margin-top:18px;min-height:180px;transform:rotate(-1.2deg);box-shadow:9px 9px 0 #8c0c2b}.card b{color:var(--r);font-size:16px}.card h3{font-size:25px;line-height:1.15;margin:2px 0 8px}
+</style>
+<section class="band" id="gift"><div class="in two"><button class="box" id="box" aria-label="Sürpriz kutusunu aç"><svg viewBox="0 0 260 240"><path d="M30 100h200l-12 126H42z" fill="#0b8a8f"/><path d="M160 100h70l-12 126h-58z" fill="#075e66"/><path d="M112 100h36v126h-36z" fill="#ffd02e"/><g id="lid"><rect x="18" y="68" width="224" height="38" rx="7" fill="#1fb3b5"/><path d="M112 68h36v38h-36z" fill="#ffe27a"/><path d="M130 66c-50-6-72-44-44-56 24-8 40 24 44 56 4-32 20-64 44-56 28 12 6 50-44 56z" fill="none" stroke="#ffd02e" stroke-width="13"/></g></svg></button>
+<div><h2>Sürpriz kutusu</h2><p>Kutuya dokunun. İçinden her seferinde başka bir şey çıkar.</p><div class="card" role="status"><b id="gt">Not</b><h3 id="gh">Bu uygulama size özel</h3><p id="gp">"Hocam, 99'luk tesbih yolda. Gelene kadar zikirmatikle idare edin." Recep Hoca</p></div></div></div></section>
+
+<style>
+#game .top{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin:14px 0}#game .top span{font-weight:800;font-size:21px}
+#field{position:relative;height:380px;border-radius:22px;overflow:hidden;background:#1d5a45;border:12px solid #9a5b1f}
+#field>p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font-size:21px;white-space:pre-line}
+.q{position:absolute;background:#fff;border-radius:18px 18px 18px 3px;padding:10px 14px;font-size:16px;animation:pop .18s}.q.gold{background:var(--y)}.q.calm{background:#9fe3dd}@keyframes pop{from{transform:scale(.3)}}
+</style>
+<section class="band" id="game"><div class="in"><h2>Hocaaam! oyunu</h2><p>20 saniyede kaç "Hocam!" cevaplayabilirsiniz? Sarılar 5 puan. Turkuaz olan sessizce dersi dinliyor, ona dokunmayın.</p>
+<div class="top"><button class="b" id="play">Oyunu başlat</button><span>Puan <span id="sc">0</span></span><span>Süre <span id="tm">20</span></span><span>Rekor <span id="bs">0</span></span></div><div id="field"><p id="fm">Tahta hazır, 6A hazır.
+Siz hazır mısınız?</p></div></div></section>
+
+<style>
+#fx{background:var(--w)}.pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-top:20px}.pads button{background:var(--t);color:#fff;border-radius:18px;min-height:92px;font-size:20px;padding:10px;box-shadow:0 7px 0 var(--td)}.pads button:nth-child(3n+2){background:var(--r);box-shadow:0 7px 0 #8c0c2b}.pads button:nth-child(3n){background:var(--y);color:var(--ink);box-shadow:0 7px 0 #c99500}.pads button:active{transform:translateY(5px);box-shadow:0 2px 0 #0005}
+</style>
+<section class="band" id="fx"><div class="in"><h2>Cep tipi ses efektleri</h2><p>Sınıfta da işe yarar. Doğru cevaba alkış, kimse parmak kaldırmazsa cırcır böceği.</p><div class="pads" id="pads"></div></div></section>
+
+<style>
+#rank{background:var(--t);color:#fff}.mood{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}.mood .b{background:var(--w);color:var(--ink)}#undo{background:none;text-decoration:underline;color:#fff;padding:6px 0}
+.r{background:var(--w);color:var(--ink);border-radius:22px;padding:24px;text-align:center}.r strong{display:block;font-size:76px;line-height:1;font-weight:800;color:var(--r)}.r h3{font-size:27px;line-height:1.15;margin:10px 0 12px}.pr{height:16px;border-radius:9px;background:#d9e8e4;overflow:hidden;margin-bottom:8px}.pr i{display:block;height:100%;background:var(--r);transition:width .4s}
+</style>
+<section class="band" id="rank"><div class="in two"><div><h2>Dersten çıktınız mı?</h2><p>Her 6A dersi rütbe kazandırır. Bugün nasıldı?</p><div class="mood"><button class="b" data-m="0">Sakindi</button><button class="b" data-m="1">Bildiğiniz gibi</button><button class="b" data-m="2">Çayımı verin</button></div><p id="mr" role="status"></p><button id="undo" hidden>Son dersi geri al</button></div>
+<div class="r"><strong id="ln">0</strong>tamamlanan 6A dersi<h3 id="rn"></h3><div class="pr"><i id="rp"></i></div><span id="rx"></span></div></div></section>
+
+<style>
+dialog{border:0;border-radius:22px;padding:24px;width:min(420px,92vw);background:var(--w);color:var(--ink);text-align:center}dialog::backdrop{background:#1b1838b8}dialog h3{font-size:27px;line-height:1.15;margin-bottom:10px}dialog .b{margin-top:18px}
+dialog.blue{width:100vw;height:100%;max-width:none;max-height:none;border-radius:0;background:#1262c4;color:#fff;text-align:left;padding:12vh 8vw}dialog.blue h3{font-size:clamp(28px,6vw,46px)}dialog.blue .f{font-size:90px;line-height:1.1;font-weight:700}dialog.blue p{max-width:52ch}
+.cap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}.cap button{padding:0;border-radius:6px;overflow:hidden}.cap button.s{outline:5px solid var(--t);outline-offset:-5px}.cap svg{display:block;width:100%}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+</style>
+<dialog id="dlg"><div id="db"></div><button class="b" id="dc">Tamam</button></dialog>
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=i=>document.getElementById(i),pick=a=>a[Math.random()*a.length|0],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S={n:0,visits:0,best:0,les:0,snd:true,decks:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('sabirmatik')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sabirmatik',JSON.stringify(S))}catch(e){}};
+// Karıştırılmış deste: hepsi çıkmadan hiçbiri tekrar etmez
+const draw=(k,a)=>{let d=(S.decks[k]||[]).filter(i=>i<a.length);if(!d.length){d=a.map((_,i)=>i);for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}}const v=a[d.pop()];S.decks[k]=d;save();return v};
+
+/* Karşılama */
+const now=new Date(),day=now.getDay(),hr=now.getHours();
+const G=[["Hoş geldiniz Nadide Hocam","6A sizi bekliyor. Sesleri buraya kadar geliyor zaten."],["Nadide Hocam, sistem hazır","Sabır pili takılı, ses yalıtımı maalesef stokta yok."],["Cesaretiniz için teşekkürler","6A'ya kendi isteğiyle yürüyen kahramanlar için geliştirildi."],["Yine siz, yine 6A","Bu ikilinin dizisi çekilse sezon finali hiç gelmez."],["Derin bir nefes alın hocam","Verdiniz mi? Güzel. Bir tane de yedek alın, içeride lazım olur."],["Bugün o gün Nadide Hocam","Hangi gün mü? 6A'nın sessiz durduğu gün. Şaka şaka, sayaca geçelim."],["Bağlantı kuruluyor: 6A","Sinyal çok güçlü. Hatta fazla güçlü, koridordan duyuluyor."],["Nadide Hocam giriş yaptı","Kullanıcı adı: efsane. Parola: yasabir99"],["Kemerlerinizi bağlayın hocam","6A Havayolları'na hoş geldiniz. Hafif türbülans beklenmektedir."],["Hocam, gülümseyin","Çocuklar gülümseyen öğretmenden şüphelenir, ilk beş dakika sessiz kalırlar."],["Kahraman giriş yapıyor","Pelerininizi evde unutmuşsunuz, sorun değil. Flash bellek de olur."],["Nadide Hocam, sizi özledik","Biz derken: Sabırmatik ve 6A. Özellikle 6A."]];
+let g=draw('g',G);
+if((day===0||day===6)&&Math.random()<.7)g=["Hocam bugün hafta sonu!","6A bugün yok. Siz bu uygulamayı neden açtınız? Özlediniz, itiraf edin."];
+else if(day===1&&Math.random()<.4)g=["Pazartesi ve 6A, aynı gün","Sistem bu kombinasyon için 99 yerine 198 önerir."];
+else if(day===5&&Math.random()<.4)g=["Bugün cuma hocam!","Son düzlük. 6A da bunu biliyor, enerjileri o yüzden yüzde 200."];
+else if(hr>=18&&Math.random()<.6)g=["Hocam bu saatte 6A yok","Akşam akşam sabır depoluyorsanız takdir ettik."];
+if(!S.visits)g=["Hoş geldiniz Nadide Hocam","33'lük yetmez dediniz, 99'luğu teklif ettik, zikirmatik istediniz. Buyurun, bilişimci modeli."];
+S.visits++;save();$('greet').textContent=g[0];$('hello').textContent=g[1];
+$('hava').textContent=draw('h',["Parçalı gürültülü. Öğleden sonra yer yer \"hocam\" sağanağı.","Arka sıralarda kuvvetli fısıltı, saatte 90 kelime.","Sabah saatlerinde sis: kimse ödevi göremiyor.","Yüksek enerji cephesi kapıdan giriş yapıyor.","Silgi yağışı bekleniyor. Şemsiye önerilir.","Güneşli. Meteoroloji de inanamadı, tekrar ölçüyor.","\"Tuvalete gidebilir miyim\" dalgası kuzeyden yaklaşıyor.","Hissedilen öğrenci sayısı: 340."]);
+
+if(innerWidth<=640)$('say').after(document.querySelector('.hava'));
+
+/* Ses */
+let ac;const A=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
+const tone=(f,t,d,type='sine',v=.2,f2)=>{const c=A(),o=c.createOscillator(),a=c.createGain(),s=c.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);a.gain.setValueAtTime(v,s);a.gain.exponentialRampToValueAtTime(.0008,s+d);o.connect(a).connect(c.destination);o.start(s);o.stop(s+d)};
+const noise=(t,d,v,fr)=>{const c=A(),b=c.createBuffer(1,Math.max(1,c.sampleRate*d|0),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length)**2;const s=c.createBufferSource(),f=c.createBiquadFilter(),a=c.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=fr;a.gain.value=v;s.connect(f).connect(a).connect(c.destination);s.start(c.currentTime+t)};
+const FX={click(){tone(1500,0,.04,'square',.07)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,'triangle',.25))},err(){tone(190,0,.18,'sawtooth',.13);tone(140,.2,.3,'sawtooth',.13)},pop(){tone(500,0,.09,'sine',.2,1100)},
+alkis(){for(let i=0;i<170;i++)noise(Math.random()*2.6,.03+Math.random()*.03,.55,900+Math.random()*1700)},trampet(){for(let i=0;i<34;i++)noise(i*.045,.07,.25+i*.014,1300);noise(1.6,.9,1,5200);tone(90,1.6,.4,'sine',.5,45)},trombon(){[311,294,277].forEach((f,i)=>tone(f,i*.36,.33,'sawtooth',.14));tone(262,1.08,1.3,'sawtooth',.16,205)},circir(){for(let k=0;k<5;k++)for(let i=0;i<4;i++)tone(4300,k*.62+i*.055,.04,'sine',.12)},zil(){for(let i=0;i<26;i++){tone(i%2?1180:1420,i*.06,.1,'triangle',.18)}},gong(){[98,147,211,263,391].forEach((f,i)=>tone(f,0,3.2-i*.4,'sine',.22/(1+i*.4)))}};
+const snd=(k,force)=>{if(S.snd||force)try{FX[k]()}catch(e){}};
+const setS=()=>{$('snd').textContent=S.snd?'Ses açık':'Ses kapalı';$('snd').setAttribute('aria-pressed',S.snd)};setS();$('snd').onclick=()=>{S.snd=!S.snd;save();setS();snd('pop')};
+$('pads').innerHTML=[['alkis','Alkış'],['trampet','Trampet'],['trombon','Hüzünlü trombon'],['circir','Cırcır böceği'],['zil','Teneffüs zili'],['gong','Gong']].map(p=>`<button data-f="${p[0]}">${p[1]}</button>`).join('');
+$('pads').onclick=e=>{const b=e.target.closest('button');if(b)snd(b.dataset.f,true)};
+
+/* Konfeti */
+const cv=$('conf'),cx=cv.getContext('2d');let P=[],run=false;
+const conf=n=>{if(calm)return;cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<n;i++)P.push({x:Math.random()*cv.width,y:-20-Math.random()*260,v:2+Math.random()*4,w:Math.random()*6.3,c:pick(['#e0234e','#0b8a8f','#ffffff','#1b1838','#ff8a3d'])});if(!run){run=true;step()}};
+const step=()=>{cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.y<cv.height+20);for(const p of P){p.y+=p.v;p.w+=.08;cx.save();cx.translate(p.x+Math.sin(p.w)*16,p.y);cx.rotate(p.w);cx.fillStyle=p.c;cx.fillRect(-6,-4,12,8);cx.restore()}if(P.length)requestAnimationFrame(step);else run=false};
+
+/* Pencere */
+let after=null;const D=$('dlg');
+const show=(h,btn,cls,fn)=>{$('db').innerHTML=h;$('dc').textContent=btn||'Tamam';$('dc').hidden=false;D.className=cls||'';after=fn||null;if(!D.open)D.showModal()};
+$('dc').onclick=()=>{const f=after;after=null;if(f)f();else D.close()};
+
+/* Zikirmatik */
+const SEG=['1111110','0110000','1101101','1111001','0110011','1011011','1011111','1110000','1111111','1111011'],R=[[3,0,16,4],[19,3,4,14],[19,20,4,14],[3,33,16,4],[-1,20,4,14],[-1,3,4,14],[3,16.5,16,4]];
+const lcd=(n,t)=>{$('lcd').innerHTML=String(n).padStart(3,'0').split('').map((c,i)=>R.map((r,j)=>`<rect x="${176+i*33+r[0]}" y="${118+r[1]}" width="${r[2]}" height="${r[3]}" rx="1.5" fill="#1d2b12" opacity="${SEG[c][j]==='1'?1:.07}"/>`).join('')).join('');if(t)$('lt').textContent=t};
+const B=[...Array(33)].map((_,i)=>{const a=Math.PI/2+(i+1)*Math.PI*2/34;return[200+172*Math.cos(a),212+196*Math.sin(a)]});
+$('beads').innerHTML=B.map(b=>`<g><circle cx="${b[0]}" cy="${b[1]}" r="14"/><circle cx="${b[0]-4}" cy="${b[1]-5}" r="3.5" fill="#fff" opacity=".75"/></g>`).join('');
+const dots=[...$('beads').children].map(g=>g.firstChild),COL=['#fffdf5','#0b8a8f','#e0234e','#1b1838'];
+const paint=()=>{const l=Math.floor(S.n/33),r=S.n%33;dots.forEach((d,i)=>d.setAttribute('fill',COL[Math.min(3,i<r?l+1:l)]))};
+const say=t=>$('say').textContent=t;
+const L=["Bir öğrenci daha sırasına oturdu. Diğeri kalktı.","Bağlantı güçlü: sabır 5 çubuk.","Ctrl+S yapın hocam, bu sabır kaybolmasın.","\"Hocam bu sınavda çıkacak mı?\" Çıkacak evladım, hepsi çıkacak.","Kalemi olmayan öğrenci tespit edildi. Defteri de yok.","Önbellek temizlendi. Dünkü ders unutuldu.","6A güncelleniyor... Yeni özellik: daha yüksek ses.","Sınıfı kapatıp açmayı denediniz mi?","\"Hocam o benim yerime oturdu!\" Kayıt altına alındı.","Task Manager: 6A.exe işlemcinin yüzde 98'ini kullanıyor.","Sessizlik.zip dosyası bozuk, açılamadı.","Bu basış arka sıraya gitsin.","Alt+F4 sınıfta çalışmıyor, denendi.","Wi-Fi şifresini soran 7. öğrenci.","\"Hocam oyun açabilir miyiz?\" Rekor: ilk 4 saniyede soruldu.","Sabır buluta yedeklendi.","Robot olmadığınız belli, robot olsa istifa ederdi.","Geri dönüşüm kutusunda 12 ödev bulundu.","\"Bitti hocam!\" Daha soru yazılmadı.","Pil seviyesi yükseliyor. Çay eklenirse hızlanır.","404: Sessiz sınıf bulunamadı.","Klavyenin tuşları yerinde mi? Bir saymakta fayda var.","Hocam, zil çalmadı. Ama 6A çaldığına yemin edebilir.","İyi haber: Biri parmak kaldırdı. Kötü haber: Su içecekmiş.","Zikirmatik bile \"kolay gelsin\" diyor.","Şu an öğretmenler odasında çayınız soğuyor. Moral bozmak istemezdik.","Yazıcıdan 40 kopya çıktı. Kimse basmadığını söylüyor.","Ekran kilitlendi, 6A çözmeye çalışıyor.","Güzel gidiyorsunuz hocam, parmak formda.","Gürültü filtresi yüklendi. Filtre pes etti.","Bir sabır da benden: Recep Hoca hesabına yazıldı.","Aslında çok tatlı çocuklar. Uyurken özellikle."];
+const face=(i)=>{const c=['#ffb4a2','#e8a06b','#ffd9b0','#c98352'][i%4],h=['#3b2417','#1b1838','#8a4a12'][i%3],bg=['#ffd02e','#0b8a8f','#e0234e'][(i*2+(i/3|0))%3];return`<svg viewBox="0 0 90 90"><path fill="${bg}" d="M0 0h90v90H0z"/><path d="M15 90q30-30 60 0" fill="#fffdf5"/><circle cx="45" cy="46" r="25" fill="${c}"/><path d="M19 44q2-30 26-29 25 0 26 29-12-14-26-14T19 44" fill="${h}"/><circle cx="36" cy="45" r="3.4"/><circle cx="54" cy="45" r="3.4"/><ellipse cx="45" cy="59" rx="${8+i%3*2}" ry="${6+i%2*3}" fill="#7a1022"/><path d="M76 40l10-5M77 50h10M14 40L4 35M13 50H3" stroke="#fff" stroke-width="3"/></svg>`};
+const captcha=()=>{show(`<h3>Robot olmadığınızı doğrulayın</h3><p>İçinde <b>sessiz duran 6A öğrencisi</b> olan kareleri seçin.</p><div class="cap">${[...Array(9)].map((_,i)=>`<button aria-label="Kare ${i+1}">${face(i)}</button>`).join('')}</div>`,'Doğrula','',()=>{snd('win');show('<h3>Doğrulandı!</h3><p>Hiçbir karede sessiz öğrenci yoktu, zaten olamazdı. Siz robot değilsiniz, 6A\'nın Bilişim öğretmenisiniz.</p>','Devam')});$('db').querySelectorAll('.cap button').forEach(b=>b.onclick=()=>{b.classList.toggle('s');snd('pop')})};
+const EV={
+13(){snd('err');show('<div class="f">:(</div><h3>Sınıfınız bir sorunla karşılaştı</h3><p>Sorunun adı: 6A. Hata bilgisi topluyoruz, sonra sizin için hiçbir şey yapmayacağız.</p><p style="margin-top:14px">Durdurma kodu: HOCAM_O_BANA_VURDU</p>','Şaka mı bu?','blue',()=>show('<h3>Şaka hocam, şaka!</h3><p>Bilişimciye mavi ekran göstermeden olmazdı. Kalp atışınız normale dönünce devam edebilirsiniz.</p>','Affettim'))},
+22(){$('bt').textContent='HOCAM!';say('Düğme de 6A\'ya özendi, artık "Hocam!" diye bağırıyor.')},
+33(){snd('win');conf(90);say('33 tamam! Normal sınıflarda burada biterdi. 6A için ısınma turu.');$('bt').textContent='SABIR'},
+44(){dance();say('Zikirmatik oynamaya başladı. 6A\'nın enerjisi ona da geçti.');snd('trampet')},
+55(){say('Yolun yarısını geçtiniz. Buradan sonrası tamamen karakter meselesi.');snd('pop')},
+66(){snd('win');conf(120);say('66! Tesbihin üçüncü turu. Recep Hoca alkışlıyor.');snd('alkis')},
+77:captcha,
+88(){let p=0;show('<h3>Sabır güncellemesi yükleniyor</h3><p id="ut">%0</p><div class="pr"><i id="ub" style="width:0"></i></div>','');$('dc').hidden=true;const t=setInterval(()=>{if(!$('ub'))return clearInterval(t);p+=9;if(p<99){$('ub').style.width=p+'%';$('ut').textContent='%'+p}else{clearInterval(t);$('ub').style.width='99%';$('ut').textContent='%99. Kalan süre: 40 dakika, yani bir ders.';$('dc').textContent='Beklemem, geçiyorum';$('dc').hidden=false;after=null}},130)},
+99(){snd('win');snd('alkis');conf(260);show('<h3>99! Sabır tam dolu</h3><p>Nadide Hoca sürüm 99.0 başarıyla yüklendi. Yenilikler: gürültüye dayanıklı kulak, sonsuz tebessüm, arka sırayı gören göz.</p><p style="margin-top:12px"><b>6A\'ya güvenle girebilirsiniz.</b> İyi ki varsınız hocam!</p>','Giriyorum!')}};
+const cls=(c,ms)=>{$('dev').classList.remove(c);void $('dev').offsetWidth;$('dev').classList.add(c);setTimeout(()=>$('dev').classList.remove(c),ms)},dance=()=>cls('dance',2600);
+$('push').onclick=()=>{S.n=S.n>=999?0:S.n+1;save();cls('press',110);snd('click');try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}
+lcd(S.n,S.n>99?'BONUS SABIR':'YA SABIR...');paint();if(EV[S.n])EV[S.n]();else if(S.n>99&&S.n%99===0){conf(200);snd('win');say(S.n+'! Hocam bu artık sabır değil, olimpiyat.')}else if(S.n%4===1)say(draw('l',L))};
+$('rst').onclick=()=>{S.n=0;save();lcd(0,'SIFIRLANDI');paint();$('bt').textContent='SABIR';snd('pop');say('Sayaç sıfırlandı. 6A sıfırlanmadı, o özellik henüz yok.')};
+document.querySelector('.kind').onclick=e=>{const k=e.target.dataset.k;if(k==='33'){snd('err');cls('shake',650);lcd(33,'YETERSİZ!');say('Hata: 33\'lük bu sınıfta desteklenmiyor. En düşük sistem gereksinimi 99.');setTimeout(()=>lcd(S.n),1800)}else if(k==='99'){snd('pop');say(pick(['99\'luk siparişiniz alındı. Kurye: Recep Hoca.','Kargo durumu: Recep Hoca tesbihi çekerek getiriyor, 41\'de.','99\'luk stokta var ama USB girişi yok. Yine de ister misiniz?']))}else if(k==='z'){snd('win');dance();say('Bilişimci tercihi! Şarjlı, tuşlu, 6A onaylı.')}};
+lcd(S.n,S.n?'KALDIĞIN YER':'SABIR HAZIR');paint();
+
+/* Tarama */
+const Q=[['Sabır sürücüsü',['güncel','v99.0 yüklü','çay bekliyor']],['Ses yalıtımı',['bulunamadı','kaçmış','6A tarafından silindi']],['Kalemi olan öğrenci',['3','2 (biri ödünç)','sayılıyor...']],['"Hocam!" yoğunluğu',['dakikada 47','ölçü aleti kırıldı','kritik']],['Ödev yapanlar',['kedi yemiş','yazıcı bozukmuş','1 kahraman']],['Tebeşir tozu koruması',['aktif','gerek yok, tahta akıllı']],['Akıllı tahta',['akıllı','sınıftan akıllı','uyuyor']],['Arka sıra',['şüpheli sessiz','radarda','toplantıda']],['Çay seviyesi',['yüzde 12, acil','dolu','soğumuş']],['Tebessüm modülü',['açık','açık, bulaşıcı']],['Kaçış planı',['pencere kapalı','iptal edildi','zil: 40 dk sonra']],['Bilgisayarı kapatmayan',['14 kişi','hepsi','fişi çeken var']]];
+const V=['GİRİLEBİLİR. Kahramanlık bonusu eklendi.','GİRİLEBİLİR. Ama önce derin bir nefes.','GİRİLEBİLİR. Çocuklar sizi seviyor, bu kesin bilgi.','GİRİLEBİLİR. Risk: gülme krizi.','GİRİLEBİLİR. Dönüşte çay hazır olsun.'];
+$('go').onclick=()=>{const c=$('con'),b=$('go');b.disabled=true;b.textContent='Taranıyor...';c.innerHTML='<div><span>C:\\6A&gt; kapi_kontrol.exe</span></div>';const q=[...Q].sort(()=>Math.random()-.5).slice(0,7);let i=0;const t=setInterval(()=>{if(i<q.length){const x=q[i++];c.insertAdjacentHTML('beforeend',`<div><span>${x[0]}</span><i>${pick(x[1])}</i></div>`);snd('click')}else{clearInterval(t);c.insertAdjacentHTML('beforeend',`<div style="margin-top:10px;color:#fff"><span>SONUÇ: ${draw('v',V)}</span></div>`);snd('win');b.disabled=false;b.textContent='Tekrar tara'}},420)};
+
+/* Kutu */
+const K=[['Kupon','1 bardak taze çay','Recep Hoca\'dan. 6A dersi çıkışında öğretmenler odasında geçerlidir. Şeker dahil.'],['Kupon','1 adet dert dinleme','Süre: bir teneffüs. Recep Hoca\'nın "haklısınız hocam" deme garantisiyle.'],['Kupon','Çay yanına simit','Bu kupon nadir çıkar. Ekran görüntüsü alın, Recep Hoca inkâr edebilir.'],['Fıkra','Şifre','Öğretmen: "Şifren neden bu kadar uzun?" Öğrenci: "Hocam en az sekiz karakter dedi, ben de Pamuk Prenses ve Yedi Cüceler yazdım."'],['Fıkra','Fare','Öğretmen: "Fareni neden masanın altına koydun?" Öğrenci: "Hocam, kedi videosu açtım, korkmasın diye."'],['Fıkra','Kaydet','"Oğlum ödevini kaydettin mi?" "Kaydettim hocam." "Nereye?" "Aklıma." "Eee?" "Disk dolmuş."'],['Fıkra','Bulut','"Hocam ödevim bulutta." "Tamam, aç bakalım." "Hocam bugün hava açık."'],['Fıkra','Enter','"Hocam Enter\'a bastım, olmadı." "Hangi tuşa bastın?" "Kapının üstündekine, ders bitsin diye."'],['Fıkra','Yapay zekâ','"Bu ödevi yapay zekâ mı yaptı?" "Yok hocam, abim yaptı. Onda zekâ yapay bile değil."'],['Gizli görev','Ajan Nadide','Sınıfa girince 5 saniye hiç konuşmadan gülümseyin. Kimin önce tedirgin olduğunu not edin.'],['Gizli görev','Ters köşe','Derse "Bugün yazılı var" diye girin, 3 saniye bekleyin, "Tahtada yazılı, okuyun" deyin.'],['Gizli görev','Fısıltı','İlk cümlenizi fısıldayarak söyleyin. 6A ne dediğinizi duymak için susmak zorunda kalacak.'],['Gizli görev','Alkış operasyonu','Bugün ilk doğru cevaba aşağıdaki alkış düğmesiyle karşılık verin.'],['Kehanet','Bugün yıldızlar diyor ki','Biri "Hocam internet yok mu?" diye soracak. Kaçış yok.'],['Kehanet','Falınızda bir yol var','Kısa bir yol. Koridorun sonundaki 6A\'ya çıkıyor.'],['Kehanet','Üç vakte kadar','Bir öğrenci sizi şaşırtacak kadar güzel bir şey söyleyecek. Buna hazırlıklı olun.'],['Ödül','Yılın Soğukkanlısı','"Hocam bilgisayar kendi kendine kapandı" cümlesini 1.000 kez sükûnetle dinlediğiniz için.'],['Ödül','Altın Klavye','F tuşu ile Q tuşu arasındaki barışa katkılarınız için.'],['Ödül','Nobel Sabır Ödülü','Jüri 6A\'da bir ders izledi, kararı oy birliğiyle verdi. Jüri dinleniyor.'],['Bilimsel gerçek','Işıktan hızlısı var','Zil çaldığında 6A\'nın kapıya varış süresi. Fizikçiler çalışmayı bıraktı.'],['Bilimsel gerçek','Kalem Üçgeni','Bermuda\'dan daha gizemli: 6A\'da ödünç verilen hiçbir kalem geri dönmedi.'],['İltifat','İyi ki varsınız','6A bir gün büyüyecek ve "Nadide Hoca vardı ya, ne güzel dersti" diyecek.'],['İltifat','Sistem raporu','Nadide Hoca\'nın bulunduğu her odada neşe seviyesi yükseliyor. Hata değil, özellik.'],['Yeni ürün','Tesbih Pro Max','99 tane, Bluetooth\'lu, suya ve 6A\'ya dayanıklı. Ön sipariş için Recep Hoca\'ya başvurun.']];
+$('box').onclick=()=>{const b=$('box');b.classList.remove('open');setTimeout(()=>{const k=draw('k',K);$('gt').textContent=k[0];$('gh').textContent=k[1];$('gp').textContent=k[2];b.classList.add('open');snd('win');conf(k[0]==='Kupon'||k[0]==='Ödül'?100:25);const r=$('gt').getBoundingClientRect();if(r.bottom+150>innerHeight)$('gt').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})},180)};
+
+/* Oyun */
+const H=['Hocam!','Hocaaam!','Hocam tuvalet?','Hocam kalemim yok','Bitti hocam!','Hocam bu çıkacak mı?','Hocam o başlattı','Oyun açalım mı?','Hocam zil çaldı mı?','Şifre neydi hocam?','Hocam su içebilir miyim?','Kaçıncı sayfa?','Hocam dondu bu!'];
+let on=false,sc=0;$('bs').textContent=S.best;
+$('play').onclick=()=>{if(on)return;on=true;sc=0;let left=20;const f=$('field');$('fm').textContent='';$('sc').textContent=0;$('tm').textContent=20;$('play').textContent='Ders başladı';f.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
+const spawn=()=>{if(!on)return;const r=Math.random(),k=r<.1?'gold':r<.24?'calm':'',b=document.createElement('button');b.className='q '+k;b.textContent=k==='gold'?'Kolay gelsin hocam':k==='calm'?'(dersi dinliyor)':pick(H);f.append(b);b.style.left=Math.random()*Math.max(0,f.clientWidth-b.offsetWidth)+'px';b.style.top=Math.random()*(f.clientHeight-b.offsetHeight)+'px';
+b.onclick=()=>{if(!on)return;sc=Math.max(0,sc+(k==='gold'?5:k==='calm'?-3:1));$('sc').textContent=sc;snd(k==='calm'?'err':'pop');b.remove()};setTimeout(()=>b.remove(),k==='calm'?1500:1900);setTimeout(spawn,330+left*14)};spawn();
+const t=setInterval(()=>{$('tm').textContent=--left;if(left<=0){clearInterval(t);on=false;f.querySelectorAll('.q').forEach(q=>q.remove());snd('zil');const rec=sc>S.best;if(rec){S.best=sc;save();$('bs').textContent=sc;conf(130)}$('fm').textContent=(rec?'Yeni rekor: ':'Puanınız: ')+sc+'\n'+(sc<15?'6A kazandı. Rövanş hakkınız var.':sc<30?'Gayet iyi! Yarısı hâlâ parmak kaldırıyor.':'Efsane! 6A\'da soru kalmadı. Bir dakika, kaldı.');$('play').textContent='Tekrar oyna'}},1000)};
+
+/* Rütbe */
+const T=[[0,'Çaylak Sabırcı'],[1,'6A\'dan Sağ Çıkan'],[3,'Gürültü Kaptanı'],[6,'Kıdemli Tebessüm Uzmanı'],[10,'Arka Sıra Radarı'],[16,'Sabır Mühendisi'],[24,'Sınıf Fısıldayanı'],[33,'33\'lük Usta'],[60,'Çelik Kulak'],[99,'99\'luk Efsane']];
+const M=[['Sakin mi? Hocam yanlış sınıfa girmiş olabilir misiniz?','Bu tarihi not alın, ileride tatil ilan edilebilir.','Ekran görüntüsü alalım, kimse inanmaz.'],['Yani gürültülü, neşeli ve bol "hocam"lı. Klasik 6A.','Sistem normal çalışıyor. Normalin tanımı değiştirildi.','Bir ders daha bitti, siz hâlâ gülümsüyorsunuz. Büyük başarı.'],['Çay kodu gönderildi. Derin nefes, ayaklar uzatılıyor.','Hocam siz oturun, dünya beş dakika bekler.','Acil çay hattı arandı. Sıra numaranız: 1. Kahramanlar önden.']];
+const rank=()=>{let i=T.length-1;while(T[i][0]>S.les)i--;const n=T[i+1];$('ln').textContent=S.les;$('rn').textContent=T[i][1];$('rp').style.width=(n?(S.les-T[i][0])/(n[0]-T[i][0])*100:100)+'%';$('rx').textContent=n?`Sonraki rütbeye ${n[0]-S.les} ders: ${n[1]}`:'Bundan ötesi emeklilik.';return T[i][1]};rank();
+document.querySelector('.mood').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=$('rn').textContent;S.les++;save();$('mr').textContent=draw('m'+b.dataset.m,M[b.dataset.m]);$('undo').hidden=false;if(rank()!==o){conf(160);snd('win');$('mr').textContent+=' Yeni rütbeniz: '+$('rn').textContent+'!'}else snd('pop')};
+$('undo').onclick=()=>{S.les=Math.max(0,S.les-1);save();rank();$('undo').hidden=true;$('mr').textContent='Geri alındı. Keşke 6A\'da da Ctrl+Z olsa.'};
+}
+</script></body></html>
