@@ -45,7 +45,7 @@ h1,h2,h3,.bal{font-family:"Baloo 2",Andika,sans-serif;font-weight:800;line-heigh
 @keyframes git{to{transform:translateX(120vw)}}.git{animation:git 1.1s .5s ease-in forwards}
 </style>
 <main id="ev" class="ekran"><h1>Hece Treni</h1><div id="selam"></div><div id="sahne"></div>
-<button id="oyna" class="but"><svg viewBox="0 0 24 24"><path fill="#fff" d="M5 2.5v19a1.4 1.4 0 0 0 2.1 1.2l15-9.500a1.4 1.4 0 0 0 0-2.400l-15-9.500A1.4 1.4 0 0 0 5 2.500z"/></svg><span id="oynay">Yola çık</span></button>
+<div id="iki"><button id="maceraya" class="but"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.5 2 2.5 5.5 2 10.5c1.200-1 2.700-1 3.800 0 1-1 2.400-1 3.400 0L11 17h2l1.800-6.5c1-1 2.400-1 3.400 0 1.100-1 2.600-1 3.800 0C21.5 5.5 17.5 2 12 2zM9 18h6v4H9z"/></svg><span>Ada macerası</span></button><button id="oyna" class="but"><svg viewBox="0 0 24 24"><path fill="#fff" d="M5 2.5v19a1.4 1.4 0 0 0 2.1 1.2l15-9.500a1.4 1.4 0 0 0 0-2.400l-15-9.500A1.4 1.4 0 0 0 5 2.500z"/></svg><span id="oynay">Yola çık</span></button></div>
 <div id="oyunlar"></div><div id="alt"><button id="album"></button><button id="veli"></button></div></main>
 
 <style>
@@ -93,6 +93,17 @@ h1,h2,h3,.bal{font-family:"Baloo 2",Andika,sans-serif;font-weight:800;line-heigh
 #khar .harfler{grid-template-columns:repeat(6,minmax(0,1fr))}#khar .harfler>*{padding:3px 0}#khar .harfler b{font-size:26px}
 #albumk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 16px}#albumk svg{width:100%}#albumk .yok{filter:brightness(0);opacity:.13}
 </style>
+<style>
+#iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 16px 0;width:100%;max-width:560px;margin:auto}#iki .but{font-size:clamp(21px,6vw,28px);padding:14px 8px;display:flex;align-items:center;justify-content:center;gap:9px;margin:0;line-height:1}#iki svg{width:28px;height:28px;flex:none}#maceraya{background:#f57c1f;box-shadow:0 7px 0 #a84c08}
+#ada{max-width:none;background:#1f9fdc;overflow:hidden}#atuval{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#austu{position:relative;display:flex;align-items:flex-start;gap:10px;padding:12px 14px 0;pointer-events:none}#austu>*{pointer-events:auto}
+#agk{flex:1;display:grid;justify-items:center;gap:5px;pointer-events:none!important}#agorev{background:#fff;border-radius:20px;padding:4px 18px;box-shadow:0 5px 0 #0003;max-width:100%;text-align:center}#agorev:empty{display:none}#agorev .kelime{font-size:clamp(36px,11vw,54px)}#agorev .cumle{font-size:clamp(22px,6.2vw,32px)}.asoz{display:flex;align-items:center;gap:8px;font-size:24px;min-height:52px}.asoz svg{width:32px}
+#anok{display:flex;gap:4px;width:100%;max-width:210px}#anok i{flex:1;height:9px;border-radius:5px;background:#fff9}#anok i.d{background:#58b947}#anok i.s{background:#ffc928}
+#ayb{position:absolute;left:14px;top:80px;background:#fff;border-radius:18px;padding:3px 12px 3px 6px;font-weight:700;display:flex;align-items:center;gap:4px}#ayb svg{width:24px}
+#aetki{position:absolute;right:20px;bottom:44px;min-width:120px;height:120px;border-radius:60px;background:#ffc928;box-shadow:0 7px 0 #b98700;font:800 27px/1 "Baloo 2",Andika,sans-serif;padding:0 18px;color:#1c2547}#aetki:active{transform:translateY(4px);box-shadow:none}
+#ahaz{position:absolute;inset:0;background:#0f2a4d99;display:grid;place-items:center;padding:14px;z-index:5}.ahazi{background:#fff;border-radius:26px;padding:18px;width:min(100%,520px);max-height:100%;overflow:auto;text-align:center}.ahazi h2{font-size:32px}.ahazi p{margin:6px 0 10px}.ahazi .sira{justify-content:center;align-items:center}
+.esyalar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.esya{background:#eaf6ff;border-radius:18px;padding:6px 4px 8px;line-height:1.2;display:grid;justify-items:center;border:4px solid transparent;align-content:start}.esya canvas{width:84px;height:84px}.esya b{font-size:15px}.esya small{font-size:13px;color:var(--soluk)}.esya.sc{border-color:#58b947;background:#e4f8d8}.esya:disabled canvas{filter:brightness(0);opacity:.2}
+</style>
+<main id="ada" class="ekran" hidden><canvas id="atuval" aria-label="Ada haritası"></canvas><div id="austu"><button class="yuv" id="aeve" aria-label="Ana ekran"></button><div id="agk"><div id="agorev"></div><div id="anok"></div></div><button class="yuv" id="ases" aria-label="Yardım, sesli oku"></button></div><div id="ayb"><span id="ayi" style="display:contents"></span><span id="ayil">0</span></div><button id="aetki" hidden></button><div id="ahaz" hidden></div></main>
 <main id="panel" class="ekran" hidden><header><button class="yuv" id="pkapa" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2547" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Veli bölümü</h1></header><div id="sek" role="tablist"></div><div id="pic" style="padding-bottom:60px"></div></main>
 <div id="kapi" hidden><div role="dialog" aria-modal="true" id="kapii"></div></div>
-<script src="icerik.js"></script><script src="resim.js"></script><script src="harf.js"></script><script src="app.js"></script></body></html>
+<script src="icerik.js?v=3"></script><script src="resim.js?v=3"></script><script src="harf.js?v=3"></script><script src="ada.js?v=3"></script><script src="app.js?v=3"></script></body></html>
