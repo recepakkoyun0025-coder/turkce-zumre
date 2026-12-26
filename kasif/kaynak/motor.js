@@ -9,7 +9,7 @@ export const V={parca:{},kah:{},anim:{}};
 const lamb=m=>{const y=new T.MeshLambertMaterial({map:m.map||null,color:m.color,transparent:m.transparent,side:m.side});if(y.map)y.map.colorSpace=T.SRGBColorSpace;return y};
 const duz=a=>{const n=a.count,s=a.itemSize,f=new Float32Array(n*s);for(let i=0;i<n;i++)for(let j=0;j<s;j++)f[i*s+j]=a.getComponent(i,j);return new T.BufferAttribute(f,s)};
 let soz=null;
-export function yukle(bildir=()=>{}){return soz||(soz=(async()=>{const L=new GLTFLoader;L.setMeshoptDecoder(MeshoptDecoder);let n=0;const hep=fetch("model.json?v=2").then(r=>r.json());const al=async f=>{const b=atob((await hep)[f]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const g=await L.parseAsync(u.buffer,"");bildir(++n/6);return g};
+export function yukle(bildir=()=>{}){return soz||(soz=(async()=>{const L=new GLTFLoader;L.setMeshoptDecoder(MeshoptDecoder);let n=0;const hep=fetch("model.json?v=4").then(r=>r.json());const al=async f=>{const b=atob((await hep)[f]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const g=await L.parseAsync(u.buffer,"");bildir(++n/6);return g};
   const [e,...k]=await Promise.all(["esya","rogue","rogue_hooded","knight","barbarian","mage"].map(al));
   const mm=new Map;const mal=m=>{if(!mm.has(m))mm.set(m,lamb(m));return mm.get(m)};
   e.scene.updateMatrixWorld(true);for(const c of e.scene.children){const ad=c.name.replace(/__\d+$/,""),p=V.parca[ad]||(V.parca[ad]={ps:[]});c.traverse(o=>{if(!o.isMesh)return;const g=new T.BufferGeometry;for(const s of["position","normal","uv"])if(o.geometry.attributes[s])g.setAttribute(s,duz(o.geometry.attributes[s]));g.setIndex(o.geometry.index);g.applyMatrix4(o.matrixWorld);p.ps.push([g,mal(o.material)])})}

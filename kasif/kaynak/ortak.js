@@ -15,7 +15,7 @@ export const oyunSay=()=>Object.values(K.oyun).reduce((a,o)=>a+o.n,0);
 
 /* ---------- ses ---------- */
 let ctx=null,ham=null,diz={},jeton=0,calan=null;const bel=new Map;
-export const sesYukle=(async()=>{try{const[a,b]=await Promise.all([fetch("ses.json?v=2").then(r=>r.json()),fetch("ses.mp3?v=2").then(r=>r.arrayBuffer())]);diz=a;ham=b}catch{}})();
+export const sesYukle=(async()=>{try{const[a,b]=await Promise.all([fetch("ses.json?v=4").then(r=>r.json()),fetch("ses.mp3?v=4").then(r=>r.arrayBuffer())]);diz=a;ham=b}catch{}})();
 export const sesAc=()=>{try{ctx||(ctx=new(window.AudioContext||window.webkitAudioContext));ctx.state!=="running"&&ctx.resume()}catch{}};
 addEventListener("pointerdown",()=>ctx&&sesAc(),true);
 async function coz(k){if(bel.has(k))return bel.get(k);await sesYukle;const d=diz[k];if(!d||!ctx)return null;const p=ctx.decodeAudioData(ham.slice(d[0],d[0]+d[1])).catch(()=>null);bel.set(k,p);return p}
@@ -34,7 +34,7 @@ let aS=0;export const aferin=()=>"u:aferin"+(1+(aS++%5)),tekrar=()=>"u:tekrar"+(
 export const RENK={"kırmızı":"#f03a37","mavi":"#1f7cf2","sarı":"#ffcf1f","yeşil":"#2fb344","turuncu":"#ff8a1f","mor":"#8f4be8","pembe":"#ff7fb8","siyah":"#2b2d3a","beyaz":"#ffffff","kahverengi":"#8a5532"};
 export const SEKIL=["daire","kare","üçgen","yıldız","kalp","dikdörtgen","oval","baklava"],DUY=["mutlu","uzgun","kizgin","korkmus","saskin","uykulu"];
 export const KAT=["meyve","hayvan","tasit","giysi","okul","yiyecek"],INK="#22264a",FONT='"Andika","Comic Sans MS",Verdana,sans-serif';
-const atl=new Image;export const atlasHazir=new Promise(r=>{atl.onload=r;atl.onerror=r;atl.src="resim.webp?v=2"});
+const atl=new Image;export const atlasHazir=new Promise(r=>{atl.onload=r;atl.onerror=r;atl.src="resim.webp?v=4"});
 export const kel=w=>KEL.find(k=>k.w===w);
 export function resimCiz(c,w,x,y,r){const i=ATLAS.ad.indexOf(w);if(i<0)return;const b=ATLAS.b;c.drawImage(atl,i%ATLAS.n*b,Math.floor(i/ATLAS.n)*b,b,b,x-r,y-r,r*2,r*2)}
 export function sekilYol(c,s,x,y,r){c.beginPath();if(s==="daire")c.arc(x,y,r*.9,0,7);else if(s==="kare")c.roundRect(x-r*.8,y-r*.8,r*1.6,r*1.6,r*.1);else if(s==="dikdörtgen")c.roundRect(x-r*.98,y-r*.56,r*1.96,r*1.12,r*.1);else if(s==="oval")c.ellipse(x,y,r*.98,r*.62,0,0,7);else if(s==="üçgen"){c.moveTo(x,y-r*.85);c.lineTo(x+r*.95,y+r*.75);c.lineTo(x-r*.95,y+r*.75);c.closePath()}else if(s==="baklava"){c.moveTo(x,y-r*.98);c.lineTo(x+r*.68,y);c.lineTo(x,y+r*.98);c.lineTo(x-r*.68,y);c.closePath()}else if(s==="yıldız"){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath()}else if(s==="kalp"){c.moveTo(x,y+r*.88);c.bezierCurveTo(x-r*1.5,y-r*.1,x-r*.75,y-r*1.15,x,y-r*.4);c.bezierCurveTo(x+r*.75,y-r*1.15,x+r*1.5,y-r*.1,x,y+r*.88)}}
@@ -54,7 +54,7 @@ export const nesne=(n,b=96,cls="")=>{const c=document.createElement("canvas"),p=
 export const ayni=(a,b)=>a.tip===b.tip&&a.v===b.v&&(a.o||1)===(b.o||1);
 
 /* ---------- beceriler ---------- */
-export const BEC={renk:"Renkleri tanıma",sekil:"Şekilleri tanıma",sayi:"Rakamları tanıma",miktar:"Sayma, çokluğu sayıyla eşleme",sira:"Sayıları sıralama",cokaz:"Çok, az, büyük, küçük",islem:"Toplamaya giriş",oruntu:"Örüntü tamamlama",harf:"Harf biçimini tanıma",ilkses:"İlk sesi fark etme",kafiye:"Kafiyeyi fark etme",hece:"Heceleri ayırma (ritim)",kat:"Gruplama, farklıyı bulma",dikkat:"Görsel dikkat ve bellek",dinle:"Dinleme, yönergeyi akılda tutma",kalem:"Çizgi, rakam, harf çizme",insa:"Uzamsal düşünme, modele bakıp yapma",kod:"Yön bilgisi ve adım planlama",ozbakim:"Öz bakım ve günlük yaşam",duygu:"Duyguları tanıma"};
+export const BEC={renk:"Renkleri tanıma",sekil:"Şekilleri tanıma",sayi:"Rakamları tanıma",miktar:"Sayma, çokluğu sayıyla eşleme",sira:"Sayıları sıralama",cokaz:"Çok, az, büyük, küçük",islem:"Toplamaya giriş",oruntu:"Örüntü tamamlama",harf:"Harf biçimini tanıma",ilkses:"İlk sesi fark etme",kafiye:"Kafiyeyi fark etme",hece:"Heceleri ayırma (ritim)",kat:"Gruplama, farklıyı bulma",dikkat:"Görsel dikkat ve bellek",dinle:"Dinleme, yönergeyi akılda tutma",kalem:"Çizgi, rakam, harf çizme",insa:"Uzamsal düşünme, modele bakıp yapma",kod:"Yön bilgisi ve adım planlama",bilim:"Tahmin etme, deneme, gözlem",neden:"Neden-sonuç, oluş sırası",mantik:"Akıl yürütme, ilişki kurma",doga:"Doğa, mevsimler, coğrafya",guven:"Güvenlik ve hayat bilgisi",ozbakim:"Öz bakım ve günlük yaşam",duygu:"Duyguları tanıma"};
 export const SVAD=["Başlangıç","Tanıyor","Gelişiyor","İyi","Çok iyi"];
 export const bec=b=>K.bec[b]||(K.bec[b]={sv:1,s:0,h:0,d:0,y:0,son:[]});
 export const sv=b=>bec(b).sv;
