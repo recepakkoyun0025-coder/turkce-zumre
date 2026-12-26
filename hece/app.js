@@ -7,7 +7,7 @@ const HAYVAN="kedi inek tilki koala arı ördek ayı aslan maymun yunus kuzu yı
 // b ile d gibi biçimi ya da sesi yakın harfler
 const YAKIN={a:"eod",n:"mur",e:"aic",t:"ldf",i:"ılj",l:"tıi",o:"öae",k:"gth",u:"ünv",r:"nls",ı:"ilt",m:"nru",ü:"uöy",s:"zşc",ö:"oüe",y:"vğg",d:"bta",z:"scj",ç:"cşs",b:"dph",g:"ğky",c:"ços",ş:"sçj",p:"bdt",h:"nbk",v:"yfu",ğ:"gyv",f:"tvk",j:"işz"};
 const OYUN={birles:["Harf birleştir","_puzzle"],cek:["Kelime birleştir","tren"],adim:["Adım adım","_konus"],ses:["Ses avı","_kulak"],hece:["Hece bul","_mercek"],vagon:["Vagon bağla","kutu"],oku:["Oku, bul","_mercek"],cumle:["Cümle oku","_konus"],hikaye:["Hikâye","_kitap"],dikte:["Dinle, yaz","_kagit"],ciz:["Harf çiz","_kalem"]};
-const TUR={j:"Harfleri birleştirip okuma",h:"Sesi harfle eşleme",s:"Hece okuma",b:"Heceleri birleştirme",k:"Kelime okuma",c:"Cümle okuma",a:"Okuduğunu anlama",y:"Duyduğunu yazma",z:"Harf çizme",d:"Harf değiştirerek yeni hece kurma",n:"Hece sayma"};
+const TUR={j:"Harfleri birleştirip okuma",h:"Sesi harfle eşleme",s:"Hece okuma",b:"Heceleri birleştirme",k:"Kelime okuma",c:"Cümle okuma",a:"Okuduğunu anlama",y:"Duyduğunu yazma",z:"Harf çizme",d:"Harf değiştirerek yeni hece kurma",n:"Hece sayma",q:"Mantık ve sıralama",f:"İlişki kurma",e:"Tahmin etme",r:"Durup bekleme"};
 
 /* ---------- kayıt ---------- */
 let ayar=null,ot={},db=null,bulut=false,ist={};
@@ -51,14 +51,15 @@ const AC=window.AudioContext||window.webkitAudioContext;let ctx,ham,dizin,calan=
 const sesHazir=(async()=>{try{const[a,b]=await Promise.all([fetch("ses.json?v=5").then(r=>r.json()),fetch("ses.mp3?v=5").then(r=>r.arrayBuffer())]);dizin=a;ham=b}catch{}})();
 function ac(){if(!AC)return;ctx||(ctx=new AC);if(ctx.state!=="running")ctx.resume().catch(()=>{})}
 addEventListener("pointerdown",ac,true);
-async function coz(k){if(bellek.has(k))return bellek.get(k);await sesHazir;const d=dizin?.[k];if(!d||!ctx)return null;const p=ctx.decodeAudioData(ham.slice(d[0],d[0]+d[1])).catch(()=>null);bellek.set(k,p);return p}
+let ham2,diz2,ses2S=null;const ses2=()=>ses2S||(ses2S=(async()=>{try{const[a,b]=await Promise.all([fetch("ses2.json?v=6").then(r=>r.json()),fetch("ses2.mp3?v=6").then(r=>r.arrayBuffer())]);diz2=a;ham2=b}catch{ses2S=null}})());
+async function coz(k){if(bellek.has(k))return bellek.get(k);await sesHazir;let d=dizin?.[k],h=ham;if(!d){if(/^[gk]:/.test(k))await ses2();d=diz2?.[k];h=ham2}if(!d||!ctx)return null;const p=ctx.decodeAudioData(h.slice(d[0],d[0]+d[1])).catch(()=>null);bellek.set(k,p);return p}
 function sus(){jeton++;try{calan?.stop()}catch{}calan=null}
 async function cal(...ks){sus();const j=jeton;for(const k of ks){if(typeof k==="number"){await bek(k);if(j!==jeton)return;continue}
   const b=await coz(k);if(j!==jeton)return;if(!b)continue;
   await new Promise(r=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.onended=r;calan=s;s.start();setTimeout(r,b.duration*1000+400)});if(j!==jeton)return;await bek(120);if(j!==jeton)return}}
 function bip(...n){if(!ctx)return;n.forEach(([f,t,s,v=.12,tip="sine"])=>{const o=ctx.createOscillator(),g=ctx.createGain(),z=ctx.currentTime+t;o.type=tip;o.frequency.value=f;g.gain.setValueAtTime(0,z);g.gain.linearRampToValueAtTime(v,z+.02);g.gain.exponentialRampToValueAtTime(.001,z+s);o.connect(g).connect(ctx.destination);o.start(z);o.stop(z+s)})}
 const patla=()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches||$("oyun").hidden)return;const h=document.querySelector("#alan .ok,#alan .bitis,#alan .kutu,#ciz")||$("alan"),b=h.getBoundingClientRect(),f=document.createDocumentFragment();for(let i=0;i<18;i++){const e=document.createElement("i"),a=Math.random()*7,u=70+Math.random()*110;e.className="pat";e.style.cssText=`left:${b.left+b.width/2}px;top:${b.top+b.height/2}px;background:${RENK[i%5]};--x:${Math.cos(a)*u}px;--y:${Math.sin(a)*u-40}px`;f.append(e);setTimeout(()=>e.remove(),900)}document.body.append(f)};
-const dogruSes=()=>{bip([660,0,.18],[880,.1,.28]);patla()},duduk=()=>bip([440,0,.35,.08,"triangle"],[554,0,.35,.08,"triangle"],[440,.45,.7,.08,"triangle"],[554,.45,.7,.08,"triangle"]),tik=()=>bip([520,0,.08,.07]);
+const titret=n=>{try{navigator.vibrate?.(n)}catch{}},dogruSes=()=>{titret([25,40,35]);bip([660,0,.18],[880,.1,.28]);patla()},duduk=()=>bip([440,0,.35,.08,"triangle"],[554,0,.35,.08,"triangle"],[440,.45,.7,.08,"triangle"],[554,.45,.7,.08,"triangle"]),tik=()=>{titret(15);bip([520,0,.08,.07])};
 const bravo=()=>"u:bravo"+(1+(Math.random()*4|0)),tekrar=()=>"u:tekrar"+(1+(Math.random()*3|0));
 
 /* ---------- çizimler ---------- */
@@ -71,10 +72,10 @@ const RENK=["#ffc928","#ff8f3d","#b184f0","#4fd0c0","#ff86ad"];
 const heceli=(w,b)=>{const h=b||(kel(w)?.h)||bol(w);return ayar.renk===false?kac(w):h.map((x,i)=>`<span class="h${i%2}">${kac(x)}</span>`).join("")};
 function bol(w){const k=kuc(w),v=[...k].map((c,i)=>SESLI.includes(c)?i:-1).filter(i=>i>=0),b=[0];for(let i=1;i<v.length;i++)b.push(v[i]-v[i-1]===1?v[i]:v[i]-1);b.push(w.length);return b.slice(1).map((e,i)=>w.slice(b[i],e)).filter(Boolean)}
 const cumleli=c=>c.split(" ").map(w=>{const m=w.match(/^(.*?)([.,!?]*)$/);return heceli(m[1],bol(m[1]))+m[2]}).join(" ");
-const goster=i=>{for(const e of ["ev","oyun","ada","panel"])$(e).hidden=e!==i};
+const goster=i=>{for(const e of ["ev","oyun","ada","panel","giz"])$(e).hidden=e!==i};
 const yolcular=()=>liste().flatMap(o=>o.yol||[]);
 
-function evCiz(){goster("ev");say();
+function evCiz(){izle(null);goster("ev");say();
   $("selam").textContent=ayar?.ad?`Merhaba ${ayar.ad}!`:"Merhaba!";const y=yolcular();
   if(!$("sahne").classList.contains("uc3"))$("sahne").innerHTML=`<div class="ray">${son(y,2).map((h,i)=>`<div class="vagon" style="--r:${RENK[i]}">${R(h)}</div>`).join("")}${LOKO()}</div>`;
   $("oyunlar").innerHTML=(odak()?ODAK:DENGE).filter(acik).map(k=>[k,OYUN[k]]).map(([k,[a,r]])=>`<button data-o="${k}">${R(r)}${a}</button>`).join("");
@@ -85,7 +86,16 @@ const hOk=h=>h.s.every(x=>biliyor(x.m))&&biliyor(h.ad);
 
 /* ---------- oyun altyapısı ---------- */
 let otr=null,sure0=0,soruSes=[],tur=0;
-function basla(tip){const n=new Date;otr={id:n.getTime().toString(36)+Math.random().toString(36).slice(2,6),bas:n.getTime(),sn:0,tip,oy:[],yol:[],k:[]}}
+/* oyun takibi: hangi oyun, ne kadar, bitti mi; yalnız ekran açık ve çocuk etkinken sayar */
+const IZAD={ada:"Ada macerası",yaris:"Hece yarışı",seruven:"Hayatta Kal",zaman:"Zaman Yolcusu",sefer:"Hece treni",serbest:"Kısa okuma oyunları",adalet:"Adalet Ekibi",insa:"Blok Dünya",meslek:"Meslekler",arena:"Gece Kampı",ok:"Ok Bulmacası",blok:"Blok Patlat",fener:"Karanlık oda",dev:"Uyuyan dev",dene:"Tahmin deneyleri",kosu:"Gölgeden kaç",devre:"Yol kurma",boss:"Gölge savaşı",lab:"Laboratuvar",patlat:"Hece patlat",sira:"Sıralama",icat:"İcat atölyesi",bag:"Eşleme",mevsim:"Mevsimler",dedektif:"Dedektif"};
+let iz=null,izT=0,izE=Date.now();for(const e of["pointerdown","keydown"])addEventListener(e,()=>izE=Date.now(),true);
+const izgun=()=>{const x=new Date;return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+function izle(ad){if(iz===ad)return;if(iz&&izT)yerel();iz=ad;if(!ad||!ayar)return;ayar.iz=ayar.iz||{};const e=ayar.iz[ad]||(ayar.iz[ad]={n:0,b:0,sn:0,g:{}});e.n++;e.son=Date.now();yerel()}
+const izBit=()=>{const e=iz&&ayar?.iz?.[iz];if(e){e.b++;yerel()}};
+setInterval(()=>{if(!iz||!ayar?.iz?.[iz]||document.hidden||Date.now()-izE>45000)return;const e=ayar.iz[iz],g=izgun();e.sn+=5;e.g[g]=(e.g[g]||0)+5;const h=ayar.izs=ayar.izs||{};const s=new Date().getHours();h[s]=(h[s]||0)+5;const k=Object.keys(e.g).sort();if(k.length>60)delete e.g[k[0]];if((izT+=5)%15===0)yerel()},5000);
+/* sevme puanı: süre, geri dönme ve bitirme birlikte */
+const izPuan=e=>e.sn/60*(.5+.5*e.b/Math.max(1,e.n))+Math.min(e.n,20)*.6,sevilen=()=>Object.entries(ayar?.iz||{}).filter(([,e])=>e.n>=2&&e.sn>=60).sort((a,b)=>izPuan(b[1])-izPuan(a[1])).map(([k])=>k);
+function basla(tip){if(tip!=="gizem"&&tip!=="olcum")izle(tip);const n=new Date;otr={id:n.getTime().toString(36)+Math.random().toString(36).slice(2,6),bas:n.getTime(),sn:0,tip,oy:[],yol:[],k:[]}}
 const kaydet=k=>{const ms=Math.min(60000,Date.now()-sure0);otr.sn=Math.round(otr.sn+ms/1000);otr.k.push({...k,...(window.__uc?.etiket()||{}),ms});otYaz(otr);say()};
 const soru=(html,...ses)=>{$("alan").innerHTML=html;$("alan").scrollTop=0;soruSes=ses;sure0=Date.now();$("dinle").style.visibility=ses.length?"":"hidden";return ses.length?cal(...ses):0};
 const canli=t=>t===tur;
@@ -201,7 +211,7 @@ async function sefer(tek){if(!ayar)return kur();ac();tur++;const t=tur;goster("o
   if(!tek){duduk()}
   for(const[i,o]of d.entries()){yolCiz(d.length,i);await OY[o](true);if(!canli(t))return;const h=yeniYolcu();otr.oy.push(o);otr.yol.push(h);otYaz(otr);yolCiz(d.length,i+1);
     await new Promise(b=>{soru(`<h1 style="color:#0c3552;font-size:40px">Yeni yolcu!</h1><div class="soru">${R(h)}<div class="kelime" style="font-size:44px">${heceli(h)}</div></div><div class="ray" id="tr">${son(otr.yol,3).map((x,j)=>`<div class="vagon" style="--r:${RENK[j]}">${R(x)}</div>`).join("")}${LOKO("k")}</div><button class="but" id="ileri">${i<d.length-1?"Devam":"Bitti"}</button>`,"u:yolcu","k:"+h);$("ileri").onclick=()=>{sus();b()}});if(!canli(t))return}
-  if(tek){evCiz();return}
+  izBit();if(tek){evCiz();return}
   soru(`<h1 style="color:#0c3552;font-size:46px">İstasyona vardık!</h1><div class="soru"><div class="resimler" style="flex-wrap:wrap">${otr.yol.map(x=>R(x,'style="width:72px"')).join("")}</div></div><div class="ray">${LOKO()}</div><button class="but" id="ileri">Tamam</button>`,"u:varis");duduk();
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches)for(let i=0;i<40;i++){const k=document.createElement("i");k.className="kon";k.style.cssText=`left:${Math.random()*100}vw;background:${RENK[i%5]};animation-delay:${Math.random()}s`;document.body.append(k);setTimeout(()=>k.remove(),4000)}
   $("ileri").onclick=()=>{sus();evCiz()}}
@@ -217,7 +227,7 @@ function veliKapi(){const a=6+(Math.random()*4|0),b=3+(Math.random()*6|0);pencer
 function album(){const v=new Set(yolcular());pencere(`<h2>Yolcularım</h2><div id="albumk">${HAYVAN.filter(h=>RESIM[h]).map(h=>`<button style="background:none;padding:0" ${v.has(h)?`data-h="${h}" aria-label="${h}"`:"disabled"}>${R(h,v.has(h)?"":'class="yok"')}</button>`).join("")}</div><button class="but" id="ak" style="width:100%">Tamam</button>`);$("ak").onclick=()=>{sus();kapat()};for(const b of $("albumk").querySelectorAll("[data-h]"))b.onclick=()=>cal("k:"+b.dataset.h)}
 
 /* ---------- veli paneli ---------- */
-const SEK={ozet:"Özet",merdiven:"Okuma merdiveni",harf:"Harfler",hata:"Hatalar",birlikte:"Birlikte oku",ayar:"Ayarlar"},yuz=x=>"%"+Math.round(x*100),gunAd=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"}),gk=t=>new Date(t).toDateString();
+const SEK={ozet:"Özet",merdiven:"Okuma merdiveni",kule:"Işık Kulesi",oyunlar:"Oyun raporu",harf:"Harfler",hata:"Hatalar",birlikte:"Birlikte oku",ayar:"Ayarlar"},yuz=x=>"%"+Math.round(x*100),gunAd=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"}),gk=t=>new Date(t).toDateString();
 function karis(ks,turler){const m={};for(const k of ks)if(!turler||turler.includes(k.t))for(const[a,b]of k.x||[]){const s=a+"|"+b;m[s]=(m[s]||0)+1}return Object.entries(m).map(([s,n])=>({a:s.split("|")[0],b:s.split("|")[1],n})).sort((a,b)=>b.n-a.n)}
 function harfOzet(){const m={};for(const l of SIRA)m[l]=[];for(const k of kayit()){if(k.t==="h")m[k.s]?.push(k.o);if(k.t==="y"){const y=new Set((k.x||[]).map(x=>x[0]));for(const l of new Set(k.s))m[l]?.push(y.has(l)?0:1)}}return m}
 function oneriler(){const m=harfOzet(),ks=kayit(),o=[],zor=ayar.h.filter(l=>m[l].length>=2&&durum(m[l])==="zor");
@@ -235,7 +245,7 @@ function rapor(){const ks=kayit(),m=harfOzet(),g=d=>ayar.h.filter(l=>durum(m[l])
   const kz=karis(ks,["h","y"]).filter(x=>x.a.length===1).slice(0,5).map(x=>`${x.a} yerine ${x.b} (${x.n})`).join(", ")||"yok",yk=kotu("k").slice(0,10).map(x=>x.s).join(", ")||"yok";
   return`${ayar.ad||"Öğrenci"} - okuma çalışması özeti (${new Date().toLocaleDateString("tr-TR")})
 Çalıştığı gün: ${new Set(liste().map(o=>gk(o.bas))).size}, toplam soru: ${ks.filter(k=>k.t!=="o").length}
-${Object.entries(TUR).map(([t,a])=>{const x=ks.filter(k=>k.t===t);return x.length?`${a}: ilk denemede ${yuz(oran(x.map(k=>k.o)))} (${x.length} soru)`:""}).filter(Boolean).join("\n")}
+${Object.entries(TUR).filter(([t])=>!"qfer".includes(t)).map(([t,a])=>{const x=ks.filter(k=>k.t===t);return x.length?`${a}: ilk denemede ${yuz(oran(x.map(k=>k.o)))} (${x.length} soru)`:""}).filter(Boolean).join("\n")}
 Oturan harfler: ${g("iyi")}
 Zorlandığı harfler: ${g("zor")}
 Karıştırdıkları: ${kz}
@@ -243,16 +253,25 @@ Yanlış okuduğu kelimeler: ${yk}${ol.length?`
 Sesli okuma: ${son(ol,3).map(o=>`${gunAd(o.bas)} ${o.kelime} kelimede ${o.yanlis.length} yanlış`).join("; ")}`:""}`}
 function kotu(t){const m={};for(const k of kayit())if(k.t===t){const e=m[k.s]||(m[k.s]={s:k.s,n:0,y:0,x:{},o:[]});e.n++;e.o.push(k.o);if(!k.o)e.y++;for(const[,b]of k.x||[])e.x[b]=(e.x[b]||0)+1}return Object.values(m).filter(e=>e.y).sort((a,b)=>b.y/b.n*Math.min(b.n,4)-a.y/a.n*Math.min(a.n,4))}
 let sekme="ozet";
-function panel(s){sekme=s;tur++;sus();goster("panel");say();$("sek").innerHTML=Object.entries(SEK).map(([k,a])=>`<button role="tab" data-s="${k}" aria-selected="${k===s}">${a}</button>`).join("");P[s]($("pic"));$("panel").scrollTop=0}
+function panel(s){izle(null);sekme=s;tur++;sus();goster("panel");say();$("sek").innerHTML=Object.entries(SEK).map(([k,a])=>`<button role="tab" data-s="${k}" aria-selected="${k===s}">${a}</button>`).join("");P[s]($("pic"));$("panel").scrollTop=0}
 const bos=`<div class="bos"><h3>Henüz sonuç yok</h3><p>Çocuğunuz ilk seferini tamamlayınca sonuçlar burada görünür. Bir seferde yaklaşık 30 soru vardır.</p></div>`;
 const P={
+oyunlar(e){const L=Object.entries(ayar.iz||{}).filter(([,x])=>x.sn||x.n).sort((a,b)=>b[1].sn-a[1].sn),h=Date.now()-7*864e5,hf=x=>Object.entries(x.g).filter(([g])=>+new Date(g)>h).reduce((a,[,s])=>a+s,0),dk=s=>s<60?"1 dk’dan az":Math.round(s/60)+" dk",mx=Math.max(60,...L.map(([,x])=>x.sn)),sv=sevilen(),yarim=L.filter(([,x])=>x.n>=3&&x.b/x.n<.4),st=Object.entries(ayar.izs||{}).sort((a,b)=>b[1]-a[1])[0];
+  const hafta=k=>{const d=new Date(k);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toDateString()},W={};for(const k of kayit()){if(k.t==="o")continue;const w=W[hafta(k.g)]||(W[hafta(k.g)]={t:k.g,ok:[],an:[],du:[],be:[]});("qf".includes(k.t)?w.du:k.t==="r"?w.be:k.t==="e"?[]:"ac".includes(k.t)?w.an:w.ok).push(k.o)}const HW=Object.values(W).sort((a,b)=>a.t-b.t).slice(-8),yz=a=>a.length>4?yuz(oran(a)):"–";
+  e.innerHTML=`<h2>Hangi oyunu ne kadar oynuyor?</h2><p>Süre yalnız ekran açık ve çocuk dokunurken sayılır.</p>${L.length?`<div class="rak"><div><b>${dk(L.reduce((a,[,x])=>a+x.sn,0))}</b>toplam oyun</div><div><b>${dk(L.reduce((a,[,x])=>a+hf(x),0))}</b>son 7 gün</div>${st?`<div><b>${st[0]}.00</b>en çok oynadığı saat</div>`:""}</div>${L.map(([k,x])=>`<div class="cub"><span>${sv.indexOf(k)>=0&&sv.indexOf(k)<3?"★ ":""}${IZAD[k]||k}</span><u><i style="width:${x.sn/mx*100}%"></i></u><span>${dk(x.sn)}</span></div><small style="color:var(--soluk)">${x.n} kez açtı, ${x.b} kez bitirdi. Son 7 gün: ${dk(hf(x))}</small>`).join("")}
+  <h2>Ne anlatıyor?</h2>${sv.length?`<div class="oner"><b>En çok sevdikleri:</b> ${sv.slice(0,3).map(k=>IZAD[k]).join(", ")}. Yeni okuma basamağı ve yoklamalar önce bu oyunların kapısında çıkar.</div>`:""}${yarim.length?`<div class="oner"><b>Sık yarım bıraktıkları:</b> ${yarim.map(([k])=>IZAD[k]).join(", ")}. Zor ya da sıkıcı geliyor olabilir. Birlikte bir kez oynayıp bakın.</div>`:""}`:'<div class="bos"><h3>Henüz kayıt yok</h3><p>Çocuğunuz oynadıkça burada birikir.</p></div>'}
+  <h2>Haftalık gelişim</h2><p>İlk denemede doğru oranı. En az 5 soru olan alan gösterilir.</p>${HW.length?`<div style="overflow-x:auto"><table class="gtab"><tr><th>Hafta</th><th>Okuma</th><th>Anlama</th><th>Mantık, ilişki</th><th>Durup bekleme</th></tr>${HW.map(w=>`<tr><td>${gunAd(w.t)}</td><td>${yz(w.ok)}</td><td>${yz(w.an)}</td><td>${yz(w.du)}</td><td>${yz(w.be)}</td></tr>`).join("")}</table></div>`:"<p>Henüz yok.</p>"}
+  <h2>Oyunu geliştirmek için rapor</h2><p>Sonuçlar yalnız bu telefonda durur. Oyunu güncelletmek istediğinizde bu metni kopyalayıp bana yapıştırın. Çocuğun adı yazılmaz.</p><textarea id="grap" readonly style="min-height:200px;font-size:14px"></textarea><div class="sira"><button class="dug ana" id="gkop">Raporu kopyala</button></div>`;
+  const m=window.__uc.O.merdiven(),kr=t=>kotu(t).slice(0,8).map(x=>x.s).join(", ")||"yok";$("grap").value=`HECE TRENİ OYUN RAPORU ${izgun()}\nÇalıştığı gün: ${new Set(liste().map(o=>gk(o.bas))).size}\nHarfler: ${ayar.h.join("")}\nOkuma basamağı: ${window.__uc.simdi()} (${Object.values(m).map(x=>x.n+":"+x.durum+" "+x.dog+"/"+x.top).join(", ")})\nOyunlar (dakika, açma, bitirme, son 7 gün):\n${L.map(([k,x])=>`- ${IZAD[k]||k}: ${Math.round(x.sn/60)} dk, ${x.n}, ${x.b}, ${Math.round(hf(x)/60)} dk`).join("\n")||"- yok"}\nBeceriler (ilk denemede doğru, son 30):\n${Object.entries(TUR).map(([t,a])=>{const x=son(kayit().filter(k=>k.t===t),30);return x.length?`- ${a}: ${yuz(oran(x.map(k=>k.o)))} (${x.length})`:""}).filter(Boolean).join("\n")}\nZor heceler: ${kr("j")} / ${kr("s")}\nZor kelimeler: ${kr("k")}\nSaatler: ${Object.entries(ayar.izs||{}).map(([s,v])=>s+":00 "+Math.round(v/60)+"dk").join(", ")||"yok"}`;
+  $("gkop").onclick=async()=>{try{await navigator.clipboard.writeText($("grap").value);$("gkop").textContent="Kopyalandı"}catch{$("grap").select();$("gkop").textContent="Metin seçildi, elle kopyalayın"}}},
+kule(e){e.innerHTML=window.__uc.giz.panel();window.__uc.giz.panelBag(e,()=>{const y=$("panel").scrollTop;P.kule(e);$("panel").scrollTop=y})},
 merdiven(e){e.innerHTML=window.__uc.merdiven()},
 ozet(e){const L=liste(),ks=kayit().filter(k=>k.t!=="o"),h=Date.now()-7*864e5,b=L.filter(o=>o.bas>h),bk=ks.filter(k=>k.g>h),gn=Array.from({length:14},(_,i)=>{const d=new Date;d.setDate(d.getDate()-13+i);return{d,m:Math.round(L.filter(o=>gk(o.bas)===d.toDateString()).reduce((a,o)=>a+(o.sn||0),0)/60)}}),mx=Math.max(10,...gn.map(x=>x.m));
   e.innerHTML=`<h2>Son 7 gün</h2>${L.length?`<div class="rak"><div><b>${new Set(b.map(o=>gk(o.bas))).size}</b>gün çalıştı</div><div><b>${Math.round(b.reduce((a,o)=>a+(o.sn||0),0)/60)}</b>dakika</div><div><b>${bk.length}</b>soru</div><div><b>${bk.length?yuz(oran(bk.map(k=>k.o))):"–"}</b>ilk denemede doğru</div></div>`:bos}
   <h2>Şimdi ne yapmalı?</h2>${oneriler().map(o=>`<div class="oner">${o}</div>`).join("")}
   ${odak()?`<details class="oner" style="background:#eef1f8"><summary style="font-weight:700;min-height:32px;cursor:pointer">Evde 5 dakikalık birleştirme çalışması</summary><ol style="padding-left:20px;margin:8px 0">
   <li><b>Harf adı söyletmeyin.</b> “Ne” ya da “nı” değil, yalnızca “nnn”. Araya ses girince birleştirme bozulur.</li><li><b>Kaydırın.</b> “an” için “aaa” derken parmağını n harfine kaydırsın, sesi kesmeden bitirsin.</li><li><b>Tek harf değiştirin.</b> an, en, in, on. Sonra al, el, il. Değişen tek harf olunca birleştirmeye odaklanır.</li><li><b>Heceyi kapatıp açın.</b> “kalem” için önce “ka” görünsün, sonra “lem”, sonra tamamı.</li><li><b>Üç kez okutun.</b> Birincide heceler, ikincide kelimeler, üçüncüde konuşur gibi.</li><li><b>Hemen sorun.</b> Her cümleden sonra “Kim?”, “Ne yaptı?” Cevap veremezse cümleyi siz okuyun, yeniden sorun. Anlıyorsa zorluk anlamada değil, okumanın çok güç harcatmasındadır.</li></ol></details>`:""}
-  ${ks.length?`<h2>Beceriler</h2><p>İlk denemede doğru oranı, son 30 soru.</p>${Object.entries(TUR).map(([t,a])=>{const x=son(ks.filter(k=>k.t===t),30);return x.length?`<div class="cub"><span>${a}</span><u><i style="width:${oran(x.map(k=>k.o))*100}%"></i></u><span>${yuz(oran(x.map(k=>k.o)))}</span></div>`:""}).join("")}
+  ${ks.length?`<h2>Beceriler</h2><p>İlk denemede doğru oranı, son 30 soru.</p>${Object.entries(TUR).filter(([t])=>!"qfer".includes(t)).map(([t,a])=>{const x=son(ks.filter(k=>k.t===t),30);return x.length?`<div class="cub"><span>${a}</span><u><i style="width:${oran(x.map(k=>k.o))*100}%"></i></u><span>${yuz(oran(x.map(k=>k.o)))}</span></div>`:""}).join("")}
   <h2>Günlük çalışma (dakika)</h2><div class="gun">${gn.map(x=>`<div>${x.m||""}<i style="height:${x.m/mx*84}%"></i></div>`).join("")}</div><div class="gunad">${gn.map(x=>`<span>${x.d.getDate()}</span>`).join("")}</div>
   <h2>Öğretmene iletilecek özet</h2><textarea id="rap" readonly style="min-height:250px;font-size:15px"></textarea><div class="sira"><button class="dug ana" id="kop">Kopyala</button></div>`:""}
   <p style="color:var(--soluk);margin-top:24px">${bulut?"Sonuçlar hesabınıza kaydediliyor. Bu sayfayı kendi hesabınızla başka cihazda açınca da görürsünüz.":"Sonuçlar yalnızca bu telefonda, bu tarayıcıda saklanır. Hep aynı telefondan girin ve tarayıcı verilerini silmeyin."}</p>`;
@@ -278,7 +297,7 @@ ayar(e){const L=liste().filter(o=>o.tip!=="olcum"&&o.k?.length).reverse().slice(
   <h2>Seferin ağırlığı</h2><p>Birleştirme ağırlığı, harfleri tanıyıp hece ve kelime okuyamayan çocuk içindir. Birleştirme oturunca dengeliye geçin.</p><button class="dug ana" id="ao">${odak()?"Birleştirme ve anlama ağırlıklı":"Dengeli"}</button>
   <h2>Harita, kahraman ve araçlar</h2><p>Normalde oynadıkça açılır. Beklemesini istemiyorsanız hepsini açın.</p><button class="dug ${ayar.acik?"ana":""}" id="aa">${ayar.acik?"Hepsi açık":"Oynadıkça açılıyor"}</button>
   <h2>Renkli heceleme</h2><p>Heceleri kırmızı ve mavi göstermek bölerek okumayı kolaylaştırır. Akıcı okumaya başlayınca kapatın.</p><button class="dug ${ayar.renk===false?"":"ana"}" id="ar">${ayar.renk===false?"Kapalı":"Açık"}</button>
-  <h2>Çalışma kayıtları</h2><p>Kendiniz denediyseniz o kaydı silin, yoksa çocuğun sonuçlarına karışır.</p>${L.map(o=>`<div class="sat"><div>${gunAd(o.bas)} ${new Date(o.bas).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}<small>${o.tip==="sefer"?"Sefer":o.tip==="ada"?"Ada macerası":o.tip==="yaris"?"Hece yarışı":o.tip==="seruven"?"Hayatta Kal":o.tip==="zaman"?"Zaman Yolcusu":"Serbest oyun"}, ${o.k.filter(k=>k.t!=="o").length} soru, ${Math.max(1,Math.round((o.sn||0)/60))} dk</small></div><button class="dug sil" data-sil="${kac(o.id)}">Sil</button></div>`).join("")||"<p>Kayıt yok.</p>"}`;
+  <h2>Çalışma kayıtları</h2><p>Kendiniz denediyseniz o kaydı silin, yoksa çocuğun sonuçlarına karışır.</p>${L.map(o=>`<div class="sat"><div>${gunAd(o.bas)} ${new Date(o.bas).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}<small>${o.tip==="sefer"?"Sefer":o.tip==="ada"?"Ada macerası":o.tip==="yaris"?"Hece yarışı":o.tip==="seruven"?"Hayatta Kal":o.tip==="zaman"?"Zaman Yolcusu":o.tip==="gizem"?"Işık Kulesi":"Serbest oyun"}, ${o.k.filter(k=>k.t!=="o").length} soru, ${Math.max(1,Math.round((o.sn||0)/60))} dk</small></div><button class="dug sil" data-sil="${kac(o.id)}">Sil</button></div>`).join("")||"<p>Kayıt yok.</p>"}`;
   $("aad").value=ayar.ad||"";$("aad").onchange=()=>{ayar.ad=$("aad").value.trim();ayarYaz()};
   $("ah").onclick=x=>{const b=x.target.closest("[data-l]");if(!b)return;const l=b.dataset.l;let h=ayar.h.includes(l)?ayar.h.filter(y=>y!==l):[...ayar.h,l];if(KEL.filter(k=>[...k.w].every(c=>h.includes(c))&&k.h.length>1).length<5){$("aby").textContent="Oyunların çalışması için bu harf açık kalmalı.";return}ayar.h=[...SIRA].filter(y=>h.includes(y));b.classList.toggle("sec1");$("aby").textContent=`${kelimeler().length} kelime, ${D.cum.filter(c=>biliyor(c.c)).length} cümle, ${D.hik.filter(hOk).length} hikâye açık.`;ayarYaz()};
   $("aa").onclick=()=>{ayar.acik=!ayar.acik;ayarYaz();P.ayar(e)};$("ao").onclick=()=>{ayar.odak=odak()?"denge":"birles";ayarYaz();P.ayar(e)};$("ar").onclick=()=>{ayar.renk=ayar.renk===false;ayarYaz();P.ayar(e)};silBag(e)}
@@ -286,10 +305,10 @@ ayar(e){const L=liste().filter(o=>o.tip!=="olcum"&&o.k?.length).reverse().slice(
 function silBag(e){for(const b of e.querySelectorAll("[data-sil]"))b.onclick=async()=>{if(!b.dataset.e){b.dataset.e=1;b.textContent="Silinsin mi?";setTimeout(()=>{delete b.dataset.e;b.textContent="Sil"},3500);return}const id=b.dataset.sil;if(db)try{await db.doc("oturumlar/"+id).delete()}catch{b.textContent="Silinemedi";return}delete ot[id];yerel();const y=$("panel").scrollTop;panel(sekme);$("panel").scrollTop=y}}
 
 const efekt=async(k,v=.6)=>{const b=await coz(k);if(!b||!ctx)return;const o=ctx.createBufferSource(),y=ctx.createGain();y.gain.value=v;o.buffer=b;o.connect(y).connect(ctx.destination);o.start()};
-const uc=window.OYUN3B({dizme,OY,soru,yanlisHarf,bol,tur:()=>tur,turNo:()=>tur,$,D,R,RESIM,KEL,kel,kar,kac,bek,sec,biliyor,kelimeler,benzer,heceHavuz,yanlisHece,heceli,cumleli,cal,sus,bip,dogruSes,tik,duduk,cekme,secmeli,hangiSes,kaydet,goster,HAYVAN,IPUCU,yolCiz,liste,yolcular,yeniYolcu,otYaz,basla,ayarYaz,canli,efekt,ayar:()=>ayar,otr:()=>otr,yeniTur:()=>++tur,sure:()=>{sure0=Date.now()},cik:()=>{tur++;sus();evCiz()}});
+const uc=window.OYUN3B({izle,izBit,sevilen,ses2,dizme,OY,soru,yanlisHarf,bol,tur:()=>tur,turNo:()=>tur,$,D,R,RESIM,KEL,kel,kar,kac,bek,sec,biliyor,kelimeler,benzer,heceHavuz,yanlisHece,heceli,cumleli,cal,sus,bip,dogruSes,tik,duduk,cekme,secmeli,hangiSes,kaydet,goster,HAYVAN,IPUCU,yolCiz,liste,yolcular,yeniYolcu,otYaz,basla,ayarYaz,canli,efekt,ayar:()=>ayar,otr:()=>otr,yeniTur:()=>++tur,sure:()=>{sure0=Date.now()},cik:()=>{tur++;sus();evCiz()}});
 window.__uc=uc;window.__sure=()=>sure0;$("ayi").innerHTML=R("_altin");
 $("aeve").innerHTML=$("eve").innerHTML;$("ases").innerHTML=$("dinle").innerHTML;
-for(const[b,k]of[["seruvene","ser"],["zamana","zmn"],["maceraya","ada"],["yarisa","yaris"]])$(b).onclick=()=>{if(!ayar)return kur();ac();uc.ac(k)};
+for(const[b,k]of[["kuleye","giz"],["seruvene","ser"],["zamana","zmn"],["maceraya","ada"],["yarisa","yaris"]])$(b).onclick=()=>{if(!ayar)return kur();ac();uc.ac(k)};
 $("oyna").onclick=()=>sefer();$("oyunlar").onclick=e=>{const b=e.target.closest("[data-o]");if(b)sefer(b.dataset.o)};
 $("eve").onclick=()=>{tur++;sus();evCiz()};$("dinle").onclick=()=>cal(...soruSes);$("album").onclick=album;$("veli").onclick=veliKapi;$("pkapa").onclick=evCiz;$("sek").onclick=e=>{const b=e.target.closest("[data-s]");if(b)panel(b.dataset.s)};
 evCiz();baglan();uc.evde();try{navigator.storage?.persist?.()}catch{}
