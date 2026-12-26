@@ -1,7 +1,7 @@
 // Serbest bulmacalar: Ok Bulmacası (sırayı düşün) ve Blok Patlat (yerleştir, satırı doldur)
 import {S} from "./gizmetin.js";
 export function bulmacalar(A,O,G){const{$,R,bek,cal,bip,tik,dogruSes,kar,kaydet}=A,c=G.c,AL=G.sahne,YN=[[0,-1],[1,0],[0,1],[-1,0]],RK=["#ff5d8f","#ffb21d","#45c95a","#3fb4ff","#b06bff","#ff7a45"];
-const kutu=(x,y,b,r,f)=>{c.fillStyle="#0004";c.beginPath();c.roundRect(x+2,y+5,b-4,b-4,r);c.fill();c.fillStyle=f;c.beginPath();c.roundRect(x+2,y+1,b-4,b-4,r);c.fill();c.fillStyle="#fff5";c.beginPath();c.roundRect(x+6,y+4,b-12,b*.22,r*.6);c.fill()};
+const GR={},kutu=(x,y,b,r,f)=>{const h=b*.13;c.fillStyle="#0007";c.beginPath();c.roundRect(x+3,y+h+4,b-4,b-4,r);c.fill();c.fillStyle=f;c.beginPath();c.roundRect(x+2,y+h,b-4,b-4,r);c.fill();c.fillStyle="#0006";c.beginPath();c.roundRect(x+2,y+h,b-4,b-4,r);c.fill();c.fillStyle=f;c.beginPath();c.roundRect(x+2,y,b-4,b-4,r);c.fill();const k=(b|0)+"",g=GR[k]||(GR[k]=(()=>{const q=c.createLinearGradient(0,0,b,b);q.addColorStop(0,"#ffffff8c");q.addColorStop(.35,"#ffffff1a");q.addColorStop(.6,"#0000");q.addColorStop(1,"#00000047");return q})());c.save();c.translate(x,y);c.fillStyle=g;c.beginPath();c.roundRect(2,0,b-4,b-4,r);c.fill();c.strokeStyle="#ffffff73";c.lineWidth=1.6;c.beginPath();c.roundRect(4,2,b-8,b-8,r*.85);c.stroke();c.fillStyle="#ffffffb0";c.beginPath();c.ellipse(b*.27,b*.17,b*.12,b*.05,-.35,0,7);c.fill();c.restore()};
 return{
 async ok(sv,bas){const c0=G.canli();let hat=0;G.hazir(bas,["g:ok1"]);for(let n=0;n<3;n++){if(!c0())return;G.nokta(3,n);const W=Math.min(7,4+n+(sv>>1)),H=W+1,izg=Array.from({length:H},()=>Array(W).fill(null)),l=[];
   // tersten kur: her yeni ok, o an yolu açık olduğu için bulmaca hep çözülür

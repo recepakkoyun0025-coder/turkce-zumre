@@ -51,7 +51,7 @@ const AC=window.AudioContext||window.webkitAudioContext;let ctx,ham,dizin,calan=
 const sesHazir=(async()=>{try{const[a,b]=await Promise.all([fetch("ses.json?v=5").then(r=>r.json()),fetch("ses.mp3?v=5").then(r=>r.arrayBuffer())]);dizin=a;ham=b}catch{}})();
 function ac(){if(!AC)return;ctx||(ctx=new AC);if(ctx.state!=="running")ctx.resume().catch(()=>{})}
 addEventListener("pointerdown",ac,true);
-let ham2,diz2,ses2S=null;const ses2=()=>ses2S||(ses2S=(async()=>{try{const[a,b]=await Promise.all([fetch("ses2.json?v=7").then(r=>r.json()),fetch("ses2.mp3?v=7").then(r=>r.arrayBuffer())]);diz2=a;ham2=b}catch{ses2S=null}})());
+let ham2,diz2,ses2S=null;const ses2=()=>ses2S||(ses2S=(async()=>{try{const[a,b]=await Promise.all([fetch("ses2.json?v=8").then(r=>r.json()),fetch("ses2.mp3?v=8").then(r=>r.arrayBuffer())]);diz2=a;ham2=b}catch{ses2S=null}})());
 async function coz(k){if(bellek.has(k))return bellek.get(k);await sesHazir;let d=dizin?.[k],h=ham;if(!d){if(/^[gk]:/.test(k))await ses2();d=diz2?.[k];h=ham2}if(!d||!ctx)return null;const p=ctx.decodeAudioData(h.slice(d[0],d[0]+d[1])).catch(()=>null);bellek.set(k,p);return p}
 function sus(){jeton++;try{calan?.stop()}catch{}calan=null}
 async function cal(...ks){sus();const j=jeton;for(const k of ks){if(typeof k==="number"){await bek(k);if(j!==jeton)return;continue}

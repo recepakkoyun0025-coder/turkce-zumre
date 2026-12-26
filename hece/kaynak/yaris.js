@@ -1,4 +1,6 @@
 // Hece yarışı: üç şeritli yolda doğru heceye ya da kelimeye sürülür. Kapı önünde araç yavaşlar, çocuk seçmeden geçilmez.
+import {evler,araba} from "./cevre.js";
+import {asfaltDoku,camlar} from "./gercek.js";
 import {TK,ufuk} from "./takip.js";
 import {T,model,yazi,parcacik,doku,isik,golgecik,goster as sahneGoster,birak,yagis,V,afis} from "./motor.js";
 import {TEMA,kaktus,palmiye,cam,kardanadam} from "./harita.js";
@@ -12,6 +14,7 @@ function kur(id){const t=TEMA[id],s=new T.Scene,k=new T.PerspectiveCamera(60,1,.
   const yd=doku(256,256,c=>{c.fillStyle=t.serit||id==="yesil"?"#59627e":t.yol[0];c.fillRect(0,0,256,256);c.fillStyle="#fff";for(const x of[86,170])c.fillRect(x-4,20,8,120);for(let i=0;i<8;i++){c.fillStyle=i%2?"#fff":"#ff4b4b";c.fillRect(0,i*32,12,32);c.fillRect(244,i*32,12,32)}});yd.wrapT=T.RepeatWrapping;yd.repeat.set(1,24);const yl=new T.Mesh(new T.PlaneGeometry(9.8,200),new T.MeshStandardMaterial({map:yd}));yl.rotation.x=-Math.PI/2;yl.position.set(0,0,-60);yl.receiveShadow=true;s.add(yl);
   g={s,t,zd,yd,sx:0,x:0,ser:1,v:0,t0:0,yol:0,sus:[],kp:null,para:[],kapilar:[],altin:0,rak:[],sira:4,turbo:0};
   const l=SUS[id];for(let i=0;i<30;i++){const[a,o]=l[(i*7+(i>>2))%l.length],m=typeof a==="string"?model(a,o):a();const yan=i%2?1:-1,uz=typeof a==="string"&&/mountain|sehir|home|base|wind/.test(a)?11+i%3*2:7.4+(i*13)%7;m.position.set(yan*uz,0,-i*4.2+6);m.rotation.y=typeof a==="string"&&/sehir|home|base/.test(a)?-yan*Math.PI/2:i;s.add(m);g.sus.push(m)}
+  if(["yesil","sehir","kar"].includes(id))for(let i=0;i<14;i++){const m=new T.Group,yn=i%2?1:-1,x=yn*(17+i%3*4);evler(m,[{x,y:0,z:0,r:yn>0?-Math.PI/2:Math.PI/2,w:7+i%3,h:i%3?5.6:3.4,d:7}],{kar:id==="kar"});if(i%4===1){const a=araba();a.position.set(yn*11.5,0,5);a.rotation.y=yn;m.add(a)}camlar(m,[{x:yn*13,y:0,z:-5,s:1.1,r:i},{x:yn*26,y:0,z:3,s:1.5,r:i+2}],{kar:id==="kar"});m.position.z=-i*9+6;s.add(m);g.sus.push(m)}
   const ar=Y.secili("arac")==="yaya"?"motor":Y.secili("arac"),o=g.o=binek(Y.secili("kah"),ar);o.g.rotation.y=Math.PI;s.add(o.g);g.gol=golgecik(1.4);s.add(g.gol);
   const bos=KAH.filter(q=>q.id!==Y.secili("kah")),tr=["vehicle-truck-green","vehicle-truck-yellow","vehicle-truck-purple"];tr.forEach((a,i)=>{const w=new T.Group,m=model(a,{u:3.1}),q=binek(bos[i].id,"kamyonet");q.g.remove(q.m);w.add(m,q.g);w.rotation.y=Math.PI;s.add(w);g.rak.push({w,k:q.k,z:-9-i*7,hz:-9-i*7,x:SER[i],sr:i})});
   g.p=parcacik(s);g.can=id==="kar"?yagis(s,{n:220,boy:.2,hiz:3}):id==="col"?yagis(s,{renk:"#ffe9b8",n:80,hiz:.3,boy:.12,yan:3}):null;
