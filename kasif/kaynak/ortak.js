@@ -7,7 +7,7 @@ export const gun=(d=new Date)=>d.getFullYear()+"-"+String(d.getMonth()+1).padSta
 
 /* ---------- kayıt (yalnız bu telefonda) ---------- */
 const YER="minikkasif1";
-export const K={altin:0,oyun:{},bec:{},gun:{},esya:[],kah:"barbarian",arac:"yaya",dost:"",heykel:null,ayar:{sure:30,harf:true},ilk:0};
+export const K={altin:0,cik:[],gorev:null,oyun:{},bec:{},gun:{},esya:[],kah:"barbarian",arac:"yaya",dost:"",heykel:null,ayar:{sure:30,harf:true,muzik:true,isim:""},ilk:0};
 try{const v=JSON.parse(localStorage.getItem(YER)||"{}");for(const k in v)K[k]=v[k]&&typeof v[k]==="object"&&!Array.isArray(v[k])?{...K[k],...v[k]}:v[k]}catch{}
 export const kaydet=()=>{try{localStorage.setItem(YER,JSON.stringify(K))}catch{}};
 export const sil=()=>{try{localStorage.removeItem(YER)}catch{}};
@@ -15,24 +15,26 @@ export const oyunSay=()=>Object.values(K.oyun).reduce((a,o)=>a+o.n,0);
 
 /* ---------- ses ---------- */
 let ctx=null,ham=null,diz={},jeton=0,calan=null;const bel=new Map;
-export const sesYukle=(async()=>{try{const[a,b]=await Promise.all([fetch("ses.json").then(r=>r.json()),fetch("ses.mp3").then(r=>r.arrayBuffer())]);diz=a;ham=b}catch{}})();
+export const sesYukle=(async()=>{try{const[a,b]=await Promise.all([fetch("ses.json?v=2").then(r=>r.json()),fetch("ses.mp3?v=2").then(r=>r.arrayBuffer())]);diz=a;ham=b}catch{}})();
 export const sesAc=()=>{try{ctx||(ctx=new(window.AudioContext||window.webkitAudioContext));ctx.state!=="running"&&ctx.resume()}catch{}};
 addEventListener("pointerdown",()=>ctx&&sesAc(),true);
 async function coz(k){if(bel.has(k))return bel.get(k);await sesYukle;const d=diz[k];if(!d||!ctx)return null;const p=ctx.decodeAudioData(ham.slice(d[0],d[0]+d[1])).catch(()=>null);bel.set(k,p);return p}
+export const sesBag=()=>ctx,konusuyor=()=>!!calan;
+export const titre=(n=20)=>{try{navigator.vibrate?.(n)}catch{}};
 export const varMi=k=>!!diz[k];
 export function sus(){jeton++;try{calan?.stop()}catch{}calan=null}
 // sırayla konuşur; araya sayı konursa o kadar ms bekler. Kesilirse false döner.
-export async function cal(...l){sus();const j=jeton;for(const k of l.flat()){if(k==null||k===false)continue;if(typeof k==="number"){await bek(k);if(j!==jeton)return false;continue}const b=await coz(k);if(j!==jeton)return false;if(!b){continue}await new Promise(r=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.onended=r;s.start();calan=s;setTimeout(r,b.duration*1000+400)});if(j!==jeton)return false}return true}
+export async function cal(...l){sus();const j=jeton;for(const k of l.flat()){if(k==null||k===false)continue;if(typeof k==="number"){await bek(k);if(j!==jeton)return false;continue}const b=await coz(k);if(j!==jeton)return false;if(!b){continue}await new Promise(r=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.onended=r;s.start();calan=s;setTimeout(r,b.duration*1000+400)});if(j!==jeton)return false}calan=null;return true}
 export const efekt=async(k,v=.6)=>{const b=await coz("f:"+k);if(!b||!ctx)return;const o=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=v;o.buffer=b;o.connect(g).connect(ctx.destination);o.start()};
 export function bip(...n){if(!ctx)return;for(const[f,t=0,s=.18,v=.12,tur="triangle",f2]of n){const o=ctx.createOscillator(),g=ctx.createGain(),z=ctx.currentTime+t;o.type=tur;o.frequency.setValueAtTime(f,z);f2&&o.frequency.exponentialRampToValueAtTime(f2,z+s);g.gain.setValueAtTime(0,z);g.gain.linearRampToValueAtTime(v,z+.012);g.gain.exponentialRampToValueAtTime(.0008,z+s);o.connect(g).connect(ctx.destination);o.start(z);o.stop(z+s+.05)}}
-export const dogruSes=()=>bip([660,0,.14],[880,.08,.14],[1320,.16,.3]),yanlisSes=()=>bip([240,0,.2,.12,"sine",170]),zafer=()=>bip([523,0,.16],[659,.12,.16],[784,.24,.16],[1047,.36,.5],[784,.5,.2,.07],[1047,.62,.6]),pit=(i=0)=>bip([520*2**(i/12),0,.1,.1]);
+export const dogruSes=()=>{titre(25);bip([660,0,.14],[880,.08,.14],[1320,.16,.3])},yanlisSes=()=>bip([240,0,.2,.12,"sine",170]),zafer=()=>bip([523,0,.16],[659,.12,.16],[784,.24,.16],[1047,.36,.5],[784,.5,.2,.07],[1047,.62,.6]),pit=(i=0)=>bip([520*2**(i/12),0,.1,.1]);
 let aS=0;export const aferin=()=>"u:aferin"+(1+(aS++%5)),tekrar=()=>"u:tekrar"+(1+rnd(3));
 
 /* ---------- renk, şekil, nesne çizimi ---------- */
 export const RENK={"kırmızı":"#f03a37","mavi":"#1f7cf2","sarı":"#ffcf1f","yeşil":"#2fb344","turuncu":"#ff8a1f","mor":"#8f4be8","pembe":"#ff7fb8","siyah":"#2b2d3a","beyaz":"#ffffff","kahverengi":"#8a5532"};
 export const SEKIL=["daire","kare","üçgen","yıldız","kalp","dikdörtgen","oval","baklava"],DUY=["mutlu","uzgun","kizgin","korkmus","saskin","uykulu"];
 export const KAT=["meyve","hayvan","tasit","giysi","okul","yiyecek"],INK="#22264a",FONT='"Andika","Comic Sans MS",Verdana,sans-serif';
-const atl=new Image;export const atlasHazir=new Promise(r=>{atl.onload=r;atl.onerror=r;atl.src="resim.webp"});
+const atl=new Image;export const atlasHazir=new Promise(r=>{atl.onload=r;atl.onerror=r;atl.src="resim.webp?v=2"});
 export const kel=w=>KEL.find(k=>k.w===w);
 export function resimCiz(c,w,x,y,r){const i=ATLAS.ad.indexOf(w);if(i<0)return;const b=ATLAS.b;c.drawImage(atl,i%ATLAS.n*b,Math.floor(i/ATLAS.n)*b,b,b,x-r,y-r,r*2,r*2)}
 export function sekilYol(c,s,x,y,r){c.beginPath();if(s==="daire")c.arc(x,y,r*.9,0,7);else if(s==="kare")c.roundRect(x-r*.8,y-r*.8,r*1.6,r*1.6,r*.1);else if(s==="dikdörtgen")c.roundRect(x-r*.98,y-r*.56,r*1.96,r*1.12,r*.1);else if(s==="oval")c.ellipse(x,y,r*.98,r*.62,0,0,7);else if(s==="üçgen"){c.moveTo(x,y-r*.85);c.lineTo(x+r*.95,y+r*.75);c.lineTo(x-r*.95,y+r*.75);c.closePath()}else if(s==="baklava"){c.moveTo(x,y-r*.98);c.lineTo(x+r*.68,y);c.lineTo(x,y+r*.98);c.lineTo(x-r*.68,y);c.closePath()}else if(s==="yıldız"){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath()}else if(s==="kalp"){c.moveTo(x,y+r*.88);c.bezierCurveTo(x-r*1.5,y-r*.1,x-r*.75,y-r*1.15,x,y-r*.4);c.bezierCurveTo(x+r*.75,y-r*1.15,x+r*1.5,y-r*.1,x,y+r*.88)}}
@@ -87,14 +89,16 @@ export function oyunAc(id,kur,{bitince,cikinca}){const kok=$("alan"),iz=new Set;
     ust(n){$("gorev").replaceChildren(...[n].flat().filter(Boolean).map(x=>x instanceof Node?x:nesne(x,64)))},
     ses(f,simdi=true){sesF=f;$("dinle").hidden=!f;return simdi&&f?cal(...f()):null},
     tur(n){tur=n;is=0;O.nok()},nok(){$("noktalar").innerHTML=Array.from({length:tur},(_,i)=>`<i class="${i<is?"d":i===is?"s":""}"></i>`).join("")},
-    ilerle(){is++;O.nok()},
-    dongu(f){let s=performance.now();const g=z=>{if(!canli)return;raf=requestAnimationFrame(g);const d=Math.min(.05,(z-s)/1000);s=z;if(!document.hidden)f(d)};raf=requestAnimationFrame(g)},
+    ilerle(){is++;O.nok()},bolum:(K.oyun[id]?.n||0)+1,jeton:0,
+    // oyun içi altınlar: her 15 tanesi bitişte 1 altın olur
+    para(n=1){O.jeton+=n;const e=$("sayac");e.hidden=false;e.lastChild.textContent=O.jeton;e.classList.remove("hop2");void e.offsetWidth;e.classList.add("hop2")},
+    dongu(f){let s=performance.now();const g=z=>{if(!canli)return;raf=requestAnimationFrame(g);const d=kis((z-s)/1000,0,.05);s=z;if(!document.hidden)f(d)};raf=requestAnimationFrame(g)},
     // cihaz yoğunluğuna uyan tuval; o.w ve o.h css pikselidir
     tuval(boy){const c=document.createElement("canvas");c.className="tv";kok.append(c);const o={c,x:c.getContext("2d"),w:0,h:0},q=()=>{const p=Math.min(2,devicePixelRatio||1);if(!kok.clientWidth)return;o.w=kok.clientWidth;o.h=kok.clientHeight;c.width=o.w*p;c.height=o.h*p;o.x.setTransform(p,0,0,p,0,0);boy?.(o)};const b0=boy;boy=null;q();boy=b0;const r=new ResizeObserver(q);r.observe(kok);O.kapanis(()=>r.disconnect());return o},
     dinle(e,t,f,s){e.addEventListener(t,f,s);iz.add(()=>e.removeEventListener(t,f,s))},kapanis:f=>iz.add(f),
-    async bitir(){if(!canli)return;await bek(500);if(!canli)return;O.kapat();bitince(id)},
+    async bitir(){if(!canli)return;await bek(500);if(!canli)return;O.kapat();bitince(id,O)},
     kapat(){if(!canli)return;canli=false;cancelAnimationFrame(raf);iz.forEach(f=>f());iz.clear();sus();acik=null}};
-  $("dinle").onclick=()=>sesF&&cal(...sesF());$("eve").onclick=()=>{O.kapat();cikinca()};kok.replaceChildren();kok.className="o-"+id;O.ust([]);O.ses(null);O.tur(1);acik=O;kur(O);return O}
+  $("dinle").onclick=()=>sesF&&cal(...sesF());$("eve").onclick=()=>{O.kapat();cikinca()};kok.replaceChildren();kok.className="o-"+id;$("sayac").hidden=true;O.ust([]);O.ses(null);O.tur(1);acik=O;kur(O);return O}
 export const konum=(e,c)=>{const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 /* ---------- 2B parçacık ---------- */
 export function toz(){let l=[];return{patla(x,y,n=22,renk=["#ffc928","#ff5d8f","#4fd0ff","#7ee36a","#fff"],h=320){for(let i=0;i<n;i++){const a=Math.random()*7,u=h*(.3+Math.random()*.8);l.push({x,y,vx:Math.cos(a)*u,vy:Math.sin(a)*u-h*.4,t:.7+Math.random()*.5,c:renk[i%renk.length],r:3+Math.random()*6})}if(l.length>400)l=l.slice(-400)},ciz(c,d){for(const p of l){p.t-=d;p.vy+=900*d;p.x+=p.vx*d;p.y+=p.vy*d;c.globalAlpha=kis(p.t*2,0,1);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}c.globalAlpha=1;l=l.filter(p=>p.t>0)}}}
