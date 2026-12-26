@@ -7,7 +7,7 @@ export const gun=(d=new Date)=>d.getFullYear()+"-"+String(d.getMonth()+1).padSta
 
 /* ---------- kayıt (yalnız bu telefonda) ---------- */
 const YER="minikkasif1";
-export const K={altin:0,cik:[],gorev:null,oyun:{},bec:{},gun:{},esya:[],kah:"barbarian",arac:"yaya",dost:"",heykel:null,ayar:{sure:30,harf:true,muzik:true,isim:""},ilk:0};
+export const K={altin:0,cik:[],gorev:null,xp:0,yol:{i:0,a:0,g:{},yl:{},bas:0,gun:{},gec:{}},oyun:{},bec:{},gun:{},esya:[],kah:"barbarian",arac:"yaya",dost:"",heykel:null,ayar:{sure:30,harf:true,muzik:true,isim:"",once:false},ilk:0};
 try{const v=JSON.parse(localStorage.getItem(YER)||"{}");for(const k in v)K[k]=v[k]&&typeof v[k]==="object"&&!Array.isArray(v[k])?{...K[k],...v[k]}:v[k]}catch{}
 export const kaydet=()=>{try{localStorage.setItem(YER,JSON.stringify(K))}catch{}};
 export const sil=()=>{try{localStorage.removeItem(YER)}catch{}};
@@ -15,7 +15,7 @@ export const oyunSay=()=>Object.values(K.oyun).reduce((a,o)=>a+o.n,0);
 
 /* ---------- ses ---------- */
 let ctx=null,ham=null,diz={},jeton=0,calan=null;const bel=new Map;
-export const sesYukle=(async()=>{try{const[a,b]=await Promise.all([fetch("ses.json?v=4").then(r=>r.json()),fetch("ses.mp3?v=4").then(r=>r.arrayBuffer())]);diz=a;ham=b}catch{}})();
+export const sesYukle=(async()=>{try{const[a,b]=await Promise.all([fetch("ses.json?v=6").then(r=>r.json()),fetch("ses.mp3?v=6").then(r=>r.arrayBuffer())]);diz=a;ham=b}catch{}})();
 export const sesAc=()=>{try{ctx||(ctx=new(window.AudioContext||window.webkitAudioContext));ctx.state!=="running"&&ctx.resume()}catch{}};
 addEventListener("pointerdown",()=>ctx&&sesAc(),true);
 async function coz(k){if(bel.has(k))return bel.get(k);await sesYukle;const d=diz[k];if(!d||!ctx)return null;const p=ctx.decodeAudioData(ham.slice(d[0],d[0]+d[1])).catch(()=>null);bel.set(k,p);return p}
@@ -34,7 +34,7 @@ let aS=0;export const aferin=()=>"u:aferin"+(1+(aS++%5)),tekrar=()=>"u:tekrar"+(
 export const RENK={"kırmızı":"#f03a37","mavi":"#1f7cf2","sarı":"#ffcf1f","yeşil":"#2fb344","turuncu":"#ff8a1f","mor":"#8f4be8","pembe":"#ff7fb8","siyah":"#2b2d3a","beyaz":"#ffffff","kahverengi":"#8a5532"};
 export const SEKIL=["daire","kare","üçgen","yıldız","kalp","dikdörtgen","oval","baklava"],DUY=["mutlu","uzgun","kizgin","korkmus","saskin","uykulu"];
 export const KAT=["meyve","hayvan","tasit","giysi","okul","yiyecek"],INK="#22264a",FONT='"Andika","Comic Sans MS",Verdana,sans-serif';
-const atl=new Image;export const atlasHazir=new Promise(r=>{atl.onload=r;atl.onerror=r;atl.src="resim.webp?v=4"});
+const atl=new Image;export const atlasHazir=new Promise(r=>{atl.onload=r;atl.onerror=r;atl.src="resim.webp?v=6"});
 export const kel=w=>KEL.find(k=>k.w===w);
 export function resimCiz(c,w,x,y,r){const i=ATLAS.ad.indexOf(w);if(i<0)return;const b=ATLAS.b;c.drawImage(atl,i%ATLAS.n*b,Math.floor(i/ATLAS.n)*b,b,b,x-r,y-r,r*2,r*2)}
 export function sekilYol(c,s,x,y,r){c.beginPath();if(s==="daire")c.arc(x,y,r*.9,0,7);else if(s==="kare")c.roundRect(x-r*.8,y-r*.8,r*1.6,r*1.6,r*.1);else if(s==="dikdörtgen")c.roundRect(x-r*.98,y-r*.56,r*1.96,r*1.12,r*.1);else if(s==="oval")c.ellipse(x,y,r*.98,r*.62,0,0,7);else if(s==="üçgen"){c.moveTo(x,y-r*.85);c.lineTo(x+r*.95,y+r*.75);c.lineTo(x-r*.95,y+r*.75);c.closePath()}else if(s==="baklava"){c.moveTo(x,y-r*.98);c.lineTo(x+r*.68,y);c.lineTo(x,y+r*.98);c.lineTo(x-r*.68,y);c.closePath()}else if(s==="yıldız"){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath()}else if(s==="kalp"){c.moveTo(x,y+r*.88);c.bezierCurveTo(x-r*1.5,y-r*.1,x-r*.75,y-r*1.15,x,y-r*.4);c.bezierCurveTo(x+r*.75,y-r*1.15,x+r*1.5,y-r*.1,x,y+r*.88)}}
@@ -49,17 +49,23 @@ export function ciz(c,n,x,y,r){r*=n.o||1;c.save();const t=n.tip,kutu=(f,q=.3)=>{
   else if(t==="sekil"){sekilYol(c,n.v,x,y+r*.07,r*.96);c.fillStyle="#0003";c.fill();sekilYol(c,n.v,x,y,r*.96);c.fillStyle=n.renk||"#1f7cf2";c.fill();c.lineWidth=r*.07;c.strokeStyle="#fff";c.lineJoin="round";c.stroke()}
   else if(t==="renk"){c.fillStyle="#0003";c.beginPath();c.arc(x,y+r*.08,r*.88,0,7);c.fill();c.fillStyle=RENK[n.v];c.beginPath();c.arc(x,y,r*.88,0,7);c.fill();c.lineWidth=r*.07;c.strokeStyle=n.v==="beyaz"?"#b9c2dd":"#fff";c.stroke();c.fillStyle="#fff8";c.beginPath();c.ellipse(x-r*.32,y-r*.42,r*.26,r*.15,-.6,0,7);c.fill()}
   else if(t==="miktar"){kutu("#fff",.24);const[l,q]=yer(n.v);for(const[a,b]of l){if(n.w)resimCiz(c,n.w,x+a*r*.95,y-r*.02+b*r*.95,r*q*.98);else{c.fillStyle="#f03a37";c.beginPath();c.arc(x+a*r*.9,y+b*r*.9,r*q*.62,0,7);c.fill()}}}
+  else if(t==="yazi"){kutu(n.f||"#fff",.26);const s=String(n.v);let b=r*1.25;c.font=`700 ${b}px ${FONT}`;b=Math.min(b,b*r*1.62/c.measureText(s).width);c.font=`700 ${b}px ${FONT}`;c.textAlign="left";c.textBaseline="alphabetic";let X=x-c.measureText(s).width/2;for(const h of s){c.fillStyle=n.k&&h===n.k?"#d8262b":"#22264a";c.fillText(h,X,y+b*.3);X+=c.measureText(h).width}}
+  else if(t==="isaret"){c.fillStyle="#22264a";c.font=`800 ${r*1.7}px "Baloo 2",Verdana,sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=r*.2;c.strokeStyle="#fff";c.lineJoin="round";c.strokeText(n.v,x,y);c.fillText(n.v,x,y)}
+  else if(t==="cift"){kutu("#fff",.2);resimCiz(c,n.a,x-r*.42,y+r*.08,r*.46);resimCiz(c,n.b2,x+r*.44,y-r*.05,r*.42)}
+  else if(t==="cerceve"){kutu("#fff",.16);for(let i=0;i<20;i++){const X=x+((i%5)-2)*r*.33,Y=y-r*(n.v>10?.66:.24)+Math.floor(i/5)*r*(n.v>10?.36:.42)+(i>9?r*.12:0);if(i>9&&n.v<=10)break;c.fillStyle=i<n.v?(i<10?"#f03a37":"#1f7cf2"):"#e6e9f4";c.beginPath();c.arc(X,Y,r*.135,0,7);c.fill()}}
   c.restore()}
 export const nesne=(n,b=96,cls="")=>{const c=document.createElement("canvas"),p=Math.min(2,devicePixelRatio||1);c.width=c.height=b*p;c.className="ns "+cls;const x=c.getContext("2d");x.scale(p,p);ciz(x,n,b/2,b/2,b*.47);return c};
 export const ayni=(a,b)=>a.tip===b.tip&&a.v===b.v&&(a.o||1)===(b.o||1);
 
 /* ---------- beceriler ---------- */
-export const BEC={renk:"Renkleri tanıma",sekil:"Şekilleri tanıma",sayi:"Rakamları tanıma",miktar:"Sayma, çokluğu sayıyla eşleme",sira:"Sayıları sıralama",cokaz:"Çok, az, büyük, küçük",islem:"Toplamaya giriş",oruntu:"Örüntü tamamlama",harf:"Harf biçimini tanıma",ilkses:"İlk sesi fark etme",kafiye:"Kafiyeyi fark etme",hece:"Heceleri ayırma (ritim)",kat:"Gruplama, farklıyı bulma",dikkat:"Görsel dikkat ve bellek",dinle:"Dinleme, yönergeyi akılda tutma",kalem:"Çizgi, rakam, harf çizme",insa:"Uzamsal düşünme, modele bakıp yapma",kod:"Yön bilgisi ve adım planlama",bilim:"Tahmin etme, deneme, gözlem",neden:"Neden-sonuç, oluş sırası",mantik:"Akıl yürütme, ilişki kurma",doga:"Doğa, mevsimler, coğrafya",guven:"Güvenlik ve hayat bilgisi",ozbakim:"Öz bakım ve günlük yaşam",duygu:"Duyguları tanıma"};
+export const BEC={renk:"Renkleri tanıma",sekil:"Şekilleri tanıma",sayi:"Rakamları tanıma",miktar:"Sayma, çokluğu sayıyla eşleme",sira:"Sayıları sıralama",cokaz:"Çok, az, büyük, küçük",islem:"Toplamaya giriş",oruntu:"Örüntü tamamlama",harf:"Harf biçimini tanıma",ilkses:"İlk sesi fark etme",kafiye:"Kafiyeyi fark etme",hece:"Heceleri ayırma (ritim)",kat:"Gruplama, farklıyı bulma",dikkat:"Görsel dikkat ve bellek",dinle:"Dinleme, yönergeyi akılda tutma",kalem:"Çizgi, rakam, harf çizme",insa:"Uzamsal düşünme, modele bakıp yapma",kod:"Yön bilgisi ve adım planlama",okuma:"Hece ve kelime okuma",yazma:"Harfleri dizip kelime yazma",toplama:"Toplama ve çıkarma",bilim:"Tahmin etme, deneme, gözlem",neden:"Neden-sonuç, oluş sırası",mantik:"Akıl yürütme, ilişki kurma",doga:"Doğa, mevsimler, coğrafya",guven:"Güvenlik ve hayat bilgisi",ozbakim:"Öz bakım ve günlük yaşam",duygu:"Duyguları tanıma"};
 export const SVAD=["Başlangıç","Tanıyor","Gelişiyor","İyi","Çok iyi"];
 export const bec=b=>K.bec[b]||(K.bec[b]={sv:1,s:0,h:0,d:0,y:0,son:[]});
 export const sv=b=>bec(b).sv;
 // ilk denemede doğruysa d=true. Art arda 4 doğru düzeyi yükseltir, yakın iki yanlış düşürür.
-export function sonuc(b,d){const q=bec(b);q[d?"d":"y"]++;q.son=[...q.son,d?1:0].slice(-20);if(d){q.h=Math.max(0,q.h-.34);if(++q.s>=4&&q.sv<5){q.sv++;q.s=0;q.h=0}}else{q.s=0;if(++q.h>=2){q.h=0;if(q.sv>1)q.sv--}}kaydet()}
+let dersF=null,sonBc="okuma";export const oyunDurum={d:0,y:0,k:0,enk:0,kombo:null};
+export const dersKur=f=>{dersF=f};export let dersSoru=null;export const dersBagla=f=>{dersSoru=f};
+export function sonuc(b,d){{const o=oyunDurum;if(d){o.d++;o.k++;o.enk=Math.max(o.enk,o.k);o.kombo?.(o.k)}else{o.y++;o.k=0;o.kombo?.(0)}}if(b==="ders"){dersSoru?.cevap(d);b=sonBc}const q=bec(b);q[d?"d":"y"]++;q.son=[...q.son,d?1:0].slice(-20);if(d){q.h=Math.max(0,q.h-.34);if(++q.s>=4&&q.sv<5){q.sv++;q.s=0;q.h=0}}else{q.s=0;if(++q.h>=2){q.h=0;if(q.sv>1)q.sv--}}kaydet()}
 
 /* ---------- soru üretimi ---------- */
 export const HARF="anetilokurmüsöydzçbgcşphvfj".split(""),CAPA={};for(const k of KEL)CAPA[k.w[0]]||(CAPA[k.w[0]]=k.w);Object.assign(CAPA,{a:"arı",k:"kedi",m:"muz",b:"balon",t:"top",y:"yılan",e:"ev",s:"süt",d:"davul",g:"gemi",o:"otobüs"});
@@ -68,9 +74,9 @@ const YAKIN={b:"dph",d:"bat",n:"mur",m:"nru",u:"nüo",a:"eod",e:"aco",i:"tlj",l:
 const pic=k=>KEL.filter(x=>x.k===k),R=(v,o)=>({tip:"resim",v,...o}),S5=[3,5,10,15,20];
 const havuz={renk:()=>Object.keys(RENK).slice(0,[4,6,8,9,10][sv("renk")-1]).map(v=>({tip:"renk",v})),sekil:()=>{const r=kar(["#f03a37","#1f7cf2","#2fb344","#ff8a1f","#8f4be8","#ff7fb8"]);return SEKIL.slice(0,[3,4,6,7,8][sv("sekil")-1]).map((v,i)=>({tip:"sekil",v,renk:r[i%6]}))},
  sayi:()=>{const m=S5[sv("sayi")-1],a=sv("sayi")>3?6:1;return Array.from({length:m-a+1},(_,i)=>({tip:"sayi",v:a+i}))},harf:()=>HARF.slice(0,[6,11,17,22,28][sv("harf")-1]).map(v=>({tip:"harf",v}))};
-export const adSes=n=>n.tip==="resim"?["k:"+n.v]:n.tip==="sayi"?["n:"+n.v]:n.tip==="renk"?["r:"+n.v]:n.tip==="sekil"?["g:"+n.v]:n.tip==="duygu"?["d:"+n.v]:n.tip==="miktar"?["n:"+n.v]:n.tip==="harf"?["k:"+CAPA[n.v]]:[];
+export const adSes=n=>n.tip==="resim"?["k:"+n.v]:n.tip==="sayi"?["n:"+n.v]:n.tip==="renk"?["r:"+n.v]:n.tip==="sekil"?["g:"+n.v]:n.tip==="duygu"?["d:"+n.v]:n.tip==="miktar"?["n:"+n.v]:n.tip==="harf"?["k:"+CAPA[n.v]]:n.tip==="yazi"?[n.s||(varMi("s:"+n.v)?"s:"+n.v:"k:"+n.v)]:n.tip==="cerceve"?["n:"+n.v]:[];
 // {b, dogru, sec[n], ses[], gor (üstte gösterilecek nesne)}
-export function soru(b,n=3){let dogru,yan,ses,gor;
+export function soru(b,n=3){let dogru,yan,ses,gor;if(b==="ders"){const q=dersF?dersF(n):dersSoru.genel(n);sonBc=q.bc;return{b:"ders",...q}}
   if(havuz[b]){let h=kar(havuz[b]());dogru=h[0];if(b==="sayi"&&sv(b)>1)h=[h[0],...h.slice(1).sort((x,y)=>Math.abs(x.v-dogru.v)-Math.abs(y.v-dogru.v)+(Math.random()-.5)*3)];if(b==="harf"&&sv(b)>2){const y=kar((YAKIN[dogru.v]||"").split("").filter(Boolean)).slice(0,sv(b)-2).map(v=>({tip:"harf",v}));h=[h[0],...y,...h.slice(1).filter(e=>!y.some(q=>q.v===e.v))]}yan=h.slice(1,n);gor=b==="harf"?dogru:null;ses=b==="harf"?["k:"+CAPA[dogru.v],150,"u:harfbul"]:[({renk:"rn:",sekil:"gn:",sayi:"nn:"})[b]+dogru.v]}
   else if(b==="miktar"){const m=[3,5,6,8,10][sv(b)-1],l=kar(Array.from({length:m},(_,i)=>i+1)),w=bir(["elma","çilek","yıldız","kurabiye","balık","top"]);dogru={tip:"miktar",v:l[0],w};yan=l.slice(1).sort((x,y)=>sv(b)>2?Math.abs(x-l[0])-Math.abs(y-l[0]):0).slice(0,n-1).map(v=>({tip:"miktar",v,w}));ses=["nt:"+dogru.v];gor={tip:"sayi",v:dogru.v}}
   else if(b==="kat"){const[k,...d]=kar(KAT);dogru=R(bir(pic(k)).w);yan=d.filter(x=>!(k==="meyve"&&x==="yiyecek")&&!(k==="yiyecek"&&x==="meyve")).slice(0,n-1).map(x=>R(bir(pic(x)).w));ses=["ktn:"+k]}
@@ -80,12 +86,12 @@ export function soru(b,n=3){let dogru,yan,ses,gor;
   else if(b==="cokaz"){if(rnd(2)){const w=bir(["elma","balon","yıldız","havuç","araba"]),u=sv(b)>2?1:2,a=1+rnd(2),l=Array.from({length:n},(_,i)=>({tip:"miktar",v:Math.min(10,a+i*u),w})),c=rnd(2);dogru=l[c?n-1:0];yan=l.filter(x=>x!==dogru);ses=[c?"u:encok":"u:enaz"]}else{const w=bir(pic("hayvan")).w,o=n>3?[.34,.52,.74,1]:[.4,.68,1],l=o.slice(0,n).map(o=>R(w,{o})),c=rnd(2);dogru=l[c?n-1:0];yan=l.filter(x=>x!==dogru);ses=[c?"u:enbuyuk":"u:enkucuk"]}}
   return{b,dogru,sec:kar([dogru,...yan]),ses,gor}}
 // oyun için sıradaki beceri: az çalışılan ve zorlanılan öne gelir
-export function becSec(l){l=l.filter(b=>b!=="harf"&&b!=="ilkses"||K.ayar.harf);const p=b=>{const q=bec(b),n=q.d+q.y;return n*.4+q.sv*2-q.h*2+Math.random()*7};return[...l].sort((a,b)=>p(a)-p(b))[0]}
+export function becSec(l){if(dersF)return"ders";if(dersSoru?.hazir()&&(l.includes("sayi")||l.includes("harf"))&&Math.random()<.5)return"ders";l=l.filter(b=>b!=="harf"&&b!=="ilkses"||K.ayar.harf);const p=b=>{const q=bec(b),n=q.d+q.y;return n*.4+q.sv*2-q.h*2+Math.random()*7};return[...l].sort((a,b)=>p(a)-p(b))[0]}
 
 /* ---------- oyun kabuğu ---------- */
 let acik=null;export const acikOyun=()=>acik;
 export function oyunAc(id,kur,{bitince,cikinca}){const kok=$("alan"),iz=new Set;let sesF=null,is=0,tur=1,canli=true,raf=0,duraklar=[];
-  const O={id,kok,canli:()=>canli,get is(){return is},
+  const O={id,kok,durum:oyunDurum,canli:()=>canli,get is(){return is},
     ust(n){$("gorev").replaceChildren(...[n].flat().filter(Boolean).map(x=>x instanceof Node?x:nesne(x,64)))},
     ses(f,simdi=true){sesF=f;$("dinle").hidden=!f;return simdi&&f?cal(...f()):null},
     tur(n){tur=n;is=0;O.nok()},nok(){$("noktalar").innerHTML=Array.from({length:tur},(_,i)=>`<i class="${i<is?"d":i===is?"s":""}"></i>`).join("")},
@@ -98,7 +104,7 @@ export function oyunAc(id,kur,{bitince,cikinca}){const kok=$("alan"),iz=new Set;
     dinle(e,t,f,s){e.addEventListener(t,f,s);iz.add(()=>e.removeEventListener(t,f,s))},kapanis:f=>iz.add(f),
     async bitir(){if(!canli)return;await bek(500);if(!canli)return;O.kapat();bitince(id,O)},
     kapat(){if(!canli)return;canli=false;cancelAnimationFrame(raf);iz.forEach(f=>f());iz.clear();sus();acik=null}};
-  $("dinle").onclick=()=>sesF&&cal(...sesF());$("eve").onclick=()=>{O.kapat();cikinca()};kok.replaceChildren();kok.className="o-"+id;$("sayac").hidden=true;O.ust([]);O.ses(null);O.tur(1);acik=O;kur(O);return O}
+  $("dinle").onclick=()=>sesF&&cal(...sesF());$("eve").onclick=()=>{O.kapat();cikinca()};Object.assign(oyunDurum,{d:0,y:0,k:0,enk:0});kok.replaceChildren();kok.className="o-"+id;$("sayac").hidden=true;O.ust([]);O.ses(null);O.tur(1);acik=O;kur(O);return O}
 export const konum=(e,c)=>{const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 /* ---------- 2B parçacık ---------- */
 export function toz(){let l=[];return{patla(x,y,n=22,renk=["#ffc928","#ff5d8f","#4fd0ff","#7ee36a","#fff"],h=320){for(let i=0;i<n;i++){const a=Math.random()*7,u=h*(.3+Math.random()*.8);l.push({x,y,vx:Math.cos(a)*u,vy:Math.sin(a)*u-h*.4,t:.7+Math.random()*.5,c:renk[i%renk.length],r:3+Math.random()*6})}if(l.length>400)l=l.slice(-400)},ciz(c,d){for(const p of l){p.t-=d;p.vy+=900*d;p.x+=p.vx*d;p.y+=p.vy*d;c.globalAlpha=kis(p.t*2,0,1);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}c.globalAlpha=1;l=l.filter(p=>p.t>0)}}}
