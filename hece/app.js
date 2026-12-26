@@ -51,7 +51,7 @@ const AC=window.AudioContext||window.webkitAudioContext;let ctx,ham,dizin,calan=
 const sesHazir=(async()=>{try{const[a,b]=await Promise.all([fetch("ses.json?v=5").then(r=>r.json()),fetch("ses.mp3?v=5").then(r=>r.arrayBuffer())]);dizin=a;ham=b}catch{}})();
 function ac(){if(!AC)return;ctx||(ctx=new AC);if(ctx.state!=="running")ctx.resume().catch(()=>{})}
 addEventListener("pointerdown",ac,true);
-let ham2,diz2,ses2S=null;const ses2=()=>ses2S||(ses2S=(async()=>{try{const[a,b]=await Promise.all([fetch("ses2.json?v=6").then(r=>r.json()),fetch("ses2.mp3?v=6").then(r=>r.arrayBuffer())]);diz2=a;ham2=b}catch{ses2S=null}})());
+let ham2,diz2,ses2S=null;const ses2=()=>ses2S||(ses2S=(async()=>{try{const[a,b]=await Promise.all([fetch("ses2.json?v=7").then(r=>r.json()),fetch("ses2.mp3?v=7").then(r=>r.arrayBuffer())]);diz2=a;ham2=b}catch{ses2S=null}})());
 async function coz(k){if(bellek.has(k))return bellek.get(k);await sesHazir;let d=dizin?.[k],h=ham;if(!d){if(/^[gk]:/.test(k))await ses2();d=diz2?.[k];h=ham2}if(!d||!ctx)return null;const p=ctx.decodeAudioData(h.slice(d[0],d[0]+d[1])).catch(()=>null);bellek.set(k,p);return p}
 function sus(){jeton++;try{calan?.stop()}catch{}calan=null}
 async function cal(...ks){sus();const j=jeton;for(const k of ks){if(typeof k==="number"){await bek(k);if(j!==jeton)return;continue}
@@ -87,7 +87,7 @@ const hOk=h=>h.s.every(x=>biliyor(x.m))&&biliyor(h.ad);
 /* ---------- oyun altyapısı ---------- */
 let otr=null,sure0=0,soruSes=[],tur=0;
 /* oyun takibi: hangi oyun, ne kadar, bitti mi; yalnız ekran açık ve çocuk etkinken sayar */
-const IZAD={ada:"Ada macerası",yaris:"Hece yarışı",seruven:"Hayatta Kal",zaman:"Zaman Yolcusu",sefer:"Hece treni",serbest:"Kısa okuma oyunları",adalet:"Adalet Ekibi",insa:"Blok Dünya",meslek:"Meslekler",arena:"Gece Kampı",ok:"Ok Bulmacası",blok:"Blok Patlat",fener:"Karanlık oda",dev:"Uyuyan dev",dene:"Tahmin deneyleri",kosu:"Gölgeden kaç",devre:"Yol kurma",boss:"Gölge savaşı",lab:"Laboratuvar",patlat:"Hece patlat",sira:"Sıralama",icat:"İcat atölyesi",bag:"Eşleme",mevsim:"Mevsimler",dedektif:"Dedektif"};
+const IZAD={ada:"Ada macerası",yaris:"Hece yarışı",seruven:"Hayatta Kal",zaman:"Zaman Yolcusu",sefer:"Hece treni",serbest:"Kısa okuma oyunları",adalet:"Adalet Ekibi",vahsi:"Vahşi Ada",makine:"İş Makineleri",dunya:"Dünya Turu",insa:"Blok Dünya",meslek:"Meslekler",arena:"Gece Kampı",ok:"Ok Bulmacası",blok:"Blok Patlat",fener:"Karanlık oda",dev:"Uyuyan dev",dene:"Tahmin deneyleri",kosu:"Gölgeden kaç",devre:"Yol kurma",boss:"Gölge savaşı",lab:"Laboratuvar",patlat:"Hece patlat",sira:"Sıralama",icat:"İcat atölyesi",bag:"Eşleme",mevsim:"Mevsimler",dedektif:"Dedektif"};
 let iz=null,izT=0,izE=Date.now();for(const e of["pointerdown","keydown"])addEventListener(e,()=>izE=Date.now(),true);
 const izgun=()=>{const x=new Date;return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
 function izle(ad){if(iz===ad)return;if(iz&&izT)yerel();iz=ad;if(!ad||!ayar)return;ayar.iz=ayar.iz||{};const e=ayar.iz[ad]||(ayar.iz[ad]={n:0,b:0,sn:0,g:{}});e.n++;e.son=Date.now();yerel()}
@@ -305,9 +305,10 @@ ayar(e){const L=liste().filter(o=>o.tip!=="olcum"&&o.k?.length).reverse().slice(
 function silBag(e){for(const b of e.querySelectorAll("[data-sil]"))b.onclick=async()=>{if(!b.dataset.e){b.dataset.e=1;b.textContent="Silinsin mi?";setTimeout(()=>{delete b.dataset.e;b.textContent="Sil"},3500);return}const id=b.dataset.sil;if(db)try{await db.doc("oturumlar/"+id).delete()}catch{b.textContent="Silinemedi";return}delete ot[id];yerel();const y=$("panel").scrollTop;panel(sekme);$("panel").scrollTop=y}}
 
 const efekt=async(k,v=.6)=>{const b=await coz(k);if(!b||!ctx)return;const o=ctx.createBufferSource(),y=ctx.createGain();y.gain.value=v;o.buffer=b;o.connect(y).connect(ctx.destination);o.start()};
-const uc=window.OYUN3B({izle,izBit,sevilen,ses2,dizme,OY,soru,yanlisHarf,bol,tur:()=>tur,turNo:()=>tur,$,D,R,RESIM,KEL,kel,kar,kac,bek,sec,biliyor,kelimeler,benzer,heceHavuz,yanlisHece,heceli,cumleli,cal,sus,bip,dogruSes,tik,duduk,cekme,secmeli,hangiSes,kaydet,goster,HAYVAN,IPUCU,yolCiz,liste,yolcular,yeniYolcu,otYaz,basla,ayarYaz,canli,efekt,ayar:()=>ayar,otr:()=>otr,yeniTur:()=>++tur,sure:()=>{sure0=Date.now()},cik:()=>{tur++;sus();evCiz()}});
+const uc=window.OYUN3B({sesCtx:()=>ctx,izle,izBit,sevilen,ses2,dizme,OY,soru,yanlisHarf,bol,tur:()=>tur,turNo:()=>tur,$,D,R,RESIM,KEL,kel,kar,kac,bek,sec,biliyor,kelimeler,benzer,heceHavuz,yanlisHece,heceli,cumleli,cal,sus,bip,dogruSes,tik,duduk,cekme,secmeli,hangiSes,kaydet,goster,HAYVAN,IPUCU,yolCiz,liste,yolcular,yeniYolcu,otYaz,basla,ayarYaz,canli,efekt,ayar:()=>ayar,otr:()=>otr,yeniTur:()=>++tur,sure:()=>{sure0=Date.now()},cik:()=>{tur++;sus();evCiz()}});
 window.__uc=uc;window.__sure=()=>sure0;$("ayi").innerHTML=R("_altin");
 $("aeve").innerHTML=$("eve").innerHTML;$("ases").innerHTML=$("dinle").innerHTML;
+for(const[b,k]of[["vahsiye","vahsi"],["makineye","makine"],["dunyaya","dunya"]])$(b).onclick=async()=>{if(!ayar)return kur();ac();await uc.ac("giz");if(!$("giz").hidden)uc.giz.ozel(k)};
 for(const[b,k]of[["kuleye","giz"],["seruvene","ser"],["zamana","zmn"],["maceraya","ada"],["yarisa","yaris"]])$(b).onclick=()=>{if(!ayar)return kur();ac();uc.ac(k)};
 $("oyna").onclick=()=>sefer();$("oyunlar").onclick=e=>{const b=e.target.closest("[data-o]");if(b)sefer(b.dataset.o)};
 $("eve").onclick=()=>{tur++;sus();evCiz()};$("dinle").onclick=()=>cal(...soruSes);$("album").onclick=album;$("veli").onclick=veliKapi;$("pkapa").onclick=evCiz;$("sek").onclick=e=>{const b=e.target.closest("[data-s]");if(b)panel(b.dataset.s)};

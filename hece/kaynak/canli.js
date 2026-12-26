@@ -1,6 +1,6 @@
 // Kodla kurulan hayvanlar, aletler ve kamp eşyaları
 import {T,model} from "./motor.js";
-const MM={};export const L=(c,o)=>o?new T.MeshLambertMaterial({color:c,...o}):MM[c]||(MM[c]=new T.MeshLambertMaterial({color:c}));
+const MM={};export const L=(c,o)=>o?new T.MeshStandardMaterial({color:c,...o}):MM[c]||(MM[c]=new T.MeshStandardMaterial({color:c,roughness:.72}));
 export const ek=(g,geo,c,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,typeof c==="string"?L(c):c);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=m.receiveShadow=true;g.add(m);return m};
 const B=(w,h,d)=>new T.BoxGeometry(w,h,d),S=(r,a=14)=>new T.SphereGeometry(r,a,Math.ceil(a*.7)),C=(a,b,h,n=12)=>new T.CylinderGeometry(a,b,h,n);
 export function hayvan(t,tahta){const g=new T.Group,c=x=>tahta||x,ay=[],goz=(x,y,z,a=.07)=>{for(const s of[-1,1]){ek(g,S(a,8),"#1c2547",s*x,y,z);}};const bacak=(l,h,w,r)=>l.forEach(([x,z],i)=>{const p=new T.Group;p.position.set(x,h,z);ek(p,B(w,h,w),c(r),0,-h/2,0);g.add(p);ay.push(p)});
